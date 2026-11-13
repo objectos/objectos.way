@@ -17,9 +17,9 @@ package objectos.way.dev;
 
 import objectos.css.CssSource;
 import objectos.http.Content;
-import objectos.media.MediaType;
 import objectos.http.Request;
 import objectos.http.Result;
+import objectos.http.media.MediaType;
 import objectos.script.Js;
 import objectos.script.JsAction;
 import objectos.script.JsResponse;

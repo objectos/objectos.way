@@ -20,8 +20,8 @@ import java.nio.file.Path;
 import java.util.function.Consumer;
 import objectos.http.Content;
 import objectos.http.ContentProvider;
+import objectos.http.media.MediaType;
 import objectos.lang.BinaryObject;
-import objectos.media.MediaType;
 import objectos.way.Note;
 
 /// A style sheet whose content is generated on demand by scanning Java class

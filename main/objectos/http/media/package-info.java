@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2023-2026 Objectos Software LTDA.
+ * Copyright (C) 2022-2026 Objectos Software LTDA.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,19 +13,5 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package objectox.media;
-
-import objectos.media.MediaType;
-
-public record MediaTypePojo(String fullType) implements MediaType {
-
-  public static MediaTypePojo of0(String fullType) {
-    final MediaTypeValidator validator;
-    validator = new MediaTypeValidator(fullType);
-
-    validator.validate();
-
-    return new MediaTypePojo(fullType);
-  }
-
-}
+/// The Objectos Way HTTP media type API.
+package objectos.http.media;

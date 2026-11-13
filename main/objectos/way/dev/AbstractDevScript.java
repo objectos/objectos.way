@@ -23,7 +23,7 @@ import objectos.http.Handler;
 import objectos.http.HeaderName;
 import objectos.http.Request;
 import objectos.http.Result;
-import objectos.media.MediaType;
+import objectos.http.media.MediaType;
 
 abstract class AbstractDevScript extends Template implements Handler {
 

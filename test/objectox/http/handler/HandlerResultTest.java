@@ -22,12 +22,12 @@ import java.util.Iterator;
 import java.util.List;
 import objectos.http.Content;
 import objectos.http.Handler;
-import objectos.http.Status;
-import objectos.media.MediaType;
 import objectos.http.Redirection;
 import objectos.http.Response;
 import objectos.http.Result;
 import objectos.http.StaticFile;
+import objectos.http.Status;
+import objectos.http.media.MediaType;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 

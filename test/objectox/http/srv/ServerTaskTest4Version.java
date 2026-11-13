@@ -18,11 +18,11 @@ package objectox.http.srv;
 import static org.testng.Assert.assertEquals;
 
 import objectos.http.Content;
-import objectos.media.MediaType;
+import objectos.http.media.MediaType;
 import objectos.way.Y;
 import objectos.y.SocketY;
-import objectox.http.Version;
 import objectox.http.Version0;
+import objectox.http.Version;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 

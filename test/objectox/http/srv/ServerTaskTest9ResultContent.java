@@ -19,7 +19,7 @@ import static org.testng.Assert.assertEquals;
 
 import objectos.http.Content;
 import objectos.http.ContentY;
-import objectos.media.MediaType;
+import objectos.http.media.MediaType;
 import org.testng.annotations.Test;
 
 public class ServerTaskTest9ResultContent {

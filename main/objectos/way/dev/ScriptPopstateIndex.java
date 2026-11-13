@@ -23,7 +23,7 @@ import objectos.http.Content;
 import objectos.http.Handler;
 import objectos.http.Request;
 import objectos.http.Result;
-import objectos.media.MediaType;
+import objectos.http.media.MediaType;
 
 /*
 

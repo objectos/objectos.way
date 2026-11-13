@@ -21,13 +21,13 @@ import static org.testng.Assert.assertSame;
 import java.io.IOException;
 import objectos.http.Content;
 import objectos.http.ContentProvider;
-import objectos.http.Status;
-import objectos.lang.Throwables;
-import objectos.media.MediaType;
 import objectos.http.Request;
 import objectos.http.Response;
 import objectos.http.Result;
 import objectos.http.StaticFile;
+import objectos.http.Status;
+import objectos.http.media.MediaType;
+import objectos.lang.Throwables;
 import objectox.http.resp.ResponseY;
 import org.testng.annotations.Test;
 

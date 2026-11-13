@@ -20,8 +20,8 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
+import objectos.http.media.MediaType;
 import objectos.lang.BinaryObject;
-import objectos.media.MediaType;
 
 public final class ContentY {
 

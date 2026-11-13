@@ -22,8 +22,8 @@ module objectos.way {
   exports objectos.html.stream;
   exports objectos.html.markup;
   exports objectos.http;
+  exports objectos.http.media;
   exports objectos.lang;
-  exports objectos.media;
   exports objectos.script;
   exports objectos.way;
 

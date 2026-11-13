@@ -21,8 +21,8 @@ import static org.testng.Assert.assertSame;
 import java.util.function.Supplier;
 import objectos.http.Content;
 import objectos.http.Handler;
-import objectos.media.MediaType;
 import objectos.http.Result;
+import objectos.http.media.MediaType;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 

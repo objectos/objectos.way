@@ -19,10 +19,10 @@ import static org.testng.Assert.assertSame;
 
 import objectos.http.Content;
 import objectos.http.Handler;
-import objectos.media.MediaType;
 import objectos.http.Request;
 import objectos.http.RequestMethod;
 import objectos.http.Result;
+import objectos.http.media.MediaType;
 import org.testng.annotations.Test;
 
 public class HandlerIfMethodTest {

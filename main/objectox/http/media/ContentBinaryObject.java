@@ -18,7 +18,7 @@ package objectox.http.media;
 import java.io.IOException;
 import java.io.OutputStream;
 import objectos.http.Content;
-import objectos.media.MediaType;
+import objectos.http.media.MediaType;
 import objectos.lang.BinaryObject;
 import objectos.lang.Testable;
 

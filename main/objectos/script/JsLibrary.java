@@ -17,7 +17,7 @@ package objectos.script;
 
 import objectos.http.Content;
 import objectos.http.ContentProvider;
-import objectos.media.MediaType;
+import objectos.http.media.MediaType;
 
 /// Represents the source code of the Objectos Script JS library.
 public final class JsLibrary implements ContentProvider {

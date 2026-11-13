@@ -20,7 +20,7 @@ import static objectos.http.RequestMethod.GET;
 import java.util.function.Consumer;
 import objectos.html.Html;
 import objectos.html.Template;
-import objectos.media.MediaType;
+import objectos.http.media.MediaType;
 import objectos.script.JsLibrary;
 
 final class ServerTestHostMain implements Consumer<HostOptions> {
