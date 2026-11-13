@@ -13,5 +13,5 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-/// The Objectos Way HTTP media type API.
+/// The Objectos Way HTTP media API.
 package objectos.http.media;

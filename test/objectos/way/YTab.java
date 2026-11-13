@@ -19,8 +19,8 @@ package objectos.way;
 
 import com.microsoft.playwright.Keyboard;
 import com.microsoft.playwright.Locator;
-import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Page.WaitForURLOptions;
+import com.microsoft.playwright.Page;
 import java.util.concurrent.TimeUnit;
 import objectos.html.Id;
 

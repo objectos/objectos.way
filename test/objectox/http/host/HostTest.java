@@ -17,12 +17,12 @@ package objectox.http.host;
 
 import static org.testng.Assert.assertEquals;
 
-import objectos.http.Content;
 import objectos.http.Handler;
 import objectos.http.HeaderName;
 import objectos.http.Request;
 import objectos.http.Response;
 import objectos.http.Status;
+import objectos.http.media.Content;
 import objectos.http.media.MediaType;
 import objectos.way.Y;
 import objectox.http.RequestMethodEnum;

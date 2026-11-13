@@ -15,8 +15,8 @@
  */
 package objectox.http.media;
 
-import objectos.http.Content;
 import objectos.http.StaticFile;
+import objectos.http.media.Content;
 
 public record StaticFileContent(Content content)
     implements

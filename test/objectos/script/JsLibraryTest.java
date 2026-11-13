@@ -20,7 +20,7 @@ import static org.testng.Assert.assertTrue;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import objectos.http.Content;
+import objectos.http.media.Content;
 import org.testng.annotations.Test;
 
 public class JsLibraryTest {

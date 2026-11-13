@@ -16,8 +16,8 @@
 package objectos.http;
 
 import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodyHandler;
+import java.net.http.HttpResponse;
 import java.util.function.Consumer;
 import objectos.y.HttpClientY;
 

@@ -18,8 +18,8 @@ package objectox.http.session;
 import java.util.function.BiConsumer;
 import objectos.http.Request;
 import objectox.http.HttpToken;
-import objectox.http.resp.StatusEnum;
 import objectox.http.resp.ResponsePojo;
+import objectox.http.resp.StatusEnum;
 
 final class SessionResponse implements BiConsumer<Request, ResponsePojo> {
 

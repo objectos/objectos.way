@@ -19,7 +19,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Arrays;
 import java.util.Objects;
-import objectos.http.Content;
+import objectos.http.media.Content;
 import objectos.http.media.MediaType;
 
 public record ContentBytes(MediaType contentType, byte[] bytes) implements Content {

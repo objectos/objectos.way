@@ -15,6 +15,8 @@
  */
 package objectos.http;
 
+import objectos.http.media.Content;
+
 /// An object that can be used as an option for a route declaration.
 public sealed interface RoutingOption
     permits

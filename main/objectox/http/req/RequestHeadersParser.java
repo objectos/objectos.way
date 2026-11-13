@@ -18,10 +18,10 @@ package objectox.http.req;
 import module java.base;
 import objectos.http.HeaderName;
 import objectos.internal.Bytes;
-import objectox.http.HttpClientException;
 import objectox.http.HeaderNamePojo;
-import objectox.http.Rfc;
 import objectox.http.HttpClientException.Kind;
+import objectox.http.HttpClientException;
+import objectox.http.Rfc;
 
 final class RequestHeadersParser {
 

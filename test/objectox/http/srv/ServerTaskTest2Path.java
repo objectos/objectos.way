@@ -21,7 +21,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import objectos.http.Content;
+import objectos.http.media.Content;
 import objectos.http.media.MediaType;
 import objectos.lang.Throwables;
 import objectos.way.Y;

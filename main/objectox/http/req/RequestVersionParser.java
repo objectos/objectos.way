@@ -18,10 +18,10 @@ package objectox.http.req;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import objectos.internal.Bytes;
-import objectox.http.HttpClientException;
-import objectox.http.Version0;
 import objectox.http.HttpClientException.Kind;
+import objectox.http.HttpClientException;
 import objectox.http.Rfc;
+import objectox.http.Version0;
 
 final class RequestVersionParser {
 

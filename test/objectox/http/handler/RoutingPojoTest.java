@@ -18,10 +18,10 @@ package objectox.http.handler;
 import static org.testng.Assert.assertEquals;
 import java.util.List;
 import objectos.http.Handler;
-import objectos.http.Status;
 import objectos.http.PathParam;
 import objectos.http.Redirection;
 import objectos.http.RequestMethod;
+import objectos.http.Status;
 import org.testng.annotations.Test;
 
 public class RoutingPojoTest {

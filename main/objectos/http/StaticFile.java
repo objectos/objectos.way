@@ -16,6 +16,8 @@
 package objectos.http;
 
 import java.util.Objects;
+import objectos.http.media.Content;
+import objectos.http.media.ContentProvider;
 import objectox.http.media.StaticFileContent;
 
 /// A result that writes the associated content as a static file and responds

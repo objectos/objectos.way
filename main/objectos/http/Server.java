@@ -16,8 +16,8 @@
 package objectos.http;
 
 import module java.base;
-import objectox.http.srv.ServerLoopBuilder;
 import objectox.http.srv.ServerLoop;
+import objectox.http.srv.ServerLoopBuilder;
 
 /// An HTTP server.
 public sealed interface Server extends Closeable permits ServerLoop {

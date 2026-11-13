@@ -17,8 +17,8 @@ package objectox.http.req;
 
 import module java.base;
 import objectos.internal.Ascii;
-import objectox.http.HttpClientException;
 import objectox.http.HttpClientException.Kind;
+import objectox.http.HttpClientException;
 import objectox.http.Rfc;
 
 final class RequestBodyFormParser {

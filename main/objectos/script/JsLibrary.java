@@ -15,8 +15,8 @@
  */
 package objectos.script;
 
-import objectos.http.Content;
-import objectos.http.ContentProvider;
+import objectos.http.media.Content;
+import objectos.http.media.ContentProvider;
 import objectos.http.media.MediaType;
 
 /// Represents the source code of the Objectos Script JS library.

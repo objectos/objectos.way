@@ -13,7 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package objectos.http;
+package objectos.http.media;
+
+import objectos.http.Result;
 
 /// An object which can provide `Content` instances.
 @FunctionalInterface

@@ -17,8 +17,8 @@ package objectox.http.media;
 
 import java.nio.file.Path;
 import objectos.http.HeaderName;
-import objectos.http.Status;
 import objectos.http.Response;
+import objectos.http.Status;
 
 final class StaticFilesResponses {
 

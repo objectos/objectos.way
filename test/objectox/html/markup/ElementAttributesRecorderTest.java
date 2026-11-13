@@ -22,8 +22,8 @@ import objectos.html.Id;
 import objectos.html.Markup;
 import objectos.html.markup.BooleanAttribute;
 import objectox.html.IntSize;
-import objectox.html.elem.ElementName;
 import objectox.html.attr.AttributeName;
+import objectox.html.elem.ElementName;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 

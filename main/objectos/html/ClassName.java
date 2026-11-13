@@ -18,8 +18,8 @@ package objectos.html;
 import java.util.Objects;
 import objectos.html.markup.RegularElementValue;
 import objectos.html.markup.VoidElementValue;
-import objectox.html.attr.AttributeObject;
 import objectox.html.attr.AttributeName;
+import objectox.html.attr.AttributeObject;
 
 /// Represents an HTML `class` attribute and its value.
 public final class ClassName

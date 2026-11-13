@@ -19,10 +19,10 @@ import static org.testng.Assert.assertEquals;
 
 import java.nio.file.Path;
 import java.util.List;
-import objectos.http.Content;
-import objectos.http.ContentProvider;
 import objectos.http.HeaderName;
 import objectos.http.Status;
+import objectos.http.media.Content;
+import objectos.http.media.ContentProvider;
 import objectos.http.media.MediaType;
 import objectos.y.PathY;
 import objectox.http.Header;

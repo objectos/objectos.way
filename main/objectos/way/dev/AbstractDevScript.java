@@ -18,11 +18,11 @@ package objectos.way.dev;
 import objectos.html.Html;
 import objectos.html.Id;
 import objectos.html.Template;
-import objectos.http.Content;
 import objectos.http.Handler;
 import objectos.http.HeaderName;
 import objectos.http.Request;
 import objectos.http.Result;
+import objectos.http.media.Content;
 import objectos.http.media.MediaType;
 
 abstract class AbstractDevScript extends Template implements Handler {

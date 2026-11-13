@@ -17,6 +17,8 @@ package objectos.http;
 
 import java.nio.file.Path;
 import java.util.function.Consumer;
+import objectos.http.media.Content;
+import objectos.http.media.ContentProvider;
 import objectox.http.resp.ResponseBuilder;
 
 /// Configures the creation of a `Response` object.

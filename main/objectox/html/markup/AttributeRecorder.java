@@ -18,8 +18,8 @@ package objectox.html.markup;
 import java.util.Objects;
 import objectos.script.JsAction;
 import objectox.html.IntSize;
-import objectox.html.attr.AttributeObject;
 import objectox.html.attr.AttributeName;
+import objectox.html.attr.AttributeObject;
 
 final class AttributeRecorder {
 

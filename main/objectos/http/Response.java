@@ -16,6 +16,8 @@
 package objectos.http;
 
 import java.util.function.Consumer;
+import objectos.http.media.Content;
+import objectos.http.media.ContentProvider;
 import objectos.lang.Testable;
 import objectox.http.resp.ResponsePojo;
 

@@ -17,14 +17,14 @@ package objectox.http.host;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import objectos.http.Content;
-import objectos.http.ContentProvider;
 import objectos.http.HeaderName;
 import objectos.http.Redirection;
 import objectos.http.Request;
 import objectos.http.Response;
 import objectos.http.Result;
 import objectos.http.Status;
+import objectos.http.media.Content;
+import objectos.http.media.ContentProvider;
 import objectos.http.media.MediaType;
 import objectox.http.RedirectionPojo;
 import objectox.http.StatusThrowable;

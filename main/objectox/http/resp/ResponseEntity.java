@@ -16,7 +16,7 @@
 package objectox.http.resp;
 
 import java.nio.file.Path;
-import objectos.http.Content;
+import objectos.http.media.Content;
 import objectos.lang.Testable;
 
 public sealed interface ResponseEntity extends Testable {

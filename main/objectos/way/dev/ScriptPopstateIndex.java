@@ -19,10 +19,10 @@ import objectos.css.CssSource;
 import objectos.html.Html;
 import objectos.html.Template;
 import objectos.html.markup.ElementMarkup;
-import objectos.http.Content;
 import objectos.http.Handler;
 import objectos.http.Request;
 import objectos.http.Result;
+import objectos.http.media.Content;
 import objectos.http.media.MediaType;
 
 /*

@@ -15,8 +15,8 @@
  */
 package objectos.internal;
 
-import java.util.AbstractMap;
 import java.util.AbstractMap.SimpleEntry;
+import java.util.AbstractMap;
 import java.util.Map.Entry;
 import java.util.NoSuchElementException;
 

@@ -20,6 +20,7 @@ import static objectos.http.RequestMethod.GET;
 import java.util.function.Consumer;
 import objectos.html.Html;
 import objectos.html.Template;
+import objectos.http.media.Content;
 import objectos.http.media.MediaType;
 import objectos.script.JsLibrary;
 

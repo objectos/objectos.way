@@ -19,6 +19,7 @@ import static org.testng.Assert.assertEquals;
 
 import java.util.List;
 import java.util.function.Consumer;
+import objectos.http.media.Content;
 import objectos.http.media.MediaType;
 import objectox.http.RequestMethodEnum;
 import org.testng.Assert;

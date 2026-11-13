@@ -21,7 +21,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import objectos.html.markup.ElementMarkup;
-import objectos.http.Content;
+import objectos.http.media.Content;
 import objectos.http.media.MediaType;
 import objectos.script.Js;
 import org.testng.annotations.DataProvider;

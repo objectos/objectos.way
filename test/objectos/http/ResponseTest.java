@@ -21,6 +21,8 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import objectos.http.media.Content;
+import objectos.http.media.ContentProvider;
 import objectos.http.media.MediaType;
 import objectos.lang.BinaryObject;
 import objectox.http.Header;

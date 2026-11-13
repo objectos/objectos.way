@@ -20,10 +20,10 @@ import static org.testng.Assert.assertSame;
 
 import java.util.List;
 import java.util.Map;
-import objectos.http.Content;
 import objectos.http.Handler;
 import objectos.http.Request;
 import objectos.http.Result;
+import objectos.http.media.Content;
 import objectos.http.media.MediaType;
 import objectox.http.req.RequestPojo;
 import org.testng.annotations.Test;

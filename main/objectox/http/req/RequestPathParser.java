@@ -17,9 +17,9 @@ package objectox.http.req;
 
 import module java.base;
 import objectos.internal.Ascii;
+import objectox.http.HttpClientException.Kind;
 import objectox.http.HttpClientException;
 import objectox.http.Rfc;
-import objectox.http.HttpClientException.Kind;
 
 final class RequestPathParser {
 

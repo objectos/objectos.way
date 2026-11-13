@@ -17,8 +17,8 @@ package objectox.http.session;
 
 import java.time.InstantSource;
 import java.util.Map;
-import objectox.http.HttpToken;
 import objectox.http.HttpToken.ParseException;
+import objectox.http.HttpToken;
 
 final class SessionFinder {
 

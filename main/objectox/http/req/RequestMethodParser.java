@@ -16,9 +16,9 @@
 package objectox.http.req;
 
 import module java.base;
+import objectox.http.HttpClientException.Kind;
 import objectox.http.HttpClientException;
 import objectox.http.RequestMethodEnum;
-import objectox.http.HttpClientException.Kind;
 
 final class RequestMethodParser {
 

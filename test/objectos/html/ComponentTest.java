@@ -20,8 +20,8 @@ import static org.testng.Assert.assertFalse;
 
 import java.util.function.Consumer;
 import objectos.html.format.Formatter;
-import objectos.http.ContentProvider;
 import objectos.http.Result;
+import objectos.http.media.ContentProvider;
 import objectos.lang.Testable;
 import objectox.html.elem.ElementName;
 import objectox.html.markup.HtmlBytes;

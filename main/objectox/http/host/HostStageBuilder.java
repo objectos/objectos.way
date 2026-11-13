@@ -22,8 +22,8 @@ import objectos.http.HostOptions;
 import objectos.http.SessionOptions;
 import objectos.http.StaticFilesOptions;
 import objectox.http.handler.HandlerNoop;
-import objectox.http.media.StaticFilesStageBuilder;
 import objectox.http.media.StaticFilesStage;
+import objectox.http.media.StaticFilesStageBuilder;
 import objectox.http.session.SessionSupport;
 import objectox.http.session.SessionSupportBuilder;
 

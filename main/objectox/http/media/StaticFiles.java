@@ -21,15 +21,15 @@ import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.function.BiFunction;
 import java.util.function.Function;
-import objectos.http.Content;
 import objectos.http.HeaderName;
-import objectos.http.Status;
-import objectos.internal.VisibleForTesting;
-import objectos.lang.BinaryObject;
-import objectos.lang.Stage;
 import objectos.http.Request;
 import objectos.http.Response;
 import objectos.http.Result;
+import objectos.http.Status;
+import objectos.http.media.Content;
+import objectos.internal.VisibleForTesting;
+import objectos.lang.BinaryObject;
+import objectos.lang.Stage;
 
 public final class StaticFiles implements BiFunction<Request, Result, Result>, Closeable {
 

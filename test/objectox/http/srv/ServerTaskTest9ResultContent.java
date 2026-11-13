@@ -17,8 +17,8 @@ package objectox.http.srv;
 
 import static org.testng.Assert.assertEquals;
 
-import objectos.http.Content;
-import objectos.http.ContentY;
+import objectos.http.media.Content;
+import objectos.http.media.ContentY;
 import objectos.http.media.MediaType;
 import org.testng.annotations.Test;
 

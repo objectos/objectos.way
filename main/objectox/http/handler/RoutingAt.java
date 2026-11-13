@@ -18,13 +18,13 @@ package objectox.http.handler;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import objectos.http.Content;
 import objectos.http.Handler;
 import objectos.http.Redirection;
 import objectos.http.RequestMethod;
 import objectos.http.Response;
 import objectos.http.RoutingOption;
 import objectos.http.StaticFile;
+import objectos.http.media.Content;
 
 final class RoutingAt {
 

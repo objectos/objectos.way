@@ -19,13 +19,13 @@ import static org.testng.Assert.assertEquals;
 
 import java.util.List;
 import java.util.function.Consumer;
-import objectos.http.Content;
 import objectos.http.Handler;
 import objectos.http.Redirection;
 import objectos.http.RequestMethod;
 import objectos.http.Response;
 import objectos.http.StaticFile;
 import objectos.http.Status;
+import objectos.http.media.Content;
 import objectos.http.media.MediaType;
 import org.testng.annotations.Test;
 

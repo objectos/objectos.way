@@ -21,12 +21,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
-import objectos.http.Content;
-import objectos.http.ContentProvider;
 import objectos.http.HeaderName;
 import objectos.http.HeaderValueOptions;
-import objectos.http.Status;
 import objectos.http.ResponseOptions;
+import objectos.http.Status;
+import objectos.http.media.Content;
+import objectos.http.media.ContentProvider;
 import objectox.http.Header;
 import objectox.http.HeaderValueBuilder;
 

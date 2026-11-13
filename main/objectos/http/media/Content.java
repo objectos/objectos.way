@@ -13,11 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package objectos.http;
+package objectos.http.media;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Objects;
-import objectos.http.media.MediaType;
+import objectos.http.Result;
+import objectos.http.RoutingOption;
 import objectos.lang.BinaryObject;
 import objectox.http.media.ContentBinaryObject;
 import objectox.http.media.ContentBytes;
