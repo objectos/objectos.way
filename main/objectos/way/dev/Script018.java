@@ -19,7 +19,7 @@ import objectos.css.CssSource;
 import objectos.http.Request;
 import objectos.http.Result;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.script.Js;
 import objectos.script.JsAction;
 import objectos.script.JsResponse;
@@ -49,7 +49,7 @@ public final class Script018 extends AbstractDevScript {
     next = req.queryParam("next");
 
     if (next != null) {
-      return Content.of(MediaType.TEXT_PLAIN, next);
+      return Content.of(ContentType.TEXT_PLAIN, next);
     } else {
       path = req.path();
 

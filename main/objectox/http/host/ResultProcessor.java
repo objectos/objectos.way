@@ -25,7 +25,7 @@ import objectos.http.Result;
 import objectos.http.Status;
 import objectos.http.media.Content;
 import objectos.http.media.ContentProvider;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectox.http.RedirectionPojo;
 import objectox.http.StatusThrowable;
 import objectox.http.media.StaticFileContent;
@@ -123,7 +123,7 @@ class ResultProcessor {
     msg = code + " " + reasonPhrase + "\n";
 
     final Content content;
-    content = Content.of(MediaType.TEXT_PLAIN, msg);
+    content = Content.of(ContentType.TEXT_PLAIN, msg);
 
     builder.send(content);
 
@@ -156,7 +156,7 @@ class ResultProcessor {
     msg = code + " " + reasonPhrase + "\n" + writer.toString();
 
     final Content content;
-    content = Content.of(MediaType.TEXT_PLAIN, msg);
+    content = Content.of(ContentType.TEXT_PLAIN, msg);
 
     builder.send(content);
 

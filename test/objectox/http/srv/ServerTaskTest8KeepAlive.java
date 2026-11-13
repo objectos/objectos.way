@@ -21,7 +21,7 @@ import objectos.http.HeaderName;
 import objectos.http.Response;
 import objectos.http.Status;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.y.SocketY;
 import org.testng.annotations.Test;
 
@@ -31,7 +31,7 @@ public class ServerTaskTest8KeepAlive {
   public void shouldHandle01() {
     assertEquals(
         ServerTaskY.resp(opts -> {
-          opts.host("www.example.com", _ -> Content.of(MediaType.TEXT_PLAIN, "1"));
+          opts.host("www.example.com", _ -> Content.of(ContentType.TEXT_PLAIN, "1"));
 
           opts.socket("""
           GET /1 HTTP/1.1\r
@@ -56,7 +56,7 @@ public class ServerTaskTest8KeepAlive {
   public void shouldHandle02() {
     assertEquals(
         ServerTaskY.resp(opts -> {
-          opts.host("www.example.com", http -> Content.of(MediaType.TEXT_PLAIN, http.path().substring(1)));
+          opts.host("www.example.com", http -> Content.of(ContentType.TEXT_PLAIN, http.path().substring(1)));
 
           opts.socket("""
           GET /1 HTTP/1.1\r
@@ -91,7 +91,7 @@ public class ServerTaskTest8KeepAlive {
   public void shouldHandle03() {
     assertEquals(
         ServerTaskY.resp(opts -> {
-          opts.host("www.example.com", http -> Content.of(MediaType.TEXT_PLAIN, http.path().substring(1)));
+          opts.host("www.example.com", http -> Content.of(ContentType.TEXT_PLAIN, http.path().substring(1)));
 
           opts.socket("""
           GET /1 HTTP/1.1\r

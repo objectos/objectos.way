@@ -26,8 +26,8 @@ public class ContentTest {
 
   @Test
   public void ofBytes() {
-    final MediaType type;
-    type = MediaType.APPLICATION_OCTET_STREAM;
+    final ContentType type;
+    type = ContentType.APPLICATION_OCTET_STREAM;
 
     final byte[] bytes;
     bytes = new byte[8192];
@@ -50,8 +50,8 @@ public class ContentTest {
 
   @Test
   public void ofString01() {
-    final MediaType type;
-    type = MediaType.TEXT_PLAIN;
+    final ContentType type;
+    type = ContentType.TEXT_PLAIN;
 
     final String s;
     s = "This is a test \0 \u1f600";

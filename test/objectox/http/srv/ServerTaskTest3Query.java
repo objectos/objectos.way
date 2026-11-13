@@ -25,7 +25,7 @@ import java.util.Map;
 import objectos.http.HttpY;
 import objectos.http.Request;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.lang.Throwables;
 import objectos.y.SocketY;
 import org.testng.annotations.DataProvider;
@@ -38,7 +38,7 @@ public class ServerTaskTest3Query {
     return HttpY.queryValidProvider();
   }
 
-  private final Content ok = Content.of(MediaType.TEXT_PLAIN, "OK\n");
+  private final Content ok = Content.of(ContentType.TEXT_PLAIN, "OK\n");
 
   @Test(dataProvider = "queryValidProvider")
   public void queryValid(String raw, Map<String, Object> expected, String description) {

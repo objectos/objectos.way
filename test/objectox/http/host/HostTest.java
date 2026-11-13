@@ -23,7 +23,7 @@ import objectos.http.Request;
 import objectos.http.Response;
 import objectos.http.Status;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.way.Y;
 import objectox.http.RequestMethodEnum;
 import objectox.http.resp.ResponsePojo;
@@ -71,7 +71,7 @@ public class HostTest {
   @Test(description = "handler -> Content")
   public void handle02() {
     assertEquals(
-        handle(_ -> Content.of(MediaType.TEXT_PLAIN, "OK\n")),
+        handle(_ -> Content.of(ContentType.TEXT_PLAIN, "OK\n")),
 
         """
         HTTP/1.1 200 OK\r

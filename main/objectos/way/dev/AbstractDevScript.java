@@ -23,7 +23,7 @@ import objectos.http.HeaderName;
 import objectos.http.Request;
 import objectos.http.Result;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 
 abstract class AbstractDevScript extends Template implements Handler {
 
@@ -42,7 +42,7 @@ abstract class AbstractDevScript extends Template implements Handler {
     final Html html;
     html = compile();
 
-    return Content.of(MediaType.TEXT_HTML, html);
+    return Content.of(ContentType.TEXT_HTML, html);
   }
 
   @Override

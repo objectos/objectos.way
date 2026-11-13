@@ -28,7 +28,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import objectos.http.Request;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.lang.Throwables;
 import objectos.way.Y;
 import objectos.y.PathY;
@@ -40,7 +40,7 @@ public class ServerTaskTest6Body {
 
   private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
 
-  private final Content ok = Content.of(MediaType.TEXT_PLAIN, "OK\n");
+  private final Content ok = Content.of(ContentType.TEXT_PLAIN, "OK\n");
 
   @DataProvider
   public Object[][] validProvider() {

@@ -21,7 +21,7 @@ import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-public class MediaTypeValidatorTest {
+public class ContentTypeValidatorTest {
 
   @DataProvider
   public Object[][] validProvider() {
@@ -52,8 +52,8 @@ public class MediaTypeValidatorTest {
   @Test(dataProvider = "validProvider")
 
   public void valid(String fullType, String description) {
-    final MediaTypeValidator validator;
-    validator = new MediaTypeValidator(fullType);
+    final ContentTypeValidator validator;
+    validator = new ContentTypeValidator(fullType);
 
     validator.validate();
   }
@@ -62,8 +62,8 @@ public class MediaTypeValidatorTest {
 
   public void invalid(String fullType, String message) {
     try {
-      final MediaTypeValidator validator;
-      validator = new MediaTypeValidator(fullType);
+      final ContentTypeValidator validator;
+      validator = new ContentTypeValidator(fullType);
 
       validator.validate();
 

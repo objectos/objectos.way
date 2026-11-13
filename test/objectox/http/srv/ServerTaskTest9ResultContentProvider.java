@@ -19,7 +19,7 @@ import static org.testng.Assert.assertEquals;
 
 import objectos.http.media.Content;
 import objectos.http.media.ContentProvider;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import org.testng.annotations.Test;
 
 public class ServerTaskTest9ResultContentProvider {
@@ -27,7 +27,7 @@ public class ServerTaskTest9ResultContentProvider {
   @Test
   public void provider01() {
     final ContentProvider entity;
-    entity = () -> Content.of(MediaType.TEXT_PLAIN, "foo");
+    entity = () -> Content.of(ContentType.TEXT_PLAIN, "foo");
 
     assertEquals(
         ServerTaskY.resp(opts -> {
@@ -57,7 +57,7 @@ public class ServerTaskTest9ResultContentProvider {
   @Test
   public void provider02() {
     final ContentProvider entity;
-    entity = () -> Content.of(MediaType.TEXT_PLAIN, out -> out.write("foo".getBytes()));
+    entity = () -> Content.of(ContentType.TEXT_PLAIN, out -> out.write("foo".getBytes()));
 
     assertEquals(
         ServerTaskY.resp(opts -> {

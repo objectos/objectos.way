@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.Set;
 import objectos.http.HttpY;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.way.Y;
 import objectos.y.PathY;
 import objectos.y.SocketY;
@@ -38,7 +38,7 @@ import org.testng.annotations.Test;
 
 public class ServerTaskTest7Form {
 
-  private final Content ok = Content.of(MediaType.TEXT_PLAIN, "OK\n");
+  private final Content ok = Content.of(ContentType.TEXT_PLAIN, "OK\n");
 
   private final boolean[] validBytes = HttpY.queryValidBytes();
 

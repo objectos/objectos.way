@@ -22,12 +22,12 @@ import objectos.http.Request;
 import objectos.http.RequestMethod;
 import objectos.http.Result;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import org.testng.annotations.Test;
 
 public class HandlerIfMethodTest {
 
-  private final Content content = Content.of(MediaType.TEXT_PLAIN, "Cond");
+  private final Content content = Content.of(ContentType.TEXT_PLAIN, "Cond");
 
   private final Handler handler = new HandlerResult(content);
 

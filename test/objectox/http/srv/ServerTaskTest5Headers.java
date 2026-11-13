@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 import objectos.http.HeaderName;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.way.Y;
 import objectos.y.SocketY;
 import objectox.http.HeaderNamePojo;
@@ -38,7 +38,7 @@ import org.testng.annotations.Test;
 
 public class ServerTaskTest5Headers {
 
-  private final Content ok = Content.of(MediaType.TEXT_PLAIN, "OK\n");
+  private final Content ok = Content.of(ContentType.TEXT_PLAIN, "OK\n");
 
   @DataProvider
   public Object[][] validProvider() {

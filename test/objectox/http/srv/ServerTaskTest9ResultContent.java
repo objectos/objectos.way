@@ -18,8 +18,8 @@ package objectox.http.srv;
 import static org.testng.Assert.assertEquals;
 
 import objectos.http.media.Content;
+import objectos.http.media.ContentType;
 import objectos.http.media.ContentY;
-import objectos.http.media.MediaType;
 import org.testng.annotations.Test;
 
 public class ServerTaskTest9ResultContent {
@@ -28,7 +28,7 @@ public class ServerTaskTest9ResultContent {
   public void fixedLength01() {
     assertEquals(
         ServerTaskY.resp(opts -> {
-          opts.host("www.example.com", _ -> Content.of(MediaType.TEXT_PLAIN, "1"));
+          opts.host("www.example.com", _ -> Content.of(ContentType.TEXT_PLAIN, "1"));
 
           opts.socket("""
           GET /1 HTTP/1.1\r
@@ -56,7 +56,7 @@ public class ServerTaskTest9ResultContent {
 
     assertEquals(
         ServerTaskY.resp(opts -> {
-          opts.host("www.example.com", _ -> Content.of(MediaType.TEXT_PLAIN, veryLong));
+          opts.host("www.example.com", _ -> Content.of(ContentType.TEXT_PLAIN, veryLong));
 
           opts.socket("""
           GET /1 HTTP/1.1\r
@@ -84,7 +84,7 @@ public class ServerTaskTest9ResultContent {
 
     assertEquals(
         ServerTaskY.resp(opts -> {
-          opts.host("www.example.com", _ -> Content.of(MediaType.TEXT_PLAIN, veryLong));
+          opts.host("www.example.com", _ -> Content.of(ContentType.TEXT_PLAIN, veryLong));
 
           opts.socket("""
           HEAD /1 HTTP/1.1\r
@@ -107,7 +107,7 @@ public class ServerTaskTest9ResultContent {
   @Test(description = "1 chunk")
   public void chunked01() {
     final Content media;
-    media = ContentY.chunked(MediaType.TEXT_PLAIN, 64);
+    media = ContentY.chunked(ContentType.TEXT_PLAIN, 64);
 
     assertEquals(
         ServerTaskY.resp(opts -> {
@@ -141,7 +141,7 @@ public class ServerTaskTest9ResultContent {
   @Test(description = "1 chunk + zero-pad")
   public void chunked02() {
     final Content media;
-    media = ContentY.chunked(MediaType.TEXT_PLAIN, 15);
+    media = ContentY.chunked(ContentType.TEXT_PLAIN, 15);
 
     assertEquals(
         ServerTaskY.resp(opts -> {
@@ -186,7 +186,7 @@ public class ServerTaskTest9ResultContent {
     // 2 = CR + LF (after data)
     // 5 = 0 + CR + LF + CR + LF
     final Content media;
-    media = ContentY.chunked(MediaType.TEXT_PLAIN, 256 - TEXT_RESP_LEN - 4 - 2 - 5);
+    media = ContentY.chunked(ContentType.TEXT_PLAIN, 256 - TEXT_RESP_LEN - 4 - 2 - 5);
 
     final String expectedResponse;
     expectedResponse = """
@@ -240,7 +240,7 @@ public class ServerTaskTest9ResultContent {
     mediaLength += 1 + 5;
 
     final Content media;
-    media = ContentY.chunked(MediaType.TEXT_PLAIN, mediaLength);
+    media = ContentY.chunked(ContentType.TEXT_PLAIN, mediaLength);
 
     final String expectedResponse;
     expectedResponse = """
@@ -285,8 +285,8 @@ public class ServerTaskTest9ResultContent {
     final String contentType;
     contentType = contentTypeToFillResponseHeaders(256);
 
-    final MediaType type;
-    type = MediaType.of(contentType);
+    final ContentType type;
+    type = ContentType.of(contentType);
 
     final Content media;
     media = ContentY.chunked(type, 240);
@@ -345,7 +345,7 @@ public class ServerTaskTest9ResultContent {
     mediaLength += 1;
 
     final Content media;
-    media = ContentY.chunked(MediaType.TEXT_PLAIN, mediaLength);
+    media = ContentY.chunked(ContentType.TEXT_PLAIN, mediaLength);
 
     final String expectedResponse;
     expectedResponse = """

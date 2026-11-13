@@ -87,7 +87,7 @@ public final class ContentY {
     }
   }
 
-  public static Content chunked(MediaType contentType, int length) {
+  public static Content chunked(ContentType contentType, int length) {
     final Chunked chunked;
     chunked = new Chunked(length);
 

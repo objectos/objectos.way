@@ -23,7 +23,7 @@ import objectos.http.Handler;
 import objectos.http.Request;
 import objectos.http.Result;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -57,9 +57,9 @@ public class HandlerListTest {
     assertEquals(res.handlers(), list);
   }
 
-  private final Content c01 = Content.of(MediaType.TEXT_PLAIN, "C01");
+  private final Content c01 = Content.of(ContentType.TEXT_PLAIN, "C01");
 
-  private final Content c02 = Content.of(MediaType.TEXT_PLAIN, "C02");
+  private final Content c02 = Content.of(ContentType.TEXT_PLAIN, "C02");
 
   private final Handler h01 = new HandlerResult(c01);
 

@@ -20,7 +20,7 @@ import static org.testng.Assert.assertEquals;
 import java.util.List;
 import java.util.function.Consumer;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectox.http.RequestMethodEnum;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -109,7 +109,7 @@ public class RequestTest {
     assertEquals(http.header(name), "some value");
   }
 
-  private final Content content = Content.of(MediaType.TEXT_PLAIN, "TC01");
+  private final Content content = Content.of(ContentType.TEXT_PLAIN, "TC01");
 
   private final Handler moduleInterop = Handler.create(r -> {
     r.at("/tc01", content);
@@ -178,7 +178,7 @@ public class RequestTest {
     final Result res;
     res = handler.handle(http);
 
-    assertEquals(res, Content.of(MediaType.TEXT_PLAIN, "OK\n"));
+    assertEquals(res, Content.of(ContentType.TEXT_PLAIN, "OK\n"));
   }
 
   private Result requireUser(Request http) {
@@ -188,7 +188,7 @@ public class RequestTest {
     if (user == null) {
       return Redirection.found("/login");
     } else {
-      return Content.of(MediaType.TEXT_PLAIN, "OK\n");
+      return Content.of(ContentType.TEXT_PLAIN, "OK\n");
     }
   }
 

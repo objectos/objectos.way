@@ -22,7 +22,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.lang.Throwables;
 import objectos.way.Y;
 import objectos.y.SocketY;
@@ -97,7 +97,7 @@ public class ServerTaskTest2Path {
     return new Object[] {raw, path, description};
   }
 
-  private final Content ok = Content.of(MediaType.TEXT_PLAIN, "OK\n");
+  private final Content ok = Content.of(ContentType.TEXT_PLAIN, "OK\n");
 
   @Test(dataProvider = "pathValidProvider")
   public void pathValid(String raw, String path, String description) {

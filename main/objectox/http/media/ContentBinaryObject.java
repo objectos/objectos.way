@@ -18,11 +18,11 @@ package objectox.http.media;
 import java.io.IOException;
 import java.io.OutputStream;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.lang.BinaryObject;
 import objectos.lang.Testable;
 
-public record ContentBinaryObject(MediaType contentType, BinaryObject contents) implements Content {
+public record ContentBinaryObject(ContentType contentType, BinaryObject contents) implements Content {
 
   @Override
   public final void binaryTo(OutputStream out) throws IOException {

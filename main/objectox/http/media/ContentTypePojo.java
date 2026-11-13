@@ -15,17 +15,17 @@
  */
 package objectox.http.media;
 
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 
-public record MediaTypePojo(String fullType) implements MediaType {
+public record ContentTypePojo(String fullType) implements ContentType {
 
-  public static MediaTypePojo of0(String fullType) {
-    final MediaTypeValidator validator;
-    validator = new MediaTypeValidator(fullType);
+  public static ContentTypePojo of0(String fullType) {
+    final ContentTypeValidator validator;
+    validator = new ContentTypeValidator(fullType);
 
     validator.validate();
 
-    return new MediaTypePojo(fullType);
+    return new ContentTypePojo(fullType);
   }
 
 }

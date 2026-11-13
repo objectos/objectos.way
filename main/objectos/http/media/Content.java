@@ -23,7 +23,7 @@ import objectos.lang.BinaryObject;
 import objectox.http.media.ContentBinaryObject;
 import objectox.http.media.ContentBytes;
 
-/// Represents content associated to a `MediaType` to be transmitted over the
+/// Represents content associated to a `ContentType` to be transmitted over the
 /// HTTP protocol.
 public sealed interface Content
     extends
@@ -41,7 +41,7 @@ public sealed interface Content
   /// @param contents the string providing the `UTF-8` bytes
   ///
   /// @return a newly created content object
-  static Content of(MediaType contentType, BinaryObject contents) {
+  static Content of(ContentType contentType, BinaryObject contents) {
     return new ContentBinaryObject(
         Objects.requireNonNull(contentType, "contentType == null"),
 
@@ -55,8 +55,8 @@ public sealed interface Content
   /// @param bytes the contents
   ///
   /// @return a newly created content object
-  static Content of(MediaType contentType, byte[] bytes) {
-    final MediaType type;
+  static Content of(ContentType contentType, byte[] bytes) {
+    final ContentType type;
     type = Objects.requireNonNull(contentType, "contentType == null");
 
     final byte[] value;
@@ -72,8 +72,8 @@ public sealed interface Content
   /// @param contents the string providing the `UTF-8` bytes
   ///
   /// @return a newly created content object
-  static Content of(MediaType contentType, String contents) {
-    final MediaType type;
+  static Content of(ContentType contentType, String contents) {
+    final ContentType type;
     type = Objects.requireNonNull(contentType, "contentType == null");
 
     final byte[] value;

@@ -20,7 +20,7 @@ import java.nio.file.Path;
 import java.util.function.Consumer;
 import objectos.http.media.Content;
 import objectos.http.media.ContentProvider;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.lang.BinaryObject;
 import objectos.way.Note;
 
@@ -96,7 +96,7 @@ public sealed interface StyleSheet extends BinaryObject, ContentProvider permits
 
   @Override
   default Content toContent() {
-    return Content.of(MediaType.TEXT_CSS, this);
+    return Content.of(ContentType.TEXT_CSS, this);
   }
 
   /**

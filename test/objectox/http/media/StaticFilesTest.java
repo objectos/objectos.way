@@ -37,7 +37,7 @@ import objectos.http.StaticFile;
 import objectos.http.Status;
 import objectos.http.media.Content;
 import objectos.http.media.ContentProvider;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.lang.Stage;
 import objectos.way.Y;
 import objectos.y.BasicFileAttributesY;
@@ -237,8 +237,8 @@ public class StaticFilesTest {
   @DataProvider
   public Object[][] passThroughProvider() {
     return new Object[][] {
-        {Content.of(MediaType.TEXT_PLAIN, "ok\n")},
-        {(ContentProvider) () -> Content.of(MediaType.TEXT_PLAIN, "ok\n")},
+        {Content.of(ContentType.TEXT_PLAIN, "ok\n")},
+        {(ContentProvider) () -> Content.of(ContentType.TEXT_PLAIN, "ok\n")},
         {Response.create(_ -> {})},
         {Status.NOT_FOUND}
     };
@@ -267,7 +267,7 @@ public class StaticFilesTest {
       });
 
       final Content content;
-      content = Content.of(MediaType.TEXT_PLAIN, "CONTENT\n");
+      content = Content.of(ContentType.TEXT_PLAIN, "CONTENT\n");
 
       final StaticFile file;
       file = StaticFile.of(content);
@@ -314,7 +314,7 @@ public class StaticFilesTest {
       });
 
       final Content content;
-      content = Content.of(MediaType.TEXT_PLAIN, "CONTENT\n");
+      content = Content.of(ContentType.TEXT_PLAIN, "CONTENT\n");
 
       final StaticFile file;
       file = StaticFile.of(content);

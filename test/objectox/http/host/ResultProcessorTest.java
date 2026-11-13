@@ -26,7 +26,7 @@ import objectos.http.StaticFile;
 import objectos.http.Status;
 import objectos.http.media.Content;
 import objectos.http.media.ContentProvider;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.lang.Throwables;
 import objectox.http.resp.ResponseY;
 import org.testng.annotations.Test;
@@ -40,7 +40,7 @@ public class ResultProcessorTest {
   @Test
   public void content() {
     final Response res;
-    res = subject.process(Content.of(MediaType.TEXT_PLAIN, "OK\n"));
+    res = subject.process(Content.of(ContentType.TEXT_PLAIN, "OK\n"));
 
     assertEquals(
         ResponseY.toString(res),
@@ -59,7 +59,7 @@ public class ResultProcessorTest {
   @Test
   public void contentProvider() {
     final Content content;
-    content = Content.of(MediaType.TEXT_PLAIN, "OK\n");
+    content = Content.of(ContentType.TEXT_PLAIN, "OK\n");
 
     final ContentProvider provider;
     provider = () -> content;
@@ -119,7 +119,7 @@ public class ResultProcessorTest {
   @Test
   public void staticFile() {
     final Content content;
-    content = Content.of(MediaType.TEXT_PLAIN, "OK\n");
+    content = Content.of(ContentType.TEXT_PLAIN, "OK\n");
 
     final StaticFile file;
     file = StaticFile.of(content);

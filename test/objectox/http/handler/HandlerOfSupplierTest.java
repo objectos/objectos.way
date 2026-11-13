@@ -22,7 +22,7 @@ import java.util.function.Supplier;
 import objectos.http.Handler;
 import objectos.http.Result;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -31,7 +31,7 @@ public class HandlerOfSupplierTest {
   @Test
   public void handle01() {
     final Content content;
-    content = Content.of(MediaType.TEXT_PLAIN, "HandlerOfSupplier");
+    content = Content.of(ContentType.TEXT_PLAIN, "HandlerOfSupplier");
 
     final Supplier<? extends Result> supplier;
     supplier = () -> content;

@@ -23,7 +23,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import objectos.http.media.Content;
 import objectos.http.media.ContentProvider;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.lang.BinaryObject;
 import objectox.http.Header;
 import objectox.http.resp.ResponseEntity;
@@ -36,7 +36,7 @@ public class ResponseTest {
   @Test
   public void create01() {
     final Content content;
-    content = Content.of(MediaType.TEXT_PLAIN, "test");
+    content = Content.of(ContentType.TEXT_PLAIN, "test");
 
     assertEquals(
         Response.create(opts -> {
@@ -62,7 +62,7 @@ public class ResponseTest {
   @Test
   public void of01() {
     final Content content;
-    content = Content.of(MediaType.TEXT_PLAIN, "test");
+    content = Content.of(ContentType.TEXT_PLAIN, "test");
 
     assertEquals(
         Response.of(Status.NOT_FOUND, content),
@@ -82,7 +82,7 @@ public class ResponseTest {
   @Test
   public void of02() {
     final Content content;
-    content = Content.of(MediaType.TEXT_PLAIN, "test");
+    content = Content.of(ContentType.TEXT_PLAIN, "test");
 
     final ContentProvider provider;
     provider = () -> content;
@@ -105,7 +105,7 @@ public class ResponseTest {
   @Test(description = "empty string if content is not testable")
   public void toTestableText01() {
     final Content content;
-    content = Content.of(MediaType.TEXT_PLAIN, "test");
+    content = Content.of(ContentType.TEXT_PLAIN, "test");
 
     final Response subject;
     subject = Response.create(opts -> {
@@ -136,7 +136,7 @@ public class ResponseTest {
 
       @Override
       public final Content toContent() {
-        return Content.of(MediaType.TEXT_HTML, this);
+        return Content.of(ContentType.TEXT_HTML, this);
       }
 
       @Override

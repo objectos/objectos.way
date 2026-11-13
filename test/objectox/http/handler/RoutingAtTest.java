@@ -26,7 +26,7 @@ import objectos.http.Response;
 import objectos.http.StaticFile;
 import objectos.http.Status;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import org.testng.annotations.Test;
 
 public class RoutingAtTest {
@@ -120,7 +120,7 @@ public class RoutingAtTest {
   @Test(description = "at('/', GET, staticFile)")
   public void testCase05() {
     final StaticFile staticFile;
-    staticFile = StaticFile.of(Content.of(MediaType.TEXT_PLAIN, "ok\n"));
+    staticFile = StaticFile.of(Content.of(ContentType.TEXT_PLAIN, "ok\n"));
 
     assertEquals(
         create(opts -> {
@@ -144,7 +144,7 @@ public class RoutingAtTest {
   @Test(description = "at('/foo', content)")
   public void testCase06() {
     final Content content;
-    content = Content.of(MediaType.TEXT_PLAIN, "ok\n");
+    content = Content.of(ContentType.TEXT_PLAIN, "ok\n");
 
     assertEquals(
         create(opts -> {

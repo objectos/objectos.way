@@ -26,7 +26,7 @@ import java.io.InputStream;
 import java.io.UncheckedIOException;
 import objectos.http.Status;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.lang.Key;
 import objectos.y.RandomGeneratorY;
 import objectos.y.SocketY;
@@ -34,7 +34,7 @@ import org.testng.annotations.Test;
 
 public class ServerTaskTestASession {
 
-  private final Content ok = Content.of(MediaType.TEXT_PLAIN, "OK\n");
+  private final Content ok = Content.of(ContentType.TEXT_PLAIN, "OK\n");
 
   @Test
   public void session01() {
@@ -51,14 +51,14 @@ public class ServerTaskTestASession {
                 case "/1" -> {
                   req.sessionAttr(String.class, "FOO\n");
 
-                  yield Content.of(MediaType.TEXT_PLAIN, "NEW\n");
+                  yield Content.of(ContentType.TEXT_PLAIN, "NEW\n");
                 }
 
                 case "/2" -> {
                   final String attr;
                   attr = req.sessionAttr(String.class);
 
-                  yield Content.of(MediaType.TEXT_PLAIN, attr);
+                  yield Content.of(ContentType.TEXT_PLAIN, attr);
                 }
 
                 default -> Status.NOT_FOUND;
@@ -243,14 +243,14 @@ public class ServerTaskTestASession {
                 case "/1" -> {
                   req.sessionAttr(testKey, "FOO\n");
 
-                  yield Content.of(MediaType.TEXT_PLAIN, "NEW\n");
+                  yield Content.of(ContentType.TEXT_PLAIN, "NEW\n");
                 }
 
                 case "/2" -> {
                   final String attr;
                   attr = req.sessionAttr(testKey);
 
-                  yield Content.of(MediaType.TEXT_PLAIN, attr);
+                  yield Content.of(ContentType.TEXT_PLAIN, attr);
                 }
 
                 default -> Status.NOT_FOUND;
@@ -311,7 +311,7 @@ public class ServerTaskTestASession {
                 case "/1" -> {
                   req.sessionAttr(String.class, "FOO\n");
 
-                  yield Content.of(MediaType.TEXT_PLAIN, "NEW\n");
+                  yield Content.of(ContentType.TEXT_PLAIN, "NEW\n");
                 }
 
                 case "/2" -> {
@@ -320,7 +320,7 @@ public class ServerTaskTestASession {
 
                   req.sessionInvalidate();
 
-                  yield Content.of(MediaType.TEXT_PLAIN, attr);
+                  yield Content.of(ContentType.TEXT_PLAIN, attr);
                 }
 
                 case "/3" -> {
@@ -403,7 +403,7 @@ public class ServerTaskTestASession {
                 case "/1" -> {
                   req.sessionAttr(String.class, "FOO\n");
 
-                  yield Content.of(MediaType.TEXT_PLAIN, "NEW\n");
+                  yield Content.of(ContentType.TEXT_PLAIN, "NEW\n");
                 }
 
                 case "/2" -> {
@@ -412,7 +412,7 @@ public class ServerTaskTestASession {
 
                   req.sessionAttr(String.class, null);
 
-                  yield Content.of(MediaType.TEXT_PLAIN, attr);
+                  yield Content.of(ContentType.TEXT_PLAIN, attr);
                 }
 
                 case "/3" -> {

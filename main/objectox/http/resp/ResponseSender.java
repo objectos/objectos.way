@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.Map;
 import objectos.http.HeaderName;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.internal.Bytes;
 import objectos.lang.BinaryObject;
 import objectox.http.Header;
@@ -162,7 +162,7 @@ public final class ResponseSender {
 
       case ResponseEntity.OfContent(Content content) -> {
         switch (content) {
-          case ContentBinaryObject(MediaType contentType, BinaryObject contents) -> {
+          case ContentBinaryObject(ContentType contentType, BinaryObject contents) -> {
             header(HeaderName.CONTENT_TYPE, contentType.fullType());
 
             header(HeaderName.TRANSFER_ENCODING, "chunked");
@@ -178,7 +178,7 @@ public final class ResponseSender {
             }
           }
 
-          case ContentBytes(MediaType contentType, byte[] bytes) -> {
+          case ContentBytes(ContentType contentType, byte[] bytes) -> {
             header(HeaderName.CONTENT_TYPE, contentType.fullType());
 
             final int length;

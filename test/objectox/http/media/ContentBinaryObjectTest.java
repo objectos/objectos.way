@@ -20,7 +20,7 @@ import static org.testng.Assert.assertEquals;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.lang.BinaryObject;
 import objectos.lang.Testable;
 import org.testng.annotations.Test;
@@ -43,7 +43,7 @@ public class ContentBinaryObjectTest {
     data = new Data("Not Testable");
 
     final ContentBinaryObject subject;
-    subject = new ContentBinaryObject(MediaType.TEXT_PLAIN, data);
+    subject = new ContentBinaryObject(ContentType.TEXT_PLAIN, data);
 
     assertEquals(subject.toTestableText(), """
     text/plain; charset=utf-8
@@ -72,7 +72,7 @@ public class ContentBinaryObjectTest {
     data = new Data("Am Testable");
 
     final ContentBinaryObject subject;
-    subject = new ContentBinaryObject(MediaType.TEXT_PLAIN, data);
+    subject = new ContentBinaryObject(ContentType.TEXT_PLAIN, data);
 
     assertEquals(subject.toTestableText(), """
     text/plain; charset=utf-8

@@ -22,7 +22,7 @@ import objectos.http.HeaderName;
 import objectos.http.RequestMethod;
 import objectos.http.Status;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.way.Note;
 import objectox.http.HttpClientException;
 import objectox.http.HttpServerException;
@@ -140,7 +140,7 @@ final class ServerTaskLoop {
 
       opts.header(HeaderName.CONNECTION, "close");
 
-      opts.send(Content.of(MediaType.TEXT_PLAIN, message));
+      opts.send(Content.of(ContentType.TEXT_PLAIN, message));
     });
   }
 

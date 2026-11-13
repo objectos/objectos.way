@@ -22,7 +22,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import objectos.html.markup.ElementMarkup;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.script.Js;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -1960,7 +1960,7 @@ public class TemplateTest {
     html = template.compile();
 
     final Content content;
-    content = Content.of(MediaType.TEXT_HTML, html);
+    content = Content.of(ContentType.TEXT_HTML, html);
 
     final ByteArrayOutputStream out;
     out = new ByteArrayOutputStream();

@@ -113,8 +113,8 @@ final class StaticFilesTypesBuilder {
     final String fullType;
     fullType = value.trim();
 
-    final MediaTypeValidator validator;
-    validator = new MediaTypeValidator(fullType);
+    final ContentTypeValidator validator;
+    validator = new ContentTypeValidator(fullType);
 
     validator.validate();
 

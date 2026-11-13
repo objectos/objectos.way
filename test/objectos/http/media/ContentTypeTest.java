@@ -20,28 +20,28 @@ import static org.testng.Assert.assertEquals;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-public class MediaTypeTest {
+public class ContentTypeTest {
 
   @DataProvider
   public Object[][] fullTypeProvider() {
     return new Object[][] {
-        {MediaType.APPLICATION_OCTET_STREAM, "application/octet-stream"},
-        {MediaType.IMAGE_JPEG, "image/jpeg"},
-        {MediaType.IMAGE_PNG, "image/png"},
-        {MediaType.IMAGE_WEBP, "image/webp"},
-        {MediaType.IMAGE_AVIF, "image/avif"},
-        {MediaType.IMAGE_GIF, "image/gif"},
-        {MediaType.IMAGE_SVG, "image/svg+xml"},
-        {MediaType.TEXT_CSS, "text/css; charset=utf-8"},
-        {MediaType.TEXT_HTML, "text/html; charset=utf-8"},
-        {MediaType.TEXT_JAVASCRIPT, "text/javascript; charset=utf-8"},
-        {MediaType.TEXT_PLAIN, "text/plain; charset=utf-8"},
-        {MediaType.TEXT_XML, "text/xml"}
+        {ContentType.APPLICATION_OCTET_STREAM, "application/octet-stream"},
+        {ContentType.IMAGE_JPEG, "image/jpeg"},
+        {ContentType.IMAGE_PNG, "image/png"},
+        {ContentType.IMAGE_WEBP, "image/webp"},
+        {ContentType.IMAGE_AVIF, "image/avif"},
+        {ContentType.IMAGE_GIF, "image/gif"},
+        {ContentType.IMAGE_SVG, "image/svg+xml"},
+        {ContentType.TEXT_CSS, "text/css; charset=utf-8"},
+        {ContentType.TEXT_HTML, "text/html; charset=utf-8"},
+        {ContentType.TEXT_JAVASCRIPT, "text/javascript; charset=utf-8"},
+        {ContentType.TEXT_PLAIN, "text/plain; charset=utf-8"},
+        {ContentType.TEXT_XML, "text/xml"}
     };
   }
 
   @Test(dataProvider = "fullTypeProvider")
-  public void fullType(MediaType subject, String expected) {
+  public void fullType(ContentType subject, String expected) {
     assertEquals(subject.fullType(), expected);
   }
 
@@ -56,8 +56,8 @@ public class MediaTypeTest {
 
   @Test(dataProvider = "ofProvider")
   public void of(String fullType) {
-    final MediaType subject;
-    subject = MediaType.of(fullType);
+    final ContentType subject;
+    subject = ContentType.of(fullType);
 
     assertEquals(subject.fullType(), fullType);
   }

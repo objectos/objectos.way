@@ -18,7 +18,7 @@ package objectox.http.srv;
 import static org.testng.Assert.assertEquals;
 
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.way.Y;
 import objectos.y.SocketY;
 import objectox.http.Version0;
@@ -28,7 +28,7 @@ import org.testng.annotations.Test;
 
 public class ServerTaskTest4Version {
 
-  private final Content ok = Content.of(MediaType.TEXT_PLAIN, "OK\n");
+  private final Content ok = Content.of(ContentType.TEXT_PLAIN, "OK\n");
 
   @DataProvider
   public Object[][] versionValidProvider() {

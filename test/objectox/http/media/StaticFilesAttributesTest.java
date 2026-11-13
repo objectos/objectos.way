@@ -24,7 +24,7 @@ import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.internal.IOFunction;
 import objectos.lang.Throwables;
 import objectos.way.Note;
@@ -174,7 +174,7 @@ public class StaticFilesAttributesTest {
     subject = new StaticFilesAttributes(noteSink, reader);
 
     final Content c;
-    c = Content.of(MediaType.TEXT_PLAIN, "Created!");
+    c = Content.of(ContentType.TEXT_PLAIN, "Created!");
 
     final BasicFileAttributes res;
     res = subject.readOrCreate(path, c);

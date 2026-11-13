@@ -20,9 +20,9 @@ import java.io.OutputStream;
 import java.util.Arrays;
 import java.util.Objects;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 
-public record ContentBytes(MediaType contentType, byte[] bytes) implements Content {
+public record ContentBytes(ContentType contentType, byte[] bytes) implements Content {
 
   @Override
   public final void binaryTo(OutputStream out) throws IOException {

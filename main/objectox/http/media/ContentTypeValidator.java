@@ -17,7 +17,7 @@ package objectox.http.media;
 
 import objectos.internal.Ascii;
 
-public final class MediaTypeValidator {
+public final class ContentTypeValidator {
 
   private static final byte[] TABLE;
 
@@ -77,7 +77,7 @@ public final class MediaTypeValidator {
 
   private final String fullType;
 
-  public MediaTypeValidator(String fullType) {
+  public ContentTypeValidator(String fullType) {
     this.fullType = fullType;
   }
 

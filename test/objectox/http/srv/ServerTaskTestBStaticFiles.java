@@ -29,7 +29,7 @@ import objectos.http.Result;
 import objectos.http.StaticFile;
 import objectos.http.StaticFilesOptions;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.way.Y;
 import objectos.y.PathY;
 import objectos.y.SocketY;
@@ -275,7 +275,7 @@ public class ServerTaskTestBStaticFiles {
         host.name = "www.example.com";
 
         final Content content;
-        content = Content.of(MediaType.TEXT_PLAIN, "CCCC\n");
+        content = Content.of(ContentType.TEXT_PLAIN, "CCCC\n");
 
         final StaticFile staticFile;
         staticFile = StaticFile.of(content);

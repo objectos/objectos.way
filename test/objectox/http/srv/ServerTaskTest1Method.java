@@ -19,7 +19,7 @@ import static org.testng.Assert.assertEquals;
 
 import java.io.IOException;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.lang.Throwables;
 import objectos.way.Y;
 import objectos.y.SocketY;
@@ -30,7 +30,7 @@ import org.testng.annotations.Test;
 @SuppressWarnings("exports")
 public class ServerTaskTest1Method {
 
-  private final Content ok = Content.of(MediaType.TEXT_PLAIN, "OK\n");
+  private final Content ok = Content.of(ContentType.TEXT_PLAIN, "OK\n");
 
   @DataProvider
   public Object[][] methodProvider() {

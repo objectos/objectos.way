@@ -31,8 +31,8 @@ import objectos.http.Redirection;
 import objectos.http.Response;
 import objectos.http.Status;
 import objectos.http.media.Content;
+import objectos.http.media.ContentType;
 import objectos.http.media.ContentY;
-import objectos.http.media.MediaType;
 import objectos.lang.Throwables;
 import objectos.y.InputStreamY;
 import objectos.y.OutputStreamY;
@@ -84,7 +84,7 @@ public class ServerTaskTest9ResultResponse {
 
             resp.date();
 
-            resp.send(Content.of(MediaType.TEXT_PLAIN, "FOO\n"));
+            resp.send(Content.of(ContentType.TEXT_PLAIN, "FOO\n"));
           }));
 
           opts.socket("""
@@ -117,7 +117,7 @@ public class ServerTaskTest9ResultResponse {
 
             resp.date();
 
-            resp.send(ContentY.chunked(MediaType.TEXT_PLAIN, 4));
+            resp.send(ContentY.chunked(ContentType.TEXT_PLAIN, 4));
           }));
 
           opts.socket("""
@@ -571,7 +571,7 @@ public class ServerTaskTest9ResultResponse {
   public void ioException01() {
     assertEquals(
         ServerTaskY.resp(opts -> {
-          opts.host("www.example.com", _ -> Content.of(MediaType.TEXT_PLAIN, "OK"));
+          opts.host("www.example.com", _ -> Content.of(ContentType.TEXT_PLAIN, "OK"));
 
           opts.socket = SocketY.create(config -> {
             config.inputStream = InputStreamY.of("""

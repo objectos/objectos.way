@@ -21,7 +21,7 @@ import java.util.function.Consumer;
 import objectos.html.Html;
 import objectos.html.Template;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.script.JsLibrary;
 
 final class ServerTestHostMain implements Consumer<HostOptions> {
@@ -47,7 +47,7 @@ final class ServerTestHostMain implements Consumer<HostOptions> {
     final Html html;
     html = home.compile();
 
-    return Content.of(MediaType.TEXT_HTML, html);
+    return Content.of(ContentType.TEXT_HTML, html);
   }
 
   private void routes(Routing r) {

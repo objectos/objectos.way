@@ -27,7 +27,7 @@ import objectos.http.Result;
 import objectos.http.StaticFile;
 import objectos.http.Status;
 import objectos.http.media.Content;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
@@ -36,13 +36,13 @@ public class HandlerResultTest {
   @DataProvider
   public Iterator<Result> handleProvider() {
     return List.<Result> of(
-        Content.of(MediaType.TEXT_PLAIN, "foo"),
+        Content.of(ContentType.TEXT_PLAIN, "foo"),
 
         Redirection.found("/login"),
 
         Response.create(_ -> {}),
 
-        StaticFile.of(Content.of(MediaType.TEXT_PLAIN, "static")),
+        StaticFile.of(Content.of(ContentType.TEXT_PLAIN, "static")),
 
         Status.NOT_FOUND
     ).iterator();

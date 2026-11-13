@@ -20,7 +20,7 @@ import static org.testng.Assert.assertEquals;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.lang.BinaryObject;
 import objectos.lang.Testable;
 import org.testng.annotations.Test;
@@ -48,7 +48,7 @@ public class StaticFileContentTest {
     data = new Data("Am Testable");
 
     final ContentBinaryObject content;
-    content = new ContentBinaryObject(MediaType.TEXT_PLAIN, data);
+    content = new ContentBinaryObject(ContentType.TEXT_PLAIN, data);
 
     final StaticFileContent subject;
     subject = new StaticFileContent(content);

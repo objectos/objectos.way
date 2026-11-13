@@ -23,7 +23,7 @@ import objectos.http.HeaderName;
 import objectos.http.Status;
 import objectos.http.media.Content;
 import objectos.http.media.ContentProvider;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import objectos.y.PathY;
 import objectox.http.Header;
 import org.testng.annotations.Test;
@@ -220,7 +220,7 @@ public class ResponseBuilderTest {
   @Test(description = "send(content)")
   public void send02() {
     final Content content;
-    content = Content.of(MediaType.TEXT_PLAIN, "ok\n");
+    content = Content.of(ContentType.TEXT_PLAIN, "ok\n");
 
     final ResponseBuilder builder;
     builder = new ResponseBuilder();
@@ -245,7 +245,7 @@ public class ResponseBuilderTest {
   @Test(description = "send(provider)")
   public void send03() {
     final Content content;
-    content = Content.of(MediaType.TEXT_PLAIN, "ok\n");
+    content = Content.of(ContentType.TEXT_PLAIN, "ok\n");
 
     final ContentProvider provider;
     provider = () -> content;

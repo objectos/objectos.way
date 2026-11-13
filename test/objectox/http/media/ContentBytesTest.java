@@ -20,7 +20,7 @@ import static org.testng.Assert.assertEquals;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.concurrent.ThreadLocalRandom;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 import org.testng.annotations.Test;
 
 public class ContentBytesTest {
@@ -60,7 +60,7 @@ public class ContentBytesTest {
     random.nextBytes(bytes);
 
     final ContentBytes subject;
-    subject = new ContentBytes(MediaType.APPLICATION_OCTET_STREAM, bytes);
+    subject = new ContentBytes(ContentType.APPLICATION_OCTET_STREAM, bytes);
 
     assertEquals(subject.toTestableText(), """
     application/octet-stream

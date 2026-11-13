@@ -17,7 +17,7 @@ package objectos.script;
 
 import objectos.http.media.Content;
 import objectos.http.media.ContentProvider;
-import objectos.http.media.MediaType;
+import objectos.http.media.ContentType;
 
 /// Represents the source code of the Objectos Script JS library.
 public final class JsLibrary implements ContentProvider {
@@ -45,7 +45,7 @@ public final class JsLibrary implements ContentProvider {
   /// @return a newly created `Content` object
   @Override
   public final Content toContent() {
-    return Content.of(MediaType.TEXT_JAVASCRIPT, value);
+    return Content.of(ContentType.TEXT_JAVASCRIPT, value);
   }
 
   /// Returns the JS library source code.
