@@ -28,7 +28,7 @@ public sealed interface StaticFilesOptions permits StaticFilesStageBuilder {
   .java: text/plain; charset=utf-8
   .html: text/html; charset=utf-8
   .txt: text/plain; charset=utf-8
-  .xml: text/xml; charset=utf-8
+  .xml: application/xml
 
   .ico: image/vnd.microsoft.icon
   .jpg: image/jpeg

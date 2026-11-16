@@ -17,6 +17,8 @@ package objectos.http.media;
 
 import static org.testng.Assert.assertEquals;
 
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
@@ -26,6 +28,7 @@ public class ContentTypeTest {
   public Object[][] fullTypeProvider() {
     return new Object[][] {
         {ContentType.APPLICATION_OCTET_STREAM, "application/octet-stream"},
+        {ContentType.APPLICATION_XML, "application/xml"},
         {ContentType.IMAGE_JPEG, "image/jpeg"},
         {ContentType.IMAGE_PNG, "image/png"},
         {ContentType.IMAGE_WEBP, "image/webp"},
@@ -35,8 +38,7 @@ public class ContentTypeTest {
         {ContentType.TEXT_CSS, "text/css; charset=utf-8"},
         {ContentType.TEXT_HTML, "text/html; charset=utf-8"},
         {ContentType.TEXT_JAVASCRIPT, "text/javascript; charset=utf-8"},
-        {ContentType.TEXT_PLAIN, "text/plain; charset=utf-8"},
-        {ContentType.TEXT_XML, "text/xml"}
+        {ContentType.TEXT_PLAIN, "text/plain; charset=utf-8"}
     };
   }
 
@@ -60,6 +62,27 @@ public class ContentTypeTest {
     subject = ContentType.of(fullType);
 
     assertEquals(subject.fullType(), fullType);
+  }
+
+  @DataProvider
+  public Object[][] charsetOrProvider() {
+    return new Object[][] {
+        {ContentType.TEXT_HTML, StandardCharsets.US_ASCII, StandardCharsets.UTF_8},
+        {ContentType.APPLICATION_XML, StandardCharsets.UTF_8, StandardCharsets.UTF_8},
+        {ContentType.of("text/csv; charset=iso-8859-1"), StandardCharsets.UTF_8, StandardCharsets.ISO_8859_1},
+        {ContentType.of("text/html"), StandardCharsets.UTF_8, StandardCharsets.UTF_8},
+        {ContentType.of("application/json"), StandardCharsets.UTF_8, StandardCharsets.UTF_8}
+    };
+  }
+
+  @Test(dataProvider = "charsetOrProvider")
+  public void charsetOr(ContentType subject, Charset defaultValue, Charset expected) {
+    assertEquals(subject.charsetOr(defaultValue), expected);
+  }
+
+  @Test(expectedExceptions = NullPointerException.class)
+  public void charsetOrNullDefault() {
+    ContentType.APPLICATION_XML.charsetOr(null);
   }
 
 }

@@ -17,6 +17,7 @@ package objectox.http.media;
 
 import java.util.HashMap;
 import java.util.Map;
+import objectos.http.media.ContentType;
 
 final class StaticFilesTypesBuilder {
 
@@ -113,12 +114,13 @@ final class StaticFilesTypesBuilder {
     final String fullType;
     fullType = value.trim();
 
-    final ContentTypeValidator validator;
-    validator = new ContentTypeValidator(fullType);
+    final ContentTypeParser parser;
+    parser = new ContentTypeParser(fullType);
 
-    validator.validate();
+    final ContentType contentType;
+    contentType = parser.parse();
 
-    return fullType;
+    return contentType.fullType();
   }
 
 }

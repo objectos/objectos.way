@@ -15,9 +15,11 @@
  */
 package objectox.http.media;
 
+import java.nio.charset.Charset;
+import objectos.http.media.ContentType;
 import objectos.internal.Ascii;
 
-public final class ContentTypeValidator {
+public final class ContentTypeParser {
 
   private static final byte[] TABLE;
 
@@ -77,11 +79,11 @@ public final class ContentTypeValidator {
 
   private final String fullType;
 
-  public ContentTypeValidator(String fullType) {
+  public ContentTypeParser(String fullType) {
     this.fullType = fullType;
   }
 
-  public final void validate() {
+  public final ContentType parse() {
     final int length;
     length = validateLength();
 
@@ -89,6 +91,73 @@ public final class ContentTypeValidator {
     state = validateMain(length);
 
     validateEnd(state);
+
+    final Charset charset;
+    charset = parseCharset();
+
+    return new ContentTypePojo(fullType, charset);
+  }
+
+  private Charset parseCharset() {
+    Charset result;
+    result = null;
+
+    int index;
+    index = fullType.indexOf(';');
+
+    while (index >= 0) {
+      final int next;
+      next = fullType.indexOf(';', index + 1);
+
+      final int end;
+      end = next < 0 ? fullType.length() : next;
+
+      final String parameter;
+      parameter = fullType.substring(index + 1, end);
+
+      final String trimmed;
+      trimmed = parameter.trim();
+
+      final int equals;
+      equals = trimmed.indexOf('=');
+
+      if (equals >= 0) {
+        final String parameterName;
+        parameterName = trimmed.substring(0, equals);
+
+        if (parameterName.equalsIgnoreCase("charset")) {
+          if (result != null) {
+            final String msg;
+            msg = "Multiple charset parameters are not allowed";
+
+            throw new IllegalArgumentException(msg);
+          }
+
+          final String parameterValue;
+          parameterValue = trimmed.substring(equals + 1);
+
+          final String value;
+          value = parameterValue.trim();
+
+          result = parseCharsetValue(value);
+        }
+      }
+
+      index = next;
+    }
+
+    return result;
+  }
+
+  private Charset parseCharsetValue(String value) {
+    try {
+      return Charset.forName(value);
+    } catch (IllegalArgumentException e) {
+      final String msg;
+      msg = "Invalid charset parameter value: " + value;
+
+      throw new IllegalArgumentException(msg, e);
+    }
   }
 
   private int validateLength() {

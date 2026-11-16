@@ -17,11 +17,14 @@ package objectox.http.media;
 
 import static org.testng.Assert.assertEquals;
 
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import objectos.http.media.ContentType;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-public class ContentTypeValidatorTest {
+public class ContentTypeParserTest {
 
   @DataProvider
   public Object[][] validProvider() {
@@ -32,6 +35,17 @@ public class ContentTypeValidatorTest {
         {"text/html  ;  charset=utf-8", "with parameters"},
         {"text/html;p=v", "with parameters"}
     };
+  }
+
+  @Test(dataProvider = "validProvider")
+  public void valid(String fullType, String description) {
+    final ContentTypeParser parser;
+    parser = new ContentTypeParser(fullType);
+
+    final ContentType contentType;
+    contentType = parser.parse();
+
+    assertEquals(contentType.fullType(), fullType);
   }
 
   @DataProvider
@@ -46,31 +60,55 @@ public class ContentTypeValidatorTest {
         {" ", "Type must begin with ALPHA or DIGIT, but found ' '"},
         {"image/png; charset=utf-8", "Parameters are only allowed on text types"},
         {"text/html &", "Expected the ';' character but found '&' instead"},
+        {"text/html; charset=utf-8; charset=iso-8859-1", "Multiple charset parameters are not allowed"},
+        {"text/html; charset=does-not-exist", "Invalid charset parameter value: does-not-exist"}
     };
   }
 
-  @Test(dataProvider = "validProvider")
-
-  public void valid(String fullType, String description) {
-    final ContentTypeValidator validator;
-    validator = new ContentTypeValidator(fullType);
-
-    validator.validate();
-  }
-
   @Test(dataProvider = "invalidProvider")
-
   public void invalid(String fullType, String message) {
     try {
-      final ContentTypeValidator validator;
-      validator = new ContentTypeValidator(fullType);
+      final ContentTypeParser parser;
+      parser = new ContentTypeParser(fullType);
 
-      validator.validate();
+      parser.parse();
 
       Assert.fail("It should have thrown");
     } catch (IllegalArgumentException expected) {
       assertEquals(expected.getMessage(), message);
     }
+  }
+
+  @DataProvider
+  public Object[][] charsetProvider() {
+    return new Object[][] {
+        {"text/html; charset=utf-8", StandardCharsets.UTF_8},
+        {"text/html; charset=iso-8859-1", StandardCharsets.ISO_8859_1},
+        {"text/html; CHARSET=UTF-8", StandardCharsets.UTF_8},
+        {"text/html; charset=utf-8; foo=bar", StandardCharsets.UTF_8},
+        {"text/html", StandardCharsets.US_ASCII},
+        {"text/html; p=v", StandardCharsets.US_ASCII},
+        {"application/json", StandardCharsets.US_ASCII}
+    };
+  }
+
+  @Test(dataProvider = "charsetProvider")
+  public void charset(String fullType, Charset expected) {
+    final ContentTypeParser parser;
+    parser = new ContentTypeParser(fullType);
+
+    final ContentType contentType;
+    contentType = parser.parse();
+
+    final Charset result;
+    result = contentType.charsetOr(StandardCharsets.US_ASCII);
+
+    assertEquals(result, expected);
+  }
+
+  @Test(expectedExceptions = NullPointerException.class)
+  public void charsetOrNullDefault() {
+    ContentType.APPLICATION_XML.charsetOr(null);
   }
 
 }

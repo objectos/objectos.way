@@ -37,7 +37,7 @@ public class StaticFilesTypesBuilderTest {
                 Map.entry(".java", "text/plain; charset=utf-8"),
                 Map.entry(".html", "text/html; charset=utf-8"),
                 Map.entry(".txt", "text/plain; charset=utf-8"),
-                Map.entry(".xml", "text/xml; charset=utf-8"),
+                Map.entry(".xml", "application/xml"),
                 Map.entry(".ico", "image/vnd.microsoft.icon"),
                 Map.entry(".jpg", "image/jpeg"),
                 Map.entry(".png", "image/png"),

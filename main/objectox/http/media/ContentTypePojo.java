@@ -15,17 +15,17 @@
  */
 package objectox.http.media;
 
+import java.nio.charset.Charset;
+import java.util.Objects;
 import objectos.http.media.ContentType;
 
-public record ContentTypePojo(String fullType) implements ContentType {
+public record ContentTypePojo(String fullType, Charset charset) implements ContentType {
 
-  public static ContentTypePojo of0(String fullType) {
-    final ContentTypeValidator validator;
-    validator = new ContentTypeValidator(fullType);
+  @Override
+  public final Charset charsetOr(Charset defaultValue) {
+    Objects.requireNonNull(defaultValue, "defaultValue == null");
 
-    validator.validate();
-
-    return new ContentTypePojo(fullType);
+    return charset != null ? charset : defaultValue;
   }
 
 }
