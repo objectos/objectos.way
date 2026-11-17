@@ -23,6 +23,8 @@ public final class ContentTypeParser {
 
   private static final byte[] TABLE;
 
+  private static final String TOKEN_CHARS = "!#$&-^_.+";
+
   private static final byte TFIRST = 1;
 
   private static final byte TCHARS = 2;
@@ -43,7 +45,7 @@ public final class ContentTypeParser {
     Ascii.fill(table, Ascii.alphaUpper(), TFIRST);
     Ascii.fill(table, Ascii.digit(), TFIRST);
 
-    Ascii.fill(table, "!#$&-^_.+", TCHARS);
+    Ascii.fill(table, TOKEN_CHARS, TCHARS);
 
     table['/'] = TSLASH;
     table[' '] = TSPACE;
@@ -77,6 +79,10 @@ public final class ContentTypeParser {
 
   }
 
+  int index;
+
+  private char c;
+
   private final String fullType;
 
   public ContentTypeParser(String fullType) {
@@ -96,6 +102,102 @@ public final class ContentTypeParser {
     charset = parseCharset();
 
     return new ContentTypePojo(fullType, charset);
+  }
+
+  final void parseSubtype() {
+    if (!hasNext()) {
+      throw illegal("Subtype must not be empty");
+    }
+
+    final byte first;
+    first = next("Subtype");
+
+    switch (first) {
+      case TFIRST -> {}
+
+      case TSEMI -> throw illegal("Subtype must not be empty");
+
+      default -> throw illegal("Subtype must begin with ALPHA or DIGIT, but found '%c'", c);
+    }
+
+    loop: while (hasNext()) {
+      final byte token;
+      token = next("Subtype");
+
+      switch (token) {
+        case TFIRST, TCHARS -> {}
+
+        case TSPACE, TSEMI -> {
+          index--;
+
+          break loop;
+        }
+
+        default -> throw illegal("Subtype may only contain ALPHA, DIGIT, and the characters %s, but found '%c'", TOKEN_CHARS, c);
+      }
+    }
+  }
+
+  final int parseType() {
+    if (!hasNext()) {
+      throw illegal("Type must not be empty");
+    }
+
+    final byte first;
+    first = next();
+
+    switch (first) {
+      case TFIRST -> {}
+
+      case TSLASH -> throw illegal("Type must not be empty");
+
+      default -> throw illegal("Type must begin with ALPHA or DIGIT, but found '%c'", c);
+    }
+
+    boolean slash = false;
+
+    loop: while (hasNext()) {
+      final byte token;
+      token = next();
+
+      switch (token) {
+        case TFIRST, TCHARS -> {}
+
+        case TSLASH -> {
+          slash = true;
+
+          break loop;
+        }
+
+        default -> throw illegal("Type may only contain ALPHA, DIGIT, and the characters %s, but found '%c'", TOKEN_CHARS, c);
+      }
+    }
+
+    if (!slash) {
+      throw illegal("Type must define a subtype");
+    }
+
+    final int result;
+    result = index - 1;
+
+    return result;
+  }
+
+  private boolean hasNext() {
+    return index < fullType.length();
+  }
+
+  private byte next() {
+    return next("Type");
+  }
+
+  private byte next(String name) {
+    final int idx;
+    idx = index++;
+
+    c = fullType.charAt(idx);
+
+    return tokenAt(idx, name);
   }
 
   private Charset parseCharset() {
@@ -158,6 +260,20 @@ public final class ContentTypeParser {
 
       throw new IllegalArgumentException(msg, e);
     }
+  }
+
+  private byte tokenAt(int idx, String name) {
+    final char c;
+    c = fullType.charAt(idx);
+
+    if (c >= 128) {
+      final String msg;
+      msg = "%s contains the invalid character: 0x%02x".formatted(name, (int) c);
+
+      throw new IllegalArgumentException(msg);
+    }
+
+    return TABLE[c];
   }
 
   private int validateLength() {
@@ -228,15 +344,15 @@ public final class ContentTypeParser {
     switch (state) {
       case SUBTYPE, PEQUALS, PVALUE -> {}
 
-      case START, TYPE -> illegal("Full type must contain the '/' character");
+      case START, TYPE -> throw illegal("Full type must contain the '/' character");
 
-      case SLASH -> illegal("Subtype must not be empty");
+      case SLASH -> throw illegal("Subtype must not be empty");
 
-      case OWS1 -> illegal("Trailing whitespace is not allowed");
+      case OWS1 -> throw illegal("Trailing whitespace is not allowed");
 
-      case SEMICOLON, OWS2 -> illegal("Empty parameter declaration");
+      case SEMICOLON, OWS2 -> throw illegal("Empty parameter declaration");
 
-      case PNAME -> illegal("Missing parameter value declaration");
+      case PNAME -> throw illegal("Missing parameter value declaration");
     }
   }
 
@@ -244,9 +360,9 @@ public final class ContentTypeParser {
     return switch (token) {
       case TFIRST -> State.TYPE;
 
-      case TSLASH -> illegal("Type must not be empty");
+      case TSLASH -> throw illegal("Type must not be empty");
 
-      default -> illegal("Type must begin with ALPHA or DIGIT, but found '%c'".formatted(c));
+      default -> throw illegal("Type must begin with ALPHA or DIGIT, but found '%c'".formatted(c));
     };
   }
 
@@ -256,7 +372,7 @@ public final class ContentTypeParser {
 
       case TSLASH -> State.SLASH;
 
-      default -> illegal("Type contains the invalid '%c' character".formatted(c));
+      default -> throw illegal("Type contains the invalid '%c' character".formatted(c));
     };
   }
 
@@ -264,7 +380,7 @@ public final class ContentTypeParser {
     return switch (token) {
       case TFIRST -> State.SUBTYPE;
 
-      default -> illegal("Subtype must begin with ALPHA or DIGIT, but found '%c'".formatted(c));
+      default -> throw illegal("Subtype must begin with ALPHA or DIGIT, but found '%c'".formatted(c));
     };
   }
 
@@ -280,7 +396,7 @@ public final class ContentTypeParser {
         yield State.SEMICOLON;
       }
 
-      default -> illegal("Subtype contains the invalid '%c' character".formatted(c));
+      default -> throw illegal("Subtype contains the invalid '%c' character".formatted(c));
     };
   }
 
@@ -294,7 +410,7 @@ public final class ContentTypeParser {
         yield State.SEMICOLON;
       }
 
-      default -> illegal("Expected the ';' character but found '%c' instead".formatted(c));
+      default -> throw illegal("Expected the ';' character but found '%c' instead".formatted(c));
     };
   }
 
@@ -304,7 +420,7 @@ public final class ContentTypeParser {
 
       case TSPACE -> State.OWS2;
 
-      default -> illegal("Parameter name must begin with ALPHA or DIGIT, but found '%c'".formatted(c));
+      default -> throw illegal("Parameter name must begin with ALPHA or DIGIT, but found '%c'".formatted(c));
     };
   }
 
@@ -314,7 +430,7 @@ public final class ContentTypeParser {
 
       case TSPACE -> State.OWS2;
 
-      default -> illegal("Parameter name must begin with ALPHA or DIGIT, but found '%c'".formatted(c));
+      default -> throw illegal("Parameter name must begin with ALPHA or DIGIT, but found '%c'".formatted(c));
     };
   }
 
@@ -324,7 +440,7 @@ public final class ContentTypeParser {
 
       case TEQUALS -> State.PEQUALS;
 
-      default -> illegal("Parameter name contains the invalid '%c' character".formatted(c));
+      default -> throw illegal("Parameter name contains the invalid '%c' character".formatted(c));
     };
   }
 
@@ -336,7 +452,7 @@ public final class ContentTypeParser {
 
       case TSEMI -> State.SEMICOLON;
 
-      default -> illegal("Parameter value contains the invalid '%c' character".formatted(c));
+      default -> throw illegal("Parameter value contains the invalid '%c' character".formatted(c));
     };
   }
 
@@ -348,7 +464,7 @@ public final class ContentTypeParser {
 
       case TSEMI -> State.SEMICOLON;
 
-      default -> illegal("Parameter value contains the invalid '%c' character".formatted(c));
+      default -> throw illegal("Parameter value contains the invalid '%c' character".formatted(c));
     };
   }
 
@@ -361,8 +477,15 @@ public final class ContentTypeParser {
     }
   }
 
-  private State illegal(String msg) {
-    throw new IllegalArgumentException(msg);
+  private IllegalArgumentException illegal(String msg) {
+    return new IllegalArgumentException(msg);
+  }
+
+  private IllegalArgumentException illegal(String format, Object... args) {
+    final String msg;
+    msg = format.formatted(args);
+
+    return new IllegalArgumentException(msg);
   }
 
 }
