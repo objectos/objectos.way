@@ -25,6 +25,8 @@ public final class ContentTypeParser {
 
   private static final String TOKEN_CHARS = "!#$&-^_.+";
 
+  private static final byte TINVALID = 0;
+
   private static final byte TFIRST = 1;
 
   private static final byte TCHARS = 2;
@@ -110,7 +112,7 @@ public final class ContentTypeParser {
     }
 
     final byte first;
-    first = next("Subtype");
+    first = next();
 
     switch (first) {
       case TFIRST -> {}
@@ -122,7 +124,7 @@ public final class ContentTypeParser {
 
     loop: while (hasNext()) {
       final byte token;
-      token = next("Subtype");
+      token = next();
 
       switch (token) {
         case TFIRST, TCHARS -> {}
@@ -188,16 +190,16 @@ public final class ContentTypeParser {
   }
 
   private byte next() {
-    return next("Type");
-  }
-
-  private byte next(String name) {
     final int idx;
     idx = index++;
 
     c = fullType.charAt(idx);
 
-    return tokenAt(idx, name);
+    if (c >= 128) {
+      return TINVALID;
+    }
+
+    return TABLE[c];
   }
 
   private Charset parseCharset() {
@@ -260,20 +262,6 @@ public final class ContentTypeParser {
 
       throw new IllegalArgumentException(msg, e);
     }
-  }
-
-  private byte tokenAt(int idx, String name) {
-    final char c;
-    c = fullType.charAt(idx);
-
-    if (c >= 128) {
-      final String msg;
-      msg = "%s contains the invalid character: 0x%02x".formatted(name, (int) c);
-
-      throw new IllegalArgumentException(msg);
-    }
-
-    return TABLE[c];
   }
 
   private int validateLength() {

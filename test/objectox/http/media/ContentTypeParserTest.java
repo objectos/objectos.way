@@ -55,8 +55,8 @@ public class ContentTypeParserTest {
         {"a=/sub", "Type may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '='"},
         {"a;/sub", "Type may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found ';'"},
         {"a\\/sub", "Type may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '\\'"},
-        {"\u00e9/sub", "Type contains the invalid character: 0xe9"},
-        {"a\u00e9/sub", "Type contains the invalid character: 0xe9"}
+        {"\u00e9/sub", "Type must begin with ALPHA or DIGIT, but found '\u00e9'"},
+        {"a\u00e9/sub", "Type may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '\u00e9'"}
     };
   }
 
@@ -157,8 +157,8 @@ public class ContentTypeParserTest {
         {"html=", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '='"},
         {"html:", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found ':'"},
         {"html\\", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '\\'"},
-        {"html\u00e9", "Subtype contains the invalid character: 0xe9"},
-        {"\u00e9", "Subtype contains the invalid character: 0xe9"}
+        {"html\u00e9", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '\u00e9'"},
+        {"\u00e9", "Subtype must begin with ALPHA or DIGIT, but found '\u00e9'"}
     };
   }
 
