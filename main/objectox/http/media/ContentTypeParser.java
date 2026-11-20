@@ -106,7 +106,7 @@ public final class ContentTypeParser {
     return new ContentTypePojo(fullType, charset);
   }
 
-  final void parseSubtype() {
+  final int parseSubtype() {
     if (!hasNext()) {
       throw illegal("Subtype must not be empty");
     }
@@ -122,7 +122,7 @@ public final class ContentTypeParser {
       default -> throw illegal("Subtype must begin with ALPHA or DIGIT, but found '%c'", c);
     }
 
-    loop: while (hasNext()) {
+    while (hasNext()) {
       final byte token;
       token = next();
 
@@ -130,14 +130,14 @@ public final class ContentTypeParser {
         case TFIRST, TCHARS -> {}
 
         case TSPACE, TSEMI -> {
-          index--;
-
-          break loop;
+          return index - 1;
         }
 
         default -> throw illegal("Subtype may only contain ALPHA, DIGIT, and the characters %s, but found '%c'", TOKEN_CHARS, c);
       }
     }
+
+    return index;
   }
 
   final int parseType() {

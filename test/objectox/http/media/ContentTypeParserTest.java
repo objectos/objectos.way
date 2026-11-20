@@ -166,7 +166,7 @@ public class ContentTypeParserTest {
   public void parseSubtypeInvalid(String subtype, String message) {
     try {
       final ContentTypeParser parser;
-      parser = atSubtype(subtype);
+      parser = new ContentTypeParser(subtype);
 
       parser.parseSubtype();
 
@@ -181,14 +181,14 @@ public class ContentTypeParserTest {
     final List<Object[]> result;
     result = new ArrayList<>();
 
-    result.add(new Object[] {"html", 6, "regular"});
-    result.add(new Object[] {"octet-stream", 14, "regular"});
-    result.add(new Object[] {"svg+xml", 9, "structured suffix"});
-    result.add(new Object[] {"vnd.api+json", 14, "faceted"});
-    result.add(new Object[] {"html; charset=utf-8", 6, "stops at semicolon"});
-    result.add(new Object[] {"html ; charset=utf-8", 6, "stops at space"});
-    result.add(new Object[] {"html; charset=does-not-exist", 6, "does not validate parameters"});
-    result.add(new Object[] {"html ; &", 6, "does not validate parameters"});
+    result.add(new Object[] {"html", 4, "regular"});
+    result.add(new Object[] {"octet-stream", 12, "regular"});
+    result.add(new Object[] {"svg+xml", 7, "structured suffix"});
+    result.add(new Object[] {"vnd.api+json", 12, "faceted"});
+    result.add(new Object[] {"html; charset=utf-8", 4, "stops at semicolon"});
+    result.add(new Object[] {"html ; charset=utf-8", 4, "stops at space"});
+    result.add(new Object[] {"html; charset=does-not-exist", 4, "does not validate parameters"});
+    result.add(new Object[] {"html ; &", 4, "does not validate parameters"});
 
     int idx;
     idx = 0;
@@ -200,7 +200,7 @@ public class ContentTypeParserTest {
       final String subtype;
       subtype = String.valueOf(c);
 
-      result.add(new Object[] {subtype, 3, "first char: " + c});
+      result.add(new Object[] {subtype, 1, "first char: " + c});
 
       idx++;
     }
@@ -214,7 +214,7 @@ public class ContentTypeParserTest {
       final String subtype;
       subtype = "a" + c;
 
-      result.add(new Object[] {subtype, 4, "rest char: " + c});
+      result.add(new Object[] {subtype, 2, "rest char: " + c});
 
       idx++;
     }
@@ -228,14 +228,12 @@ public class ContentTypeParserTest {
   @Test(dataProvider = "parseSubtypeValidProvider")
   public void parseSubtypeValid(String subtype, int expected, String description) {
     final ContentTypeParser parser;
-    parser = atSubtype(subtype);
+    parser = new ContentTypeParser(subtype);
 
-    parser.parseSubtype();
+    final int result;
+    result = parser.parseSubtype();
 
-    final int cursor;
-    cursor = parser.index;
-
-    assertEquals(cursor, expected);
+    assertEquals(result, expected);
   }
 
   @DataProvider
@@ -321,18 +319,6 @@ public class ContentTypeParserTest {
   @Test(expectedExceptions = NullPointerException.class)
   public void charsetOrNullDefault() {
     ContentType.APPLICATION_XML.charsetOr(null);
-  }
-
-  private ContentTypeParser atSubtype(String subtype) {
-    final String fullType;
-    fullType = "t/" + subtype;
-
-    final ContentTypeParser parser;
-    parser = new ContentTypeParser(fullType);
-
-    parser.parseType();
-
-    return parser;
   }
 
 }
