@@ -133,7 +133,7 @@ public class ContentTypeParserTest {
     assertEquals(slash, expected);
 
     final int cursor;
-    cursor = parser.index;
+    cursor = parser.scanner.index;
 
     assertEquals(cursor, expected + 1);
   }

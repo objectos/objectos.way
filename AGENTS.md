@@ -75,6 +75,9 @@ When adding methods to a class, keep them sorted. First, by access level:
 
 Then sorted alphabetically.
 
+In test classes, the `@DataProvider` annotated method should be placed immediately before the test method that uses it.
+In other words, this placement takes precedence over the ordering above.
+
 ### Method invocations
 
 Avoid having more than one method invocation in the same statement or sub-statement.

@@ -17,45 +17,8 @@ package objectox.http.media;
 
 import java.nio.charset.Charset;
 import objectos.http.media.ContentType;
-import objectos.internal.Ascii;
 
 public final class ContentTypeParser {
-
-  private static final byte[] TABLE;
-
-  private static final String TOKEN_CHARS = "!#$&-^_.+";
-
-  private static final byte TINVALID = 0;
-
-  private static final byte TFIRST = 1;
-
-  private static final byte TCHARS = 2;
-
-  private static final byte TSLASH = 3;
-
-  private static final byte TSPACE = 4;
-
-  private static final byte TSEMI = 5;
-
-  private static final byte TEQUALS = 6;
-
-  static {
-    final byte[] table;
-    table = new byte[128];
-
-    Ascii.fill(table, Ascii.alphaLower(), TFIRST);
-    Ascii.fill(table, Ascii.alphaUpper(), TFIRST);
-    Ascii.fill(table, Ascii.digit(), TFIRST);
-
-    Ascii.fill(table, TOKEN_CHARS, TCHARS);
-
-    table['/'] = TSLASH;
-    table[' '] = TSPACE;
-    table[';'] = TSEMI;
-    table['='] = TEQUALS;
-
-    TABLE = table;
-  }
 
   private enum State {
 
@@ -81,14 +44,14 @@ public final class ContentTypeParser {
 
   }
 
-  int index;
-
-  private char c;
+  final ContentTypeScanner scanner;
 
   private final String fullType;
 
   public ContentTypeParser(String fullType) {
     this.fullType = fullType;
+
+    scanner = new ContentTypeScanner(fullType);
   }
 
   public final ContentType parse() {
@@ -107,71 +70,71 @@ public final class ContentTypeParser {
   }
 
   final int parseSubtype() {
-    if (!hasNext()) {
+    if (!scanner.hasNext()) {
       throw illegal("Subtype must not be empty");
     }
 
     final byte first;
-    first = next();
+    first = scanner.next();
 
     switch (first) {
-      case TFIRST -> {}
+      case ContentTypeScanner.TFIRST -> {}
 
-      case TSEMI -> throw illegal("Subtype must not be empty");
+      case ContentTypeScanner.TSEMI -> throw illegal("Subtype must not be empty");
 
-      default -> throw illegal("Subtype must begin with ALPHA or DIGIT, but found '%c'", c);
+      default -> throw illegal("Subtype must begin with ALPHA or DIGIT, but found '%c'", scanner.c);
     }
 
-    while (hasNext()) {
+    while (scanner.hasNext()) {
       final byte token;
-      token = next();
+      token = scanner.next();
 
       switch (token) {
-        case TFIRST, TCHARS -> {}
+        case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> {}
 
-        case TSPACE, TSEMI -> {
-          return index - 1;
+        case ContentTypeScanner.TSPACE, ContentTypeScanner.TSEMI -> {
+          return scanner.index - 1;
         }
 
-        default -> throw illegal("Subtype may only contain ALPHA, DIGIT, and the characters %s, but found '%c'", TOKEN_CHARS, c);
+        default -> throw illegal("Subtype may only contain ALPHA, DIGIT, and the characters %s, but found '%c'", ContentTypeScanner.TOKEN_CHARS, scanner.c);
       }
     }
 
-    return index;
+    return scanner.index;
   }
 
   final int parseType() {
-    if (!hasNext()) {
+    if (!scanner.hasNext()) {
       throw illegal("Type must not be empty");
     }
 
     final byte first;
-    first = next();
+    first = scanner.next();
 
     switch (first) {
-      case TFIRST -> {}
+      case ContentTypeScanner.TFIRST -> {}
 
-      case TSLASH -> throw illegal("Type must not be empty");
+      case ContentTypeScanner.TSLASH -> throw illegal("Type must not be empty");
 
-      default -> throw illegal("Type must begin with ALPHA or DIGIT, but found '%c'", c);
+      default -> throw illegal("Type must begin with ALPHA or DIGIT, but found '%c'", scanner.c);
     }
 
     boolean slash = false;
 
-    loop: while (hasNext()) {
+    loop: while (scanner.hasNext()) {
       final byte token;
-      token = next();
+      token = scanner.next();
 
       switch (token) {
-        case TFIRST, TCHARS -> {}
+        case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> {}
 
-        case TSLASH -> {
+        case ContentTypeScanner.TSLASH -> {
           slash = true;
 
           break loop;
         }
 
-        default -> throw illegal("Type may only contain ALPHA, DIGIT, and the characters %s, but found '%c'", TOKEN_CHARS, c);
+        default -> throw illegal("Type may only contain ALPHA, DIGIT, and the characters %s, but found '%c'", ContentTypeScanner.TOKEN_CHARS, scanner.c);
       }
     }
 
@@ -180,26 +143,9 @@ public final class ContentTypeParser {
     }
 
     final int result;
-    result = index - 1;
+    result = scanner.index - 1;
 
     return result;
-  }
-
-  private boolean hasNext() {
-    return index < fullType.length();
-  }
-
-  private byte next() {
-    final int idx;
-    idx = index++;
-
-    c = fullType.charAt(idx);
-
-    if (c >= 128) {
-      return TINVALID;
-    }
-
-    return TABLE[c];
   }
 
   private Charset parseCharset() {
@@ -300,7 +246,7 @@ public final class ContentTypeParser {
       }
 
       final byte token;
-      token = TABLE[c];
+      token = ContentTypeScanner.TABLE[c];
 
       state = switch (state) {
         case START -> consumeStart(c, token);
@@ -346,9 +292,9 @@ public final class ContentTypeParser {
 
   private State consumeStart(char c, byte token) {
     return switch (token) {
-      case TFIRST -> State.TYPE;
+      case ContentTypeScanner.TFIRST -> State.TYPE;
 
-      case TSLASH -> throw illegal("Type must not be empty");
+      case ContentTypeScanner.TSLASH -> throw illegal("Type must not be empty");
 
       default -> throw illegal("Type must begin with ALPHA or DIGIT, but found '%c'".formatted(c));
     };
@@ -356,9 +302,9 @@ public final class ContentTypeParser {
 
   private State consumeType(char c, byte token) {
     return switch (token) {
-      case TFIRST, TCHARS -> State.TYPE;
+      case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> State.TYPE;
 
-      case TSLASH -> State.SLASH;
+      case ContentTypeScanner.TSLASH -> State.SLASH;
 
       default -> throw illegal("Type contains the invalid '%c' character".formatted(c));
     };
@@ -366,7 +312,7 @@ public final class ContentTypeParser {
 
   private State consumeSlash(char c, byte token) {
     return switch (token) {
-      case TFIRST -> State.SUBTYPE;
+      case ContentTypeScanner.TFIRST -> State.SUBTYPE;
 
       default -> throw illegal("Subtype must begin with ALPHA or DIGIT, but found '%c'".formatted(c));
     };
@@ -374,11 +320,11 @@ public final class ContentTypeParser {
 
   private State consumeSubtype(char c, byte token) {
     return switch (token) {
-      case TFIRST, TCHARS -> State.SUBTYPE;
+      case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> State.SUBTYPE;
 
-      case TSPACE -> State.OWS1;
+      case ContentTypeScanner.TSPACE -> State.OWS1;
 
-      case TSEMI -> {
+      case ContentTypeScanner.TSEMI -> {
         checkText();
 
         yield State.SEMICOLON;
@@ -390,9 +336,9 @@ public final class ContentTypeParser {
 
   private State consumeOws1(char c, byte token) {
     return switch (token) {
-      case TSPACE -> State.OWS1;
+      case ContentTypeScanner.TSPACE -> State.OWS1;
 
-      case TSEMI -> {
+      case ContentTypeScanner.TSEMI -> {
         checkText();
 
         yield State.SEMICOLON;
@@ -404,9 +350,9 @@ public final class ContentTypeParser {
 
   private State consumeSemicolon(char c, byte token) {
     return switch (token) {
-      case TFIRST -> State.PNAME;
+      case ContentTypeScanner.TFIRST -> State.PNAME;
 
-      case TSPACE -> State.OWS2;
+      case ContentTypeScanner.TSPACE -> State.OWS2;
 
       default -> throw illegal("Parameter name must begin with ALPHA or DIGIT, but found '%c'".formatted(c));
     };
@@ -414,9 +360,9 @@ public final class ContentTypeParser {
 
   private State consumeOws2(char c, byte token) {
     return switch (token) {
-      case TFIRST -> State.PNAME;
+      case ContentTypeScanner.TFIRST -> State.PNAME;
 
-      case TSPACE -> State.OWS2;
+      case ContentTypeScanner.TSPACE -> State.OWS2;
 
       default -> throw illegal("Parameter name must begin with ALPHA or DIGIT, but found '%c'".formatted(c));
     };
@@ -424,9 +370,9 @@ public final class ContentTypeParser {
 
   private State consumePname(char c, byte token) {
     return switch (token) {
-      case TFIRST, TCHARS -> State.PNAME;
+      case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> State.PNAME;
 
-      case TEQUALS -> State.PEQUALS;
+      case ContentTypeScanner.TEQUALS -> State.PEQUALS;
 
       default -> throw illegal("Parameter name contains the invalid '%c' character".formatted(c));
     };
@@ -434,11 +380,11 @@ public final class ContentTypeParser {
 
   private State consumePequals(char c, byte token) {
     return switch (token) {
-      case TFIRST, TCHARS -> State.PVALUE;
+      case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> State.PVALUE;
 
-      case TSPACE -> State.OWS1;
+      case ContentTypeScanner.TSPACE -> State.OWS1;
 
-      case TSEMI -> State.SEMICOLON;
+      case ContentTypeScanner.TSEMI -> State.SEMICOLON;
 
       default -> throw illegal("Parameter value contains the invalid '%c' character".formatted(c));
     };
@@ -446,11 +392,11 @@ public final class ContentTypeParser {
 
   private State consumePvalue(char c, byte token) {
     return switch (token) {
-      case TFIRST, TCHARS -> State.PVALUE;
+      case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> State.PVALUE;
 
-      case TSPACE -> State.OWS1;
+      case ContentTypeScanner.TSPACE -> State.OWS1;
 
-      case TSEMI -> State.SEMICOLON;
+      case ContentTypeScanner.TSEMI -> State.SEMICOLON;
 
       default -> throw illegal("Parameter value contains the invalid '%c' character".formatted(c));
     };
