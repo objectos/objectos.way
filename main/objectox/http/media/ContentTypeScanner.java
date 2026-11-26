@@ -65,21 +65,34 @@ final class ContentTypeScanner {
     this.text = text;
   }
 
+  final void advance() {
+    index++;
+  }
+
   final boolean hasNext() {
     return index < text.length();
   }
 
   final byte next() {
-    final int idx;
-    idx = index++;
+    final byte token;
+    token = peek();
 
-    c = text.charAt(idx);
+    advance();
 
-    if (c >= 128) {
+    return token;
+  }
+
+  final byte peek() {
+    final char ch;
+    ch = text.charAt(index);
+
+    c = ch;
+
+    if (ch >= 128) {
       return TINVALID;
     }
 
-    return TABLE[c];
+    return TABLE[ch];
   }
 
 }

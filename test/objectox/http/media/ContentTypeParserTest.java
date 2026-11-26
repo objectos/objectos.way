@@ -19,122 +19,12 @@ import static org.testng.Assert.assertEquals;
 
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
 import objectos.http.media.ContentType;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 public class ContentTypeParserTest {
-
-  private static final String ALPHA = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-
-  private static final String DIGIT = "0123456789";
-
-  private static final String TOKEN_CHARS = "!#$&-^_.+";
-
-  private static final String VALID_FIRST = ALPHA + DIGIT;
-
-  private static final String VALID_REST = VALID_FIRST + TOKEN_CHARS;
-
-  @DataProvider
-  public Object[][] parseSubtypeInvalidProvider() {
-    return new Object[][] {
-        {"", "Subtype must not be empty"},
-        {"; charset=utf-8", "Subtype must not be empty"},
-        {" ; charset=utf-8", "Subtype must begin with ALPHA or DIGIT, but found ' '"},
-        {"@", "Subtype must begin with ALPHA or DIGIT, but found '@'"},
-        {"!", "Subtype must begin with ALPHA or DIGIT, but found '!'"},
-        {"#", "Subtype must begin with ALPHA or DIGIT, but found '#'"},
-        {".", "Subtype must begin with ALPHA or DIGIT, but found '.'"},
-        {"+", "Subtype must begin with ALPHA or DIGIT, but found '+'"},
-        {" html", "Subtype must begin with ALPHA or DIGIT, but found ' '"},
-        {"html@", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '@'"},
-        {"html/", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '/'"},
-        {"html<", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '<'"},
-        {"html,", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found ','"},
-        {"html=", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '='"},
-        {"html:", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found ':'"},
-        {"html\\", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '\\'"},
-        {"html\u00e9", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '\u00e9'"},
-        {"\u00e9", "Subtype must begin with ALPHA or DIGIT, but found '\u00e9'"}
-    };
-  }
-
-  @Test(dataProvider = "parseSubtypeInvalidProvider")
-  public void parseSubtypeInvalid(String subtype, String message) {
-    try {
-      final ContentTypeParser parser;
-      parser = new ContentTypeParser(subtype);
-
-      parser.parseSubtype();
-
-      Assert.fail("It should have thrown");
-    } catch (IllegalArgumentException expected) {
-      assertEquals(expected.getMessage(), message);
-    }
-  }
-
-  @DataProvider
-  public Object[][] parseSubtypeValidProvider() {
-    final List<Object[]> result;
-    result = new ArrayList<>();
-
-    result.add(new Object[] {"html", 4, "regular"});
-    result.add(new Object[] {"octet-stream", 12, "regular"});
-    result.add(new Object[] {"svg+xml", 7, "structured suffix"});
-    result.add(new Object[] {"vnd.api+json", 12, "faceted"});
-    result.add(new Object[] {"html; charset=utf-8", 4, "stops at semicolon"});
-    result.add(new Object[] {"html ; charset=utf-8", 4, "stops at space"});
-    result.add(new Object[] {"html; charset=does-not-exist", 4, "does not validate parameters"});
-    result.add(new Object[] {"html ; &", 4, "does not validate parameters"});
-
-    int idx;
-    idx = 0;
-
-    while (idx < VALID_FIRST.length()) {
-      final char c;
-      c = VALID_FIRST.charAt(idx);
-
-      final String subtype;
-      subtype = String.valueOf(c);
-
-      result.add(new Object[] {subtype, 1, "first char: " + c});
-
-      idx++;
-    }
-
-    idx = 0;
-
-    while (idx < VALID_REST.length()) {
-      final char c;
-      c = VALID_REST.charAt(idx);
-
-      final String subtype;
-      subtype = "a" + c;
-
-      result.add(new Object[] {subtype, 2, "rest char: " + c});
-
-      idx++;
-    }
-
-    final Object[][] array;
-    array = result.toArray(new Object[0][]);
-
-    return array;
-  }
-
-  @Test(dataProvider = "parseSubtypeValidProvider")
-  public void parseSubtypeValid(String subtype, int expected, String description) {
-    final ContentTypeParser parser;
-    parser = new ContentTypeParser(subtype);
-
-    final int result;
-    result = parser.parseSubtype();
-
-    assertEquals(result, expected);
-  }
 
   @DataProvider
   public Object[][] validProvider() {

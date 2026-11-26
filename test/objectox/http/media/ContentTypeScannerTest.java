@@ -77,6 +77,98 @@ public class ContentTypeScannerTest {
     assertEquals(scanner.hasNext(), false);
   }
 
+  @DataProvider
+  public Object[][] testCase02Provider() {
+    return new Object[][] {
+        {"a", "F"},
+        {"!", "C"},
+        {"/", "S"},
+        {" ", "W"},
+        {";", "M"},
+        {"=", "E"},
+        {"@", "I"},
+        {"\u00e9", "I"}
+    };
+  }
+
+  @Test(dataProvider = "testCase02Provider")
+  public void testCase02(String text, String expected) {
+    final ContentTypeScanner scanner;
+    scanner = new ContentTypeScanner(text);
+
+    assertEquals(scanner.hasNext(), true);
+
+    final byte first;
+    first = scanner.peek();
+
+    final char actual;
+    actual = tokenLetter(first);
+
+    assertEquals(actual, expected.charAt(0));
+
+    assertEquals(scanner.c, text.charAt(0));
+
+    assertEquals(scanner.index, 0);
+
+    final byte second;
+    second = scanner.peek();
+
+    assertEquals(second, first);
+
+    assertEquals(scanner.index, 0);
+
+    final byte next;
+    next = scanner.next();
+
+    assertEquals(next, first);
+
+    assertEquals(scanner.c, text.charAt(0));
+
+    assertEquals(scanner.index, 1);
+  }
+
+  @DataProvider
+  public Object[][] testCase03Provider() {
+    return new Object[][] {
+        {"ab", "F"},
+        {"!a", "C"},
+        {"/a", "S"}
+    };
+  }
+
+  @Test(dataProvider = "testCase03Provider")
+  public void testCase03(String text, String expected) {
+    final ContentTypeScanner scanner;
+    scanner = new ContentTypeScanner(text);
+
+    final byte first;
+    first = scanner.peek();
+
+    final char actual;
+    actual = tokenLetter(first);
+
+    assertEquals(actual, expected.charAt(0));
+
+    assertEquals(scanner.index, 0);
+
+    scanner.advance();
+
+    assertEquals(scanner.c, text.charAt(0));
+
+    assertEquals(scanner.index, 1);
+
+    final byte second;
+    second = scanner.peek();
+
+    assertEquals(scanner.c, text.charAt(1));
+
+    assertEquals(scanner.index, 1);
+
+    assertEquals(scanner.next(), second);
+
+    assertEquals(scanner.index, 2);
+  }
+
   private char tokenLetter(byte token) {
     return switch (token) {
       case ContentTypeScanner.TINVALID -> 'I';

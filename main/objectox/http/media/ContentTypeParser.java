@@ -44,14 +44,10 @@ public final class ContentTypeParser {
 
   }
 
-  final ContentTypeScanner scanner;
-
   private final String fullType;
 
   public ContentTypeParser(String fullType) {
     this.fullType = fullType;
-
-    scanner = new ContentTypeScanner(fullType);
   }
 
   public final ContentType parse() {
@@ -67,40 +63,6 @@ public final class ContentTypeParser {
     charset = parseCharset();
 
     return new ContentTypePojo(fullType, charset);
-  }
-
-  final int parseSubtype() {
-    if (!scanner.hasNext()) {
-      throw illegal("Subtype must not be empty");
-    }
-
-    final byte first;
-    first = scanner.next();
-
-    switch (first) {
-      case ContentTypeScanner.TFIRST -> {}
-
-      case ContentTypeScanner.TSEMI -> throw illegal("Subtype must not be empty");
-
-      default -> throw illegal("Subtype must begin with ALPHA or DIGIT, but found '%c'", scanner.c);
-    }
-
-    while (scanner.hasNext()) {
-      final byte token;
-      token = scanner.next();
-
-      switch (token) {
-        case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> {}
-
-        case ContentTypeScanner.TSPACE, ContentTypeScanner.TSEMI -> {
-          return scanner.index - 1;
-        }
-
-        default -> throw illegal("Subtype may only contain ALPHA, DIGIT, and the characters %s, but found '%c'", ContentTypeScanner.TOKEN_CHARS, scanner.c);
-      }
-    }
-
-    return scanner.index;
   }
 
   private Charset parseCharset() {
@@ -367,13 +329,6 @@ public final class ContentTypeParser {
   }
 
   private IllegalArgumentException illegal(String msg) {
-    return new IllegalArgumentException(msg);
-  }
-
-  private IllegalArgumentException illegal(String format, Object... args) {
-    final String msg;
-    msg = format.formatted(args);
-
     return new IllegalArgumentException(msg);
   }
 
