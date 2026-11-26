@@ -103,51 +103,6 @@ public final class ContentTypeParser {
     return scanner.index;
   }
 
-  final int parseType() {
-    if (!scanner.hasNext()) {
-      throw illegal("Type must not be empty");
-    }
-
-    final byte first;
-    first = scanner.next();
-
-    switch (first) {
-      case ContentTypeScanner.TFIRST -> {}
-
-      case ContentTypeScanner.TSLASH -> throw illegal("Type must not be empty");
-
-      default -> throw illegal("Type must begin with ALPHA or DIGIT, but found '%c'", scanner.c);
-    }
-
-    boolean slash = false;
-
-    loop: while (scanner.hasNext()) {
-      final byte token;
-      token = scanner.next();
-
-      switch (token) {
-        case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> {}
-
-        case ContentTypeScanner.TSLASH -> {
-          slash = true;
-
-          break loop;
-        }
-
-        default -> throw illegal("Type may only contain ALPHA, DIGIT, and the characters %s, but found '%c'", ContentTypeScanner.TOKEN_CHARS, scanner.c);
-      }
-    }
-
-    if (!slash) {
-      throw illegal("Type must define a subtype");
-    }
-
-    final int result;
-    result = scanner.index - 1;
-
-    return result;
-  }
-
   private Charset parseCharset() {
     Charset result;
     result = null;

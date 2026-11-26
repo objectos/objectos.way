@@ -99,6 +99,20 @@ return append(sub);
 
 Also, the use of method chaining should be minimized.
 
+### Test assertions
+
+Use `assertEquals` instead of `assertTrue` and `assertFalse`. In other words:
+
+```java
+// USE this form
+assertEquals(active, true);
+assertEquals(foo.cancelled(), false);
+
+// DO NOT USE this form
+assertTrue(active);
+assertFalse(foo.cancelled());
+```
+
 ### License header
 
 Every Java source file starts with the Apache 2.0 header; the conventional copyright line is `Copyright (C) 2022-2026 Objectos Software LTDA.` New files must include it.
