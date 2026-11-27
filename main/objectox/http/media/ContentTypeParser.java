@@ -193,15 +193,19 @@ public final class ContentTypeParser {
 
   private void validateEnd(State state) {
     switch (state) {
-      case SUBTYPE, PEQUALS, PVALUE -> {}
+      case SUBTYPE,
+           PEQUALS,
+           PVALUE -> {}
 
-      case START, TYPE -> throw illegal("Full type must contain the '/' character");
+      case START,
+           TYPE -> throw illegal("Full type must contain the '/' character");
 
       case SLASH -> throw illegal("Subtype must not be empty");
 
       case OWS1 -> throw illegal("Trailing whitespace is not allowed");
 
-      case SEMICOLON, OWS2 -> throw illegal("Empty parameter declaration");
+      case SEMICOLON,
+           OWS2 -> throw illegal("Empty parameter declaration");
 
       case PNAME -> throw illegal("Missing parameter value declaration");
     }
@@ -219,7 +223,8 @@ public final class ContentTypeParser {
 
   private State consumeType(char c, byte token) {
     return switch (token) {
-      case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> State.TYPE;
+      case ContentTypeScanner.TFIRST,
+           ContentTypeScanner.TCHARS -> State.TYPE;
 
       case ContentTypeScanner.TSLASH -> State.SLASH;
 
@@ -237,7 +242,8 @@ public final class ContentTypeParser {
 
   private State consumeSubtype(char c, byte token) {
     return switch (token) {
-      case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> State.SUBTYPE;
+      case ContentTypeScanner.TFIRST,
+           ContentTypeScanner.TCHARS -> State.SUBTYPE;
 
       case ContentTypeScanner.TSPACE -> State.OWS1;
 
@@ -287,7 +293,8 @@ public final class ContentTypeParser {
 
   private State consumePname(char c, byte token) {
     return switch (token) {
-      case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> State.PNAME;
+      case ContentTypeScanner.TFIRST,
+           ContentTypeScanner.TCHARS -> State.PNAME;
 
       case ContentTypeScanner.TEQUALS -> State.PEQUALS;
 
@@ -297,7 +304,8 @@ public final class ContentTypeParser {
 
   private State consumePequals(char c, byte token) {
     return switch (token) {
-      case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> State.PVALUE;
+      case ContentTypeScanner.TFIRST,
+           ContentTypeScanner.TCHARS -> State.PVALUE;
 
       case ContentTypeScanner.TSPACE -> State.OWS1;
 
@@ -309,7 +317,8 @@ public final class ContentTypeParser {
 
   private State consumePvalue(char c, byte token) {
     return switch (token) {
-      case ContentTypeScanner.TFIRST, ContentTypeScanner.TCHARS -> State.PVALUE;
+      case ContentTypeScanner.TFIRST,
+           ContentTypeScanner.TCHARS -> State.PVALUE;
 
       case ContentTypeScanner.TSPACE -> State.OWS1;
 

@@ -95,4 +95,8 @@ final class ContentTypeScanner {
     return TABLE[ch];
   }
 
+  final String substring(int start, int end) {
+    return text.substring(start, end);
+  }
+
 }

@@ -34,6 +34,16 @@ final class ContentTypeParserType {
     }
   }
 
+  private IllegalArgumentException illegalToken(String format) {
+    final char c;
+    c = scanner.c;
+
+    final String msg;
+    msg = format.formatted(c);
+
+    return new IllegalArgumentException(msg);
+  }
+
   private int parse0() {
     final byte first;
     first = scanner.next();
@@ -48,15 +58,7 @@ final class ContentTypeParserType {
         throw new IllegalArgumentException(msg);
       }
 
-      default -> {
-        final char c;
-        c = scanner.c;
-
-        final String msg;
-        msg = "Type must begin with ALPHA or DIGIT, but found '%c'".formatted(c);
-
-        throw new IllegalArgumentException(msg);
-      }
+      default -> throw illegalToken("Type must begin with ALPHA or DIGIT, but found '%c'");
     };
   }
 
