@@ -33,7 +33,9 @@ public class ContentTypeParserTest {
         {"application/octet-stream", "regular"},
         {"text/html; charset=utf-8", "with parameters"},
         {"text/html  ;  charset=utf-8", "with parameters"},
-        {"text/html;p=v", "with parameters"}
+        {"text/html;p=v", "with parameters"},
+        {"image/png; charset=utf-8", "non-text with parameters"},
+        {"image/png; p=v", "non-text with parameters without charset"}
     };
   }
 
@@ -51,14 +53,15 @@ public class ContentTypeParserTest {
   @DataProvider
   public Object[][] invalidProvider() {
     return new Object[][] {
-        {"", "Full type must not be empty"},
-        {"text_html", "Full type must contain the '/' character"},
+        {"", "Type must not be empty"},
+        {"text_html", "Type must define a subtype"},
         {"/html", "Type must not be empty"},
         {"text/", "Subtype must not be empty"},
-        {"text/html/html", "Subtype contains the invalid '/' character"},
-        {"text/html<", "Subtype contains the invalid '<' character"},
+        {"text/html/html", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '/'"},
+        {"text/html<", "Subtype may only contain ALPHA, DIGIT, and the characters !#$&-^_.+, but found '<'"},
         {" ", "Type must begin with ALPHA or DIGIT, but found ' '"},
-        {"image/png; charset=utf-8", "Parameters are only allowed on text types"},
+        {"image/png ", "Trailing whitespace is not allowed"},
+        {"image/png &", "Expected the ';' character but found '&' instead"},
         {"text/html &", "Expected the ';' character but found '&' instead"},
         {"text/html; charset=utf-8; charset=iso-8859-1", "Multiple charset parameters are not allowed"},
         {"text/html; charset=does-not-exist", "Invalid charset parameter value: does-not-exist"}
@@ -88,7 +91,9 @@ public class ContentTypeParserTest {
         {"text/html; charset=utf-8; foo=bar", StandardCharsets.UTF_8},
         {"text/html", StandardCharsets.US_ASCII},
         {"text/html; p=v", StandardCharsets.US_ASCII},
-        {"application/json", StandardCharsets.US_ASCII}
+        {"application/json", StandardCharsets.US_ASCII},
+        {"image/png; charset=utf-8", StandardCharsets.UTF_8},
+        {"image/png; p=v", StandardCharsets.US_ASCII}
     };
   }
 
