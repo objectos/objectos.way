@@ -19,7 +19,9 @@ import static org.testng.Assert.assertEquals;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import objectos.html.format.Formatter;
 import objectos.html.markup.ElementMarkup;
 import objectos.http.media.Content;
 import objectos.http.media.ContentType;
@@ -1959,8 +1961,14 @@ public class TemplateTest {
     final Html html;
     html = template.compile();
 
+    final Formatter formatter;
+    formatter = Formatter.standard();
+
+    final Reader reader;
+    reader = html.openStream(formatter);
+
     final Content content;
-    content = Content.of(ContentType.TEXT_HTML, html);
+    content = Content.of(ContentType.TEXT_HTML, reader);
 
     final ByteArrayOutputStream out;
     out = new ByteArrayOutputStream();

@@ -54,7 +54,7 @@ public non-sealed interface Handler extends RoutingOption {
   ///   final Html html;
   ///   html = new HomeTemplate().compile();
   ///
-  ///   return Content.of(ContentType.TEXT_HTML, html);
+  ///   return Content.of(ContentType.TEXT_HTML, html.openStream(Formatter.standard()));
   /// });
   /// ```
   ///
@@ -65,7 +65,7 @@ public non-sealed interface Handler extends RoutingOption {
   ///   final Html html;
   ///   html = new HomeTemplate().compile();
   ///
-  ///   return Content.of(ContentType.TEXT_HTML, html);
+  ///   return Content.of(ContentType.TEXT_HTML, html.openStream(Formatter.standard()));
   /// };
   /// ```
   ///

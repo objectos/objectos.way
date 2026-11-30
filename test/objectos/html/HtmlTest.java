@@ -17,6 +17,8 @@ package objectos.html;
 
 import static org.testng.Assert.assertEquals;
 
+import java.io.IOException;
+import java.io.Reader;
 import java.util.function.Consumer;
 import objectos.html.format.Formatter;
 import objectos.script.Js;
@@ -783,6 +785,27 @@ public class HtmlTest {
 
     final String testable;
     testable = subject.format(Formatter.testable());
+
+    assertEquals(testable, expectedTestable, description);
+  }
+
+  @Test(dataProvider = "formatProvider")
+  public void openStream(
+      String description,
+      Html subject,
+      String expectedStandard,
+      String expectedTestable) throws IOException {
+    final String standard;
+    try (final Reader reader = subject.openStream(Formatter.standard())) {
+      standard = reader.readAllAsString();
+    }
+
+    assertEquals(standard, expectedStandard, description);
+
+    final String testable;
+    try (final Reader reader = subject.openStream(Formatter.testable())) {
+      testable = reader.readAllAsString();
+    }
 
     assertEquals(testable, expectedTestable, description);
   }

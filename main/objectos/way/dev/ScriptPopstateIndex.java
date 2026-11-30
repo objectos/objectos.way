@@ -15,9 +15,11 @@
  */
 package objectos.way.dev;
 
+import java.io.Reader;
 import objectos.css.CssSource;
 import objectos.html.Html;
 import objectos.html.Template;
+import objectos.html.format.Formatter;
 import objectos.html.markup.ElementMarkup;
 import objectos.http.Handler;
 import objectos.http.Request;
@@ -38,7 +40,13 @@ public final class ScriptPopstateIndex extends Template implements Handler {
     final Html html;
     html = compile();
 
-    return Content.of(ContentType.TEXT_HTML, html);
+    final Formatter formatter;
+    formatter = Formatter.standard();
+
+    final Reader reader;
+    reader = html.openStream(formatter);
+
+    return Content.of(ContentType.TEXT_HTML, reader);
   }
 
   @Override

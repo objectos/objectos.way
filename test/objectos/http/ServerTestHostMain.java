@@ -17,9 +17,11 @@ package objectos.http;
 
 import static objectos.http.RequestMethod.GET;
 
+import java.io.Reader;
 import java.util.function.Consumer;
 import objectos.html.Html;
 import objectos.html.Template;
+import objectos.html.format.Formatter;
 import objectos.http.media.Content;
 import objectos.http.media.ContentType;
 import objectos.script.JsLibrary;
@@ -47,7 +49,13 @@ final class ServerTestHostMain implements Consumer<HostOptions> {
     final Html html;
     html = home.compile();
 
-    return Content.of(ContentType.TEXT_HTML, html);
+    final Formatter formatter;
+    formatter = Formatter.standard();
+
+    final Reader reader;
+    reader = html.openStream(formatter);
+
+    return Content.of(ContentType.TEXT_HTML, reader);
   }
 
   private void routes(Routing r) {

@@ -19,11 +19,10 @@ import java.io.Reader;
 import java.util.stream.Stream;
 import objectos.html.format.Formatter;
 import objectos.html.stream.Event;
-import objectos.lang.BinaryObject;
 import objectox.html.HtmlImpl;
 
 /// Represents a compiled HTML document.
-public sealed interface Html extends BinaryObject permits HtmlImpl {
+public sealed interface Html permits HtmlImpl {
 
   /// Returns the contents of this Objectos HTML document as a stream of events.
   ///
