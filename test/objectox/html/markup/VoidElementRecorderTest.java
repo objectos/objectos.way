@@ -19,9 +19,9 @@ import static org.testng.Assert.assertEquals;
 
 import java.util.function.Consumer;
 import objectos.html.Id;
+import objectos.html.ScriptAction;
 import objectos.html.markup.VoidElementValue;
 import objectos.script.Js;
-import objectos.script.JsAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
 import org.testng.annotations.Test;
@@ -127,7 +127,7 @@ public class VoidElementRecorderTest {
   Attribute jsaction (savepoint rollback + pre-record)
   """)
   public void testCase04() {
-    final JsAction action;
+    final ScriptAction action;
     action = Js.noop();
 
     test(

@@ -18,8 +18,8 @@ package objectox.html.stream;
 import java.util.Arrays;
 import java.util.HexFormat;
 import java.util.Objects;
+import objectos.html.ScriptAction;
 import objectos.html.stream.Event;
-import objectos.script.JsAction;
 import objectox.html.IntSize;
 import objectox.html.MoreArrays;
 import objectox.html.markup.HtmlBytes;
@@ -174,9 +174,9 @@ class Ctx {
 
       case HtmlBytes.xBOOLEAN8 -> new EmitBooleanAttributeState(this, IntSize.BIT8);
 
-      case HtmlBytes.xJSACTION88 -> new EmitJsActionAttributeState(this, IntSize.BIT8, IntSize.BIT8);
-      case HtmlBytes.xJSACTION816 -> new EmitJsActionAttributeState(this, IntSize.BIT8, IntSize.BIT16);
-      case HtmlBytes.xJSACTION824 -> new EmitJsActionAttributeState(this, IntSize.BIT8, IntSize.BIT24);
+      case HtmlBytes.xJSACTION88 -> new EmitScriptActionAttributeState(this, IntSize.BIT8, IntSize.BIT8);
+      case HtmlBytes.xJSACTION816 -> new EmitScriptActionAttributeState(this, IntSize.BIT8, IntSize.BIT16);
+      case HtmlBytes.xJSACTION824 -> new EmitScriptActionAttributeState(this, IntSize.BIT8, IntSize.BIT24);
 
       case HtmlBytes.xFRAGSTR -> new SkipFragmentState(this);
 
@@ -227,11 +227,11 @@ class Ctx {
     };
   }
 
-  public final JsAction objJsAction(int index) {
+  public final ScriptAction objScriptAction(int index) {
     final Object o;
     o = objects[index];
 
-    return (JsAction) o;
+    return (ScriptAction) o;
   }
 
   public final String objString(int index) {

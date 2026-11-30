@@ -18,8 +18,8 @@ package objectox.html.markup;
 import static org.testng.Assert.assertEquals;
 
 import objectos.html.Id;
+import objectos.html.ScriptAction;
 import objectos.script.Js;
-import objectos.script.JsAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.attr.AttributeObject;
 import org.testng.annotations.Test;
@@ -133,7 +133,7 @@ public class AttributeRecorderTest {
     final AttributeName name;
     name = AttributeName.ID;
 
-    final JsAction value;
+    final ScriptAction value;
     value = Js.submit();
 
     final AttributePointer res;
@@ -165,7 +165,7 @@ public class AttributeRecorderTest {
     final AttributeName name;
     name = AttributeName.ID;
 
-    final JsAction value;
+    final ScriptAction value;
     value = Js.submit();
 
     final AttributePointer res;
@@ -198,7 +198,7 @@ public class AttributeRecorderTest {
     final AttributeName name;
     name = AttributeName.ID;
 
-    final JsAction value;
+    final ScriptAction value;
     value = Js.submit();
 
     final AttributePointer res;

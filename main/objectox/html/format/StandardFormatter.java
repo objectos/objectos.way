@@ -20,8 +20,8 @@ import objectos.html.stream.EmitAttribute;
 import objectos.html.stream.EmitBooleanAttribute;
 import objectos.html.stream.EmitDoctype;
 import objectos.html.stream.EmitEndTag;
-import objectos.html.stream.EmitJsActionAttribute;
 import objectos.html.stream.EmitRaw;
+import objectos.html.stream.EmitScriptActionAttribute;
 import objectos.html.stream.EmitTestable;
 import objectos.html.stream.EmitText;
 import objectos.html.stream.EndDocument;
@@ -126,7 +126,7 @@ public final class StandardFormatter extends BaseFormatter {
   }
 
   @Override
-  final void emitJsActionAttribute(EmitJsActionAttribute attr, Output out) {
+  final void emitScriptActionAttribute(EmitScriptActionAttribute attr, Output out) {
     final String name;
     name = attr.name();
 

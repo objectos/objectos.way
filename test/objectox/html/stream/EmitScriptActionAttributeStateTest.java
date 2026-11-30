@@ -17,17 +17,17 @@ package objectox.html.stream;
 
 import static org.testng.Assert.assertEquals;
 
+import objectos.html.ScriptAction;
 import objectos.script.Js;
-import objectos.script.JsAction;
 import objectox.html.IntSize;
 import objectox.html.attr.AttributeName;
 import org.testng.annotations.Test;
 
-public class EmitJsActionAttributeStateTest {
+public class EmitScriptActionAttributeStateTest {
 
   @Test
-  public void jsActionAttribute01() {
-    final JsAction action;
+  public void scriptActionAttribute01() {
+    final ScriptAction action;
     action = Js.noop();
 
     final Ctx ctx;
@@ -44,8 +44,8 @@ public class EmitJsActionAttributeStateTest {
       });
     });
 
-    final EmitJsActionAttributeState subject;
-    subject = new EmitJsActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT8);
+    final EmitScriptActionAttributeState subject;
+    subject = new EmitScriptActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT8);
 
     final State res;
     res = subject.compute();
@@ -62,7 +62,7 @@ public class EmitJsActionAttributeStateTest {
             f.index = 2;
           });
 
-          opts.result(new EmitJsActionAttributeEvent(0, AttributeName.ONCLICK, action));
+          opts.result(new EmitScriptActionAttributeEvent(0, AttributeName.ONCLICK, action));
         })
     );
   }

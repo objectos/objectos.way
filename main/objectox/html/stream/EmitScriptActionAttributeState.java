@@ -15,11 +15,11 @@
  */
 package objectox.html.stream;
 
-import objectos.script.JsAction;
+import objectos.html.ScriptAction;
 import objectox.html.IntSize;
 import objectox.html.attr.AttributeName;
 
-final class EmitJsActionAttributeState implements State, ScanOp {
+final class EmitScriptActionAttributeState implements State, ScanOp {
 
   private final Ctx ctx;
 
@@ -27,7 +27,7 @@ final class EmitJsActionAttributeState implements State, ScanOp {
 
   private final IntSize valueSize;
 
-  EmitJsActionAttributeState(Ctx ctx, IntSize nameSize, IntSize valueSize) {
+  EmitScriptActionAttributeState(Ctx ctx, IntSize nameSize, IntSize valueSize) {
     this.ctx = ctx;
 
     this.nameSize = nameSize;
@@ -46,16 +46,16 @@ final class EmitJsActionAttributeState implements State, ScanOp {
     final int valueIndex;
     valueIndex = ctx.nextInt(valueSize);
 
-    final JsAction action;
-    action = ctx.objJsAction(valueIndex);
+    final ScriptAction action;
+    action = ctx.objScriptAction(valueIndex);
 
     ctx.pop(); // jmp frame
 
     final int level;
     level = ctx.stackIndex();
 
-    final EmitJsActionAttributeEvent event;
-    event = new EmitJsActionAttributeEvent(level, attributeName, action);
+    final EmitScriptActionAttributeEvent event;
+    event = new EmitScriptActionAttributeEvent(level, attributeName, action);
 
     ctx.result(event);
 
@@ -80,7 +80,7 @@ final class EmitJsActionAttributeState implements State, ScanOp {
 
   @Override
   public final boolean equals(Object obj) {
-    return obj instanceof EmitJsActionAttributeState that
+    return obj instanceof EmitScriptActionAttributeState that
         && ctx.equals(that.ctx)
         && nameSize.equals(that.nameSize)
         && valueSize.equals(that.valueSize);

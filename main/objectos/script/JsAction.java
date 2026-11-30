@@ -20,10 +20,11 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
+import objectos.html.ScriptAction;
 
 /// Represents an action or a sequence of actions to be executed by the
 /// JS runtime.
-public sealed abstract class JsAction {
+public sealed abstract class JsAction implements ScriptAction {
 
   private static final class One extends JsAction {
 

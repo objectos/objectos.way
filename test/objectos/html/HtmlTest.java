@@ -22,7 +22,6 @@ import java.io.Reader;
 import java.util.function.Consumer;
 import objectos.html.format.Formatter;
 import objectos.script.Js;
-import objectos.script.JsAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
 import objectox.html.markup.HtmlBytes;
@@ -36,7 +35,7 @@ public class HtmlTest {
 
   @DataProvider
   public Object[][] toStringProvider() {
-    final JsAction action;
+    final ScriptAction action;
     action = Js.noop();
 
     return new Object[][] {

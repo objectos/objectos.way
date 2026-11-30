@@ -17,6 +17,7 @@ package objectox.html;
 
 import objectos.html.Html;
 import objectos.html.Markup;
+import objectos.html.ScriptAction;
 import objectos.html.TestableNodes;
 import objectos.html.markup.AttributeMarkup;
 import objectos.html.markup.ElementMarkup;
@@ -31,7 +32,6 @@ import objectos.html.markup.RawMarkup;
 import objectos.html.markup.RegularElementValue;
 import objectos.html.markup.TextMarkup;
 import objectos.html.markup.VoidElementValue;
-import objectos.script.JsAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
 import objectox.html.markup.HtmlSink;
@@ -75,7 +75,7 @@ public final class MarkupImpl implements Markup {
   /// @param action the script action
   ///
   /// @return an object representing the encoded attribute
-  public final AttributeMarkup attr(String name, JsAction action) {
+  public final AttributeMarkup attr(String name, ScriptAction action) {
     return recorder.attribute(name, action);
   }
 
@@ -1841,7 +1841,7 @@ public final class MarkupImpl implements Markup {
   ///
   /// @return an object representing the encoded attribute
   @Override
-  public final AttributeMarkup onclick(JsAction action) {
+  public final AttributeMarkup onclick(ScriptAction action) {
     return recorder.attribute(AttributeName.ONCLICK, action);
   }
 
@@ -1861,7 +1861,7 @@ public final class MarkupImpl implements Markup {
   ///
   /// @return an object representing the encoded attribute
   @Override
-  public final AttributeMarkup onload(JsAction action) {
+  public final AttributeMarkup onload(ScriptAction action) {
     return recorder.attribute(AttributeName.ONLOAD, action);
   }
 
@@ -1881,7 +1881,7 @@ public final class MarkupImpl implements Markup {
   ///
   /// @return an object representing the encoded attribute
   @Override
-  public final AttributeMarkup onpopstate(JsAction action) {
+  public final AttributeMarkup onpopstate(ScriptAction action) {
     return recorder.attribute(AttributeName.ONPOPSTATE, action);
   }
 
@@ -1901,7 +1901,7 @@ public final class MarkupImpl implements Markup {
   ///
   /// @return an object representing the encoded attribute
   @Override
-  public final AttributeMarkup onsubmit(JsAction action) {
+  public final AttributeMarkup onsubmit(ScriptAction action) {
     return recorder.attribute(AttributeName.ONSUBMIT, action);
   }
 

@@ -21,8 +21,8 @@ import objectos.html.ClassName;
 import objectos.html.HtmlY;
 import objectos.html.Id;
 import objectos.html.Markup;
+import objectos.html.ScriptAction;
 import objectos.script.Js;
-import objectos.script.JsAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
 import objectox.html.markup.HtmlBytes;
@@ -99,11 +99,11 @@ public class MarkupImplTest {
   - name (8 bit)
   - reg elem
   """)
-  public void jsActionAttribute01() {
+  public void scriptActionAttribute01() {
     final MarkupImpl subject;
     subject = MarkupImpl.create();
 
-    final JsAction action;
+    final ScriptAction action;
     action = Js.noop();
 
     subject.div(
@@ -133,11 +133,11 @@ public class MarkupImplTest {
   - name (8 bit)
   - void elem
   """)
-  public void jsActionAttribute02() {
+  public void scriptActionAttribute02() {
     final MarkupImpl subject;
     subject = MarkupImpl.create();
 
-    final JsAction action;
+    final ScriptAction action;
     action = Js.noop();
 
     subject.input(

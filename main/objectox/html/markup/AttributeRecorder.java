@@ -16,7 +16,7 @@
 package objectox.html.markup;
 
 import java.util.Objects;
-import objectos.script.JsAction;
+import objectos.html.ScriptAction;
 import objectox.html.IntSize;
 import objectox.html.attr.AttributeName;
 import objectox.html.attr.AttributeObject;
@@ -66,18 +66,18 @@ final class AttributeRecorder {
     return record(attributeName, value);
   }
 
-  public final AttributePointer record(AttributeName attributeName, JsAction action) {
-    final JsAction a;
+  public final AttributePointer record(AttributeName attributeName, ScriptAction action) {
+    final ScriptAction a;
     a = Objects.requireNonNull(action, "action == null");
 
     return record0(attributeName, true, a);
   }
 
-  public final AttributePointer record(String name, JsAction action) {
+  public final AttributePointer record(String name, ScriptAction action) {
     final AttributeName attributeName;
     attributeName = AttributeName.getOrCreate(name);
 
-    final JsAction a;
+    final ScriptAction a;
     a = Objects.requireNonNull(action, "action == null");
 
     return record0(attributeName, true, a);

@@ -17,9 +17,9 @@ package objectox.html.stream;
 
 import static org.testng.Assert.assertEquals;
 
+import objectos.html.ScriptAction;
 import objectos.html.stream.EndStartTagKind;
 import objectos.script.Js;
-import objectos.script.JsAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
 import objectox.html.markup.HtmlBytes;
@@ -129,8 +129,8 @@ public class PlayerTest {
   - name (8 bit)
   - reg elem
   """)
-  public void jsActionAttribute01() {
-    final JsAction action;
+  public void scriptActionAttribute01() {
+    final ScriptAction action;
     action = Js.noop();
 
     final Player subject;
@@ -148,7 +148,7 @@ public class PlayerTest {
     assertEquals(subject.hasNext(), true);
     assertEquals(subject.next(), new BeginStartTagEvent(0, ElementName.DIV));
     assertEquals(subject.hasNext(), true);
-    assertEquals(subject.next(), new EmitJsActionAttributeEvent(0, AttributeName.ONCLICK, action));
+    assertEquals(subject.next(), new EmitScriptActionAttributeEvent(0, AttributeName.ONCLICK, action));
     assertEquals(subject.hasNext(), true);
     assertEquals(subject.next(), new EndStartTagEvent(0, EndStartTagKind.EMPTY_ELEMENT));
     assertEquals(subject.hasNext(), true);

@@ -15,12 +15,12 @@
  */
 package objectox.html.stream;
 
-import objectos.html.stream.EmitJsActionAttribute;
-import objectos.script.JsAction;
+import objectos.html.ScriptAction;
+import objectos.html.stream.EmitScriptActionAttribute;
 import objectox.html.attr.AttributeName;
 
-public record EmitJsActionAttributeEvent(int level, AttributeName attributeName, JsAction action)
-    implements EmitJsActionAttribute {
+public record EmitScriptActionAttributeEvent(int level, AttributeName attributeName, ScriptAction action)
+    implements EmitScriptActionAttribute {
 
   @Override
   public final String name() {
@@ -34,7 +34,7 @@ public record EmitJsActionAttributeEvent(int level, AttributeName attributeName,
 
   @Override
   public final String toString() {
-    return "EmitJsActionAttribute(" + name() + ", " + action + ")";
+    return "EmitScriptActionAttribute(" + name() + ", " + action + ")";
   }
 
 }

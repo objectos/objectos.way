@@ -19,9 +19,9 @@ import static org.testng.Assert.assertEquals;
 
 import java.util.function.Consumer;
 import objectos.html.Markup;
+import objectos.html.ScriptAction;
 import objectos.html.markup.Fragment0;
 import objectos.script.Js;
-import objectos.script.JsAction;
 import objectox.html.HtmlImpl;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
@@ -54,9 +54,9 @@ public class RecorderTest {
     );
   }
 
-  @Test(description = "attribute(AttributeName, JsAction) delegation")
+  @Test(description = "attribute(AttributeName, ScriptAction) delegation")
   public void testCase03() {
-    final JsAction action;
+    final ScriptAction action;
     action = Js.noop();
 
     test(
@@ -86,9 +86,9 @@ public class RecorderTest {
     );
   }
 
-  @Test(description = "attribute(String, JsAction) delegation")
+  @Test(description = "attribute(String, ScriptAction) delegation")
   public void testCase05() {
-    final JsAction action;
+    final ScriptAction action;
     action = Js.noop();
 
     test(

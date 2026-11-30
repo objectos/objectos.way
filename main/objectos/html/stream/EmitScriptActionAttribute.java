@@ -15,12 +15,12 @@
  */
 package objectos.html.stream;
 
-import objectox.html.stream.EmitJsActionAttributeEvent;
+import objectox.html.stream.EmitScriptActionAttributeEvent;
 
-/// This event emits a JS action attribute in an element start tag.
-public sealed interface EmitJsActionAttribute
+/// This event emits a script action attribute in an element start tag.
+public sealed interface EmitScriptActionAttribute
     extends Event
-    permits EmitJsActionAttributeEvent {
+    permits EmitScriptActionAttributeEvent {
 
   /// Returns the attribute name.
   ///

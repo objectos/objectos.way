@@ -19,7 +19,6 @@ import static org.testng.Assert.assertEquals;
 
 import java.util.function.Consumer;
 import objectos.script.Js;
-import objectos.script.JsAction;
 import objectox.html.MarkupImpl;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
@@ -32,7 +31,7 @@ public class MarkupTest {
 
   @DataProvider
   public Object[][] compileProvider() {
-    final JsAction action;
+    final ScriptAction action;
     action = Js.noop();
 
     return new Object[][] {

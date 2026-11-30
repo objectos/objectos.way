@@ -29,7 +29,6 @@ import objectos.html.markup.RawMarkup;
 import objectos.html.markup.RegularElementValue;
 import objectos.html.markup.TextMarkup;
 import objectos.html.markup.VoidElementValue;
-import objectos.script.JsAction;
 import objectox.html.MarkupImpl;
 import objectox.html.attr.AttributeName;
 
@@ -1354,7 +1353,7 @@ public sealed interface Markup permits MarkupImpl {
   /// @param value the action to be executed
   ///
   /// @return an object representing the encoded attribute
-  AttributeMarkup onclick(JsAction value);
+  AttributeMarkup onclick(ScriptAction value);
 
   /// Encodes the `onload` attribute with the specified value.
   ///
@@ -1368,7 +1367,7 @@ public sealed interface Markup permits MarkupImpl {
   /// @param value the action to be executed
   ///
   /// @return an object representing the encoded attribute
-  AttributeMarkup onload(JsAction value);
+  AttributeMarkup onload(ScriptAction value);
 
   /// Encodes the `onpopstate` attribute with the specified value.
   ///
@@ -1382,7 +1381,7 @@ public sealed interface Markup permits MarkupImpl {
   /// @param value the action to be executed
   ///
   /// @return an object representing the encoded attribute
-  AttributeMarkup onpopstate(JsAction value);
+  AttributeMarkup onpopstate(ScriptAction value);
 
   /// Encodes the `onsubmit` attribute with the specified value.
   ///
@@ -1396,7 +1395,7 @@ public sealed interface Markup permits MarkupImpl {
   /// @param value the action to be executed
   ///
   /// @return an object representing the encoded attribute
-  AttributeMarkup onsubmit(JsAction value);
+  AttributeMarkup onsubmit(ScriptAction value);
 
   /// Encodes the `opacity` attribute with the specified value.
   ///

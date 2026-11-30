@@ -17,10 +17,10 @@ package objectox.html.format;
 
 import static org.testng.Assert.assertEquals;
 
+import objectos.html.ScriptAction;
 import objectos.html.stream.EndStartTagKind;
 import objectos.html.stream.Event;
 import objectos.script.Js;
-import objectos.script.JsAction;
 import objectox.html.attr.AttributeName;
 import objectox.html.elem.ElementName;
 import objectox.html.stream.BeginStartTagEvent;
@@ -29,8 +29,8 @@ import objectox.html.stream.EmitAttributeEvent;
 import objectox.html.stream.EmitBooleanAttributeEvent;
 import objectox.html.stream.EmitDoctypeEvent;
 import objectox.html.stream.EmitEndTagEvent;
-import objectox.html.stream.EmitJsActionAttributeEvent;
 import objectox.html.stream.EmitRawEvent;
+import objectox.html.stream.EmitScriptActionAttributeEvent;
 import objectox.html.stream.EmitTestableCellEvent;
 import objectox.html.stream.EmitTestableHeadingEvent;
 import objectox.html.stream.EmitTextEvent;
@@ -43,7 +43,7 @@ public class StandardFormatterTest {
 
   @DataProvider
   public Object[][] formatToProvider() {
-    final JsAction action;
+    final ScriptAction action;
     action = Js.noop();
 
     return new Object[][] {
@@ -98,7 +98,7 @@ public class StandardFormatterTest {
             """
         },
         {
-            evts(new EmitJsActionAttributeEvent(0, AttributeName.ONCLICK, action)),
+            evts(new EmitScriptActionAttributeEvent(0, AttributeName.ONCLICK, action)),
             """
              onclick='way.on(event,["NO"])'\
             """
@@ -147,7 +147,7 @@ public class StandardFormatterTest {
                 new BeginStartTagEvent(0, ElementName.DIV),
                 new EmitAttributeEvent(0, AttributeName.ID, "foo"),
                 new EmitBooleanAttributeEvent(0, AttributeName.AUTOFOCUS),
-                new EmitJsActionAttributeEvent(0, AttributeName.ONCLICK, action),
+                new EmitScriptActionAttributeEvent(0, AttributeName.ONCLICK, action),
                 new EndStartTagEvent(0, EndStartTagKind.ELEMENT),
                 new EmitTextEvent(0, "Hello"),
                 new EmitEndTagEvent(0, ElementName.DIV),
@@ -161,7 +161,7 @@ public class StandardFormatterTest {
             evts(
                 new EmitAttributeEvent(0, AttributeName.ID, "foo"),
                 new EmitBooleanAttributeEvent(0, AttributeName.AUTOFOCUS),
-                new EmitJsActionAttributeEvent(0, AttributeName.ONCLICK, action)
+                new EmitScriptActionAttributeEvent(0, AttributeName.ONCLICK, action)
             ),
             """
              id="foo" autofocus onclick='way.on(event,["NO"])'\

@@ -29,7 +29,6 @@ import objectos.html.markup.RawMarkup;
 import objectos.html.markup.RegularElementValue;
 import objectos.html.markup.TextMarkup;
 import objectos.html.markup.VoidElementValue;
-import objectos.script.JsAction;
 
 /// A template in pure Java for generating HTML.
 ///
@@ -1713,7 +1712,7 @@ public abstract class Template implements Component {
   /// @param value the action to be executed
   ///
   /// @return an object representing the encoded attribute
-  protected final AttributeMarkup onclick(JsAction value) {
+  protected final AttributeMarkup onclick(ScriptAction value) {
     return markup().onclick(value);
   }
 
@@ -1731,7 +1730,7 @@ public abstract class Template implements Component {
   /// @param value the action to be executed
   ///
   /// @return an object representing the encoded attribute
-  protected final AttributeMarkup onload(JsAction value) {
+  protected final AttributeMarkup onload(ScriptAction value) {
     return markup().onload(value);
   }
 
@@ -1749,7 +1748,7 @@ public abstract class Template implements Component {
   /// @param value the action to be executed
   ///
   /// @return an object representing the encoded attribute
-  protected final AttributeMarkup onpopstate(JsAction value) {
+  protected final AttributeMarkup onpopstate(ScriptAction value) {
     return markup().onpopstate(value);
   }
 
@@ -1767,7 +1766,7 @@ public abstract class Template implements Component {
   /// @param value the action to be executed
   ///
   /// @return an object representing the encoded attribute
-  protected final AttributeMarkup onsubmit(JsAction value) {
+  protected final AttributeMarkup onsubmit(ScriptAction value) {
     return markup().onsubmit(value);
   }
 

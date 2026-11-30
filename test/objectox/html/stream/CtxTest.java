@@ -121,9 +121,9 @@ public class CtxTest {
 
         {HtmlBytes.xBOOLEAN8, op(ctx -> new EmitBooleanAttributeState(ctx, IntSize.BIT8))},
 
-        {HtmlBytes.xJSACTION88, op(ctx -> new EmitJsActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT8))},
-        {HtmlBytes.xJSACTION816, op(ctx -> new EmitJsActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT16))},
-        {HtmlBytes.xJSACTION824, op(ctx -> new EmitJsActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT24))},
+        {HtmlBytes.xJSACTION88, op(ctx -> new EmitScriptActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT8))},
+        {HtmlBytes.xJSACTION816, op(ctx -> new EmitScriptActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT16))},
+        {HtmlBytes.xJSACTION824, op(ctx -> new EmitScriptActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT24))},
 
         {HtmlBytes.xFRAGSTR, op(ctx -> new SkipFragmentState(ctx))},
 

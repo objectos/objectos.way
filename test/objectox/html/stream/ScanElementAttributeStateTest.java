@@ -39,9 +39,9 @@ public class ScanElementAttributeStateTest {
 
         {HtmlBytes.xBOOLEAN8, s(ctx -> new EmitBooleanAttributeState(ctx, IntSize.BIT8))},
 
-        {HtmlBytes.xJSACTION88, s(ctx -> new EmitJsActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT8))},
-        {HtmlBytes.xJSACTION816, s(ctx -> new EmitJsActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT16))},
-        {HtmlBytes.xJSACTION824, s(ctx -> new EmitJsActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT24))}
+        {HtmlBytes.xJSACTION88, s(ctx -> new EmitScriptActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT8))},
+        {HtmlBytes.xJSACTION816, s(ctx -> new EmitScriptActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT16))},
+        {HtmlBytes.xJSACTION824, s(ctx -> new EmitScriptActionAttributeState(ctx, IntSize.BIT8, IntSize.BIT24))}
     };
   }
 
