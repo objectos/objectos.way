@@ -15,6 +15,7 @@
  */
 package objectos.http.media;
 
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import objectos.http.Result;
@@ -22,6 +23,7 @@ import objectos.http.RoutingOption;
 import objectos.lang.BinaryObject;
 import objectox.http.media.ContentBinaryObject;
 import objectox.http.media.ContentBytes;
+import objectox.http.media.ContentReader;
 
 /// Represents content associated to a `ContentType` to be transmitted over the
 /// HTTP protocol.
@@ -32,7 +34,8 @@ public sealed interface Content
     RoutingOption
     permits
     ContentBinaryObject,
-    ContentBytes {
+    ContentBytes,
+    ContentReader {
 
   /// Returns a new `Content` object whose contents are provided by the
   /// specified `BinaryObject`.
@@ -63,6 +66,26 @@ public sealed interface Content
     value = bytes.clone();
 
     return new ContentBytes(type, value);
+  }
+
+  /// Returns a new `Content` object whose contents are provided by the
+  /// specified `Reader`, encoded using the charset of the content type or
+  /// `UTF-8` if the content type does not declare one.
+  ///
+  /// The reader is consumed and closed when the content is sent.
+  ///
+  /// @param contentType the type of the content
+  /// @param source the reader providing the characters
+  ///
+  /// @return a newly created content object
+  static Content of(ContentType contentType, Reader source) {
+    final ContentType type;
+    type = Objects.requireNonNull(contentType, "contentType == null");
+
+    final Reader reader;
+    reader = Objects.requireNonNull(source, "source == null");
+
+    return new ContentReader(type, reader);
   }
 
   /// Returns a new `Content` object whose contents are the `UTF-8` bytes of the

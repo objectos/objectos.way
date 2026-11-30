@@ -17,9 +17,12 @@ package objectos.http.media;
 
 import static org.testng.Assert.assertEquals;
 
+import java.io.Reader;
+import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ThreadLocalRandom;
 import objectox.http.media.ContentBytes;
+import objectox.http.media.ContentReader;
 import org.testng.annotations.Test;
 
 public class ContentTest {
@@ -46,6 +49,35 @@ public class ContentTest {
     assertEquals(pojo.contentType(), type);
 
     assertEquals(pojo.bytes(), bytes);
+  }
+
+  @Test
+  public void ofReader01() {
+    final ContentType type;
+    type = ContentType.TEXT_PLAIN;
+
+    final Reader source;
+    source = new StringReader("test");
+
+    final Content res;
+    res = Content.of(type, source);
+
+    final ContentReader pojo;
+    pojo = (ContentReader) res;
+
+    assertEquals(pojo.contentType(), type);
+
+    assertEquals(pojo.source(), source);
+  }
+
+  @Test(expectedExceptions = NullPointerException.class)
+  public void ofReader02() {
+    Content.of(null, new StringReader("test"));
+  }
+
+  @Test(expectedExceptions = NullPointerException.class)
+  public void ofReader03() {
+    Content.of(ContentType.TEXT_PLAIN, (Reader) null);
   }
 
   @Test

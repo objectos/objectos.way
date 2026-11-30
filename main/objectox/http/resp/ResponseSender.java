@@ -18,6 +18,7 @@ package objectox.http.resp;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -34,6 +35,7 @@ import objectox.http.HeaderNamePojo;
 import objectox.http.Rfc;
 import objectox.http.media.ContentBinaryObject;
 import objectox.http.media.ContentBytes;
+import objectox.http.media.ContentReader;
 
 public final class ResponseSender {
 
@@ -196,6 +198,24 @@ public final class ResponseSender {
             }
 
             outputStream.write(bytes);
+          }
+
+          case ContentReader(ContentType contentType, Reader reader) -> {
+            header(HeaderName.CONTENT_TYPE, contentType.fullType());
+
+            header(HeaderName.TRANSFER_ENCODING, "chunked");
+
+            outputStream.write(Bytes.CRLF);
+
+            if (head) {
+              reader.close();
+
+              return;
+            }
+
+            try (OutputStream chunked = ResponseChunked.of(buffer, 0, outputStream)) {
+              content.binaryTo(chunked);
+            }
           }
         }
       }

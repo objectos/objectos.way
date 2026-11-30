@@ -18,6 +18,7 @@ package objectox.http.srv;
 import static org.testng.Assert.assertEquals;
 
 import java.io.IOException;
+import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -138,6 +139,76 @@ public class ServerTaskTest9ResultResponse {
         004\r
         1234\r
         0\r
+        \r
+        """
+    );
+  }
+
+  @Test
+  public void sendContentReader() {
+    assertEquals(
+        ServerTaskY.resp(opts -> {
+          opts.host("www.example.com", _ -> Response.create(resp -> {
+            resp.status(Status.OK);
+
+            resp.header(HeaderName.CONNECTION, "close");
+
+            resp.date();
+
+            resp.send(Content.of(ContentType.TEXT_PLAIN, new StringReader("1234")));
+          }));
+
+          opts.socket("""
+          GET /1 HTTP/1.1\r
+          Host: www.example.com\r
+          Connection: close\r
+          \r
+          """);
+        }),
+
+        """
+        HTTP/1.1 200 OK\r
+        Connection: close\r
+        Date: Wed, 28 Jun 2023 12:08:43 GMT\r
+        Content-Type: text/plain; charset=utf-8\r
+        Transfer-Encoding: chunked\r
+        \r
+        004\r
+        1234\r
+        0\r
+        \r
+        """
+    );
+  }
+
+  @Test(description = "HEAD")
+  public void sendContentReaderHead() {
+    assertEquals(
+        ServerTaskY.resp(opts -> {
+          opts.host("www.example.com", _ -> Response.create(resp -> {
+            resp.status(Status.OK);
+
+            resp.header(HeaderName.CONNECTION, "close");
+
+            resp.date();
+
+            resp.send(Content.of(ContentType.TEXT_PLAIN, new StringReader("1234")));
+          }));
+
+          opts.socket("""
+          HEAD /1 HTTP/1.1\r
+          Host: www.example.com\r
+          Connection: close\r
+          \r
+          """);
+        }),
+
+        """
+        HTTP/1.1 200 OK\r
+        Connection: close\r
+        Date: Wed, 28 Jun 2023 12:08:43 GMT\r
+        Content-Type: text/plain; charset=utf-8\r
+        Transfer-Encoding: chunked\r
         \r
         """
     );
