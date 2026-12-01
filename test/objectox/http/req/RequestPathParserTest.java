@@ -35,7 +35,6 @@ import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-@SuppressWarnings("exports")
 public class RequestPathParserTest {
 
   private final String validString = Rfc.unreserved() + Rfc.subDelims() + ":@" + "/";

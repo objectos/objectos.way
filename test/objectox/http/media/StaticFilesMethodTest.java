@@ -23,7 +23,6 @@ import objectox.http.RequestMethodEnum;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-@SuppressWarnings("exports")
 public class StaticFilesMethodTest {
 
   private final StaticFilesMethod subject = new StaticFilesMethod();

@@ -114,7 +114,6 @@ public class RequestBodyMetaParserTest {
     };
   }
 
-  @SuppressWarnings("exports")
   @Test(dataProvider = "validProvider")
   public void valid(Map<HeaderName, Object> map, RequestBodyMeta expected, String description) throws IOException {
     assertEquals(
@@ -165,7 +164,6 @@ public class RequestBodyMetaParserTest {
     };
   }
 
-  @SuppressWarnings("exports")
   @Test(dataProvider = "invalidProvider")
   public void invalid(Map<HeaderName, Object> map, HttpClientException.Kind kind, String msg) throws IOException {
     try {

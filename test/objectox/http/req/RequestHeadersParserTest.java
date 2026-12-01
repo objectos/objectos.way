@@ -317,7 +317,6 @@ public class RequestHeadersParserTest {
     return list.toArray(Object[][]::new);
   }
 
-  @SuppressWarnings("exports")
   @Test(dataProvider = "invalidProvider")
   public void invalid(String headers, HttpClientException.Kind kind, String description) throws IOException {
     try {

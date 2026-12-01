@@ -357,7 +357,6 @@ public class JsObject {
     };
   }
 
-  @SuppressWarnings("unchecked")
   private List<?> with0(List<?> head, JsArray op) {
     final List<Object> list;
     list = new ArrayList<>();

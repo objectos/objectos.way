@@ -44,7 +44,6 @@ public class ServerTaskTest4Version {
     };
   }
 
-  @SuppressWarnings("exports")
   @Test(dataProvider = "versionValidProvider")
   public void versionValid(String line, Version expected, String description) {
     assertEquals(
@@ -187,7 +186,6 @@ public class ServerTaskTest4Version {
     );
   }
 
-  @SuppressWarnings("exports")
   @Test(dataProvider = "versionValidProvider")
   public void slowClientValid(String line, Version expected, String description) {
     assertEquals(

@@ -31,7 +31,6 @@ import objectox.http.HttpToken;
 import objectox.http.Rfc;
 import org.testng.Assert;
 
-@SuppressWarnings("exports")
 public final class HttpY {
 
   private HttpY() {}

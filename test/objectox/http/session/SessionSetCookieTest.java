@@ -96,7 +96,6 @@ public class SessionSetCookieTest {
     };
   }
 
-  @SuppressWarnings("exports")
   @Test(dataProvider = "forValidProvider")
   public void forValid(Consumer<? super SessionSetCookieY> opts, String expected) {
     final SessionSetCookie setCookie;

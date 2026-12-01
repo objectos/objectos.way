@@ -47,7 +47,6 @@ public final class ServerLoopBuilder
 
   private final ServerSocketBuilder serverSocketBuilder = new ServerSocketBuilder();
 
-  @SuppressWarnings("unused")
   private Stage stage = Stage.PROD;
 
   @Override

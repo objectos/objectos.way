@@ -29,7 +29,6 @@ final class SqlDatabase implements Sql.Database {
 
   private final SqlDialect dialect;
 
-  @SuppressWarnings("unused")
   private final Note.Sink noteSink;
 
   SqlDatabase(Clock clock, Note.Sink noteSink, DataSource dataSource, SqlDialect dialect) {

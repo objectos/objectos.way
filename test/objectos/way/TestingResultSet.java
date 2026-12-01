@@ -47,7 +47,6 @@ final class TestingResultSet extends AbstractTestable implements ResultSet {
   private TestingResultSetMetaData metaData;
 
   @SafeVarargs
-  @SuppressWarnings("unchecked")
   public TestingResultSet(Map<String, Object>... rows) {
     this.rows = List.of(rows);
   }

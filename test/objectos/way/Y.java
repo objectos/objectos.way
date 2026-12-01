@@ -420,10 +420,8 @@ public final class Y implements ISuiteListener {
 
   public sealed interface Tab extends AutoCloseable permits YTab {
 
-    @SuppressWarnings("exports")
     TabElem byId(Id id);
 
-    @SuppressWarnings("exports")
     TabElem bySelector(String selector);
 
     @Override

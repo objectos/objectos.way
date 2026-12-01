@@ -29,7 +29,6 @@ import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-@SuppressWarnings("exports")
 public class RequestVersionParserTest {
 
   private Version parse(Object... data) throws IOException {
@@ -84,7 +83,6 @@ public class RequestVersionParserTest {
     };
   }
 
-  @SuppressWarnings("exports")
   @Test(dataProvider = "invalidProvider")
   public void invalid(String line, Kind kind, String msg) throws IOException {
     try {

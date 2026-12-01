@@ -28,7 +28,6 @@ public final class TestingArrayBackedIterable<E> implements Iterable<E> {
   }
 
   @SafeVarargs
-  @SuppressWarnings("varargs")
   public static <E> TestingArrayBackedIterable<E> of(E... elements) {
     E[] copy = Arrays.copyOf(elements, elements.length);
 

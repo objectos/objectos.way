@@ -98,7 +98,6 @@ final class SqlMapperOfRecord<R extends Record> implements Sql.Mapper<R> {
     }
   }
 
-  @SuppressWarnings("unused")
   final void checkColumnCount(ResultSet rs) throws SQLException {
     ResultSetMetaData meta;
     meta = rs.getMetaData();

@@ -177,7 +177,6 @@ final class TomlReader implements Toml.Reader {
 
   private static final class RecordTarget implements Target {
 
-    @SuppressWarnings("unused")
     private final MethodHandle constructor;
 
     private final Target[] components;

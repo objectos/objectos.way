@@ -27,7 +27,6 @@ import objectox.http.RequestMethodEnum;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-@SuppressWarnings("exports")
 public class ServerTaskTest1Method {
 
   private final Content ok = Content.of(ContentType.TEXT_PLAIN, "OK\n");

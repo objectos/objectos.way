@@ -177,7 +177,6 @@ public class RequestBodyDataParserTest {
     };
   }
 
-  @SuppressWarnings("exports")
   @Test(dataProvider = "validProvider")
   public void valid(
       Consumer<? super Cfg> config,
@@ -259,7 +258,6 @@ public class RequestBodyDataParserTest {
     };
   }
 
-  @SuppressWarnings("exports")
   @Test(dataProvider = "invalidProvider")
   public void invalid(
       Consumer<? super Cfg> config,
