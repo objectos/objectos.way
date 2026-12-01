@@ -27,6 +27,9 @@ import java.io.InputStream;
 import java.io.PrintWriter;
 import java.io.UncheckedIOException;
 import java.io.Writer;
+import java.lang.module.Configuration;
+import java.lang.module.ResolvedModule;
+import java.net.URI;
 import java.net.http.HttpClient.Version;
 import java.net.http.HttpHeaders;
 import java.net.http.HttpResponse;
@@ -337,7 +340,24 @@ public final class Y implements ISuiteListener {
       final StandardJavaFileManager fileManager;
       fileManager = javaCompiler.getStandardFileManager(null, null, null);
 
+      final ModuleLayer layer;
+      layer = ModuleLayer.boot();
+
+      final Configuration configuration;
+      configuration = layer.configuration();
+
+      final ResolvedModule htmlModule;
+      htmlModule = configuration.findModule("objectos.html").orElseThrow();
+
+      final URI htmlLocation;
+      htmlLocation = htmlModule.reference().location().orElseThrow();
+
+      final Path htmlPath;
+      htmlPath = Path.of(htmlLocation);
+
       fileManager.setLocationForModule(StandardLocation.MODULE_PATH, "objectos.way", List.of(Path.of("work", "main")));
+
+      fileManager.setLocationForModule(StandardLocation.MODULE_PATH, "objectos.html", List.of(htmlPath));
 
       final Path src;
       src = root.resolve("src");

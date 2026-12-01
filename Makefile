@@ -31,6 +31,8 @@ JAVA_RELEASE := 25
 REMOTE_REPOS := https://repo.maven.apache.org/maven2
 
 ## Dependencies
+HTML_VERSION := 0.11.0-SNAPSHOT
+HTML := br.com.objectos/objectos.html/$(HTML_VERSION)
 H2 := com.h2database/h2/2.3.232
 MARIADB := org.mariadb.jdbc/mariadb-java-client/3.5.3
 SLF4J_NOP := org.slf4j/slf4j-nop/2.0.17
@@ -105,6 +107,9 @@ $(SCRIPT_GEN): $(SCRIPT_GEN_REQS)
 ## compilation requirements 
 COMPILE_REQS := $(SCRIPT_GEN)
 
+## compile deps
+COMPILE_DEPS := $(HTML)
+
 include make/java-compile.mk
 
 #
@@ -166,12 +171,6 @@ TEST_ADD_EXPORTS += objectos.way/objectos.util=org.testng
 TEST_ADD_EXPORTS += objectos.way/objectos.way.dev=org.testng
 TEST_ADD_EXPORTS += objectos.way/objectos.y=org.testng
 TEST_ADD_EXPORTS += objectos.way/objectox.dev=org.testng
-TEST_ADD_EXPORTS += objectos.way/objectox.html=org.testng
-TEST_ADD_EXPORTS += objectos.way/objectox.html.attr=org.testng
-TEST_ADD_EXPORTS += objectos.way/objectox.html.elem=org.testng
-TEST_ADD_EXPORTS += objectos.way/objectox.html.format=org.testng
-TEST_ADD_EXPORTS += objectos.way/objectox.html.markup=org.testng
-TEST_ADD_EXPORTS += objectos.way/objectox.html.stream=org.testng
 TEST_ADD_EXPORTS += objectos.way/objectox.http=org.testng
 TEST_ADD_EXPORTS += objectos.way/objectox.http.handler=org.testng
 TEST_ADD_EXPORTS += objectos.way/objectox.http.host=org.testng
@@ -294,6 +293,9 @@ define POM_TMPL =
 			<organizationUrl>https://www.objectos.com.br/</organizationUrl>
 		</developer>
 	</developers>
+
+	<dependencies>
+$(POM_DEPENDENCIES)	</dependencies>
 	
 </project>
 endef

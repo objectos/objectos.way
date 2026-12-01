@@ -8,6 +8,7 @@ The root project is built by a hand-written `Makefile` — no Gradle/Maven.
 
 ## Build / test commands (reference)
 
+- Before compiling, install the `objectos.html` dependency with `make -C ../objectos.html install` (or publish it). Way resolves it from the local repository, not from source.
 - `make compile` → classes in `work/main`; `make test`; `make re-test` (force rerun).
 - `make dev` runs `objectos.way.dev.DevStart` on port 8003.
 - `make all` = `mysql7-start test mysql7-stop`: the test suite expects a local MySQL/MariaDB (see `make/mysql7.mk`). It also uses TestNG, H2, MariaDB, and Playwright (headless) for script/browser tests.
@@ -22,7 +23,8 @@ The root project is built by a hand-written `Makefile` — no Gradle/Maven.
 ## Layout & module boundaries
 
 - `main/` — production sources (module `objectos.way`). `test/` — TestNG tests.
-- Exported API (`main/module-info.java`): `objectos.css`, `objectos.dev`, `objectos.html`, `objectos.html.format`, `objectos.html.markup`, `objectos.html.stream`, `objectos.http`, `objectos.http.media`, `objectos.lang`, `objectos.script`, `objectos.way`.
+- Exported API (`main/module-info.java`): `objectos.css`, `objectos.dev`, `objectos.http`, `objectos.http.media`, `objectos.lang`, `objectos.script`, `objectos.way`.
+- `objectos.way` requires the separate `objectos.html` module transitively.
 - `objectos.internal`, `objectos.way.dev`, and the whole `objectox.*` tree are **not exported** but still shipped in the jar. The jar excludes only `objectos/way/dev` and `objectos/way/DevBoot.class` (`JAR_EXCLUDES`).
 
 ## Generated code — never hand-edit
@@ -32,23 +34,8 @@ The root project is built by a hand-written `Makefile` — no Gradle/Maven.
 
 ## Objectos HTML
 
-Allows for declaring and generating HTML using pure Java.
-
-Public, exported API:
-
-- `objectos.html`: main API. Most users only need this package.
-- `objectos.html.format`: formatting Objectos HTML documents.
-- `objectos.html.markup`: interfaces backing the declarative API.
-- `objectos.html.stream`: interfaces backing the streaming API.
-
-Implementation classes live in:
-
-- `objectox.html`
-- `objectox.html.attr`
-- `objectox.html.elem`
-- `objectox.html.format`
-- `objectox.html.markup`
-- `objectox.html.stream`
+Objectos HTML is a separate project (module `objectos.html`) and is consumed as the library dependency `br.com.objectos/objectos.html`.
+Its sources live in the `objectos.html` repository, not in this project.
 
 ## TDD
 

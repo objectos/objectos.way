@@ -13,18 +13,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package objectos.html.stream;
+package objectos.way;
 
-import objectox.html.stream.EmitTextEvent;
+import static org.testng.Assert.assertEquals;
 
-/// This event emits the value of an HTML text node.
-public sealed interface EmitText
-    extends Event
-    permits EmitTextEvent {
+import objectos.html.Component;
+import objectos.http.Result;
+import objectos.http.media.ContentProvider;
+import objectos.lang.Testable;
+import org.testng.annotations.Test;
 
-  /// Returns the text value.
-  ///
-  /// @return the text value
-  String value();
+public class HtmlComponentTest {
+
+  @Test(description = "Component is not an HTTP result nor a Testable")
+  public void api() {
+    assertEquals(ContentProvider.class.isAssignableFrom(Component.class), false);
+
+    assertEquals(Result.class.isAssignableFrom(Component.class), false);
+
+    assertEquals(Testable.class.isAssignableFrom(Component.class), false);
+  }
 
 }

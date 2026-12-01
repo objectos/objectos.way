@@ -17,10 +17,6 @@
 module objectos.way {
   exports objectos.css;
   exports objectos.dev;
-  exports objectos.html;
-  exports objectos.html.format;
-  exports objectos.html.stream;
-  exports objectos.html.markup;
   exports objectos.http;
   exports objectos.http.media;
   exports objectos.lang;
@@ -28,4 +24,5 @@ module objectos.way {
   exports objectos.way;
 
   requires transitive java.sql;
+  requires transitive objectos.html;
 }
