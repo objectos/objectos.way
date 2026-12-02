@@ -104,6 +104,12 @@ assertFalse(foo.cancelled());
 
 Every Java source file starts with the Apache 2.0 header; the conventional copyright line is `Copyright (C) 2022-2026 Objectos Software LTDA.` New files must include it.
 
+## Git commits
+
+- Use the Git identity configured in the repository.
+- Do not override `user.name` / `user.email` with `git -c` or environment variables.
+- Do not rewrite existing commits to change their author without explicit permission.
+
 ## Notes
 
 - This checkout is **not** a git repo; do not rely on git workflow assumptions.
