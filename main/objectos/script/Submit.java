@@ -15,6 +15,8 @@
  */
 package objectos.script;
 
+import objectox.script.js.Navigate;
+
 /// Configures the `submit` action.
 public final class Submit extends Navigate {
 

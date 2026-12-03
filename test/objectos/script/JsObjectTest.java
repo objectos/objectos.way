@@ -18,6 +18,7 @@ package objectos.script;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.expectThrows;
 
+import objectos.script.js.JsWindow;
 import org.testng.annotations.Test;
 
 public class JsObjectTest {

@@ -22,8 +22,8 @@ import objectos.http.media.Content;
 import objectos.http.media.ContentType;
 import objectos.script.Js;
 import objectos.script.JsAction;
-import objectos.script.JsResponse;
-import objectos.script.JsString;
+import objectos.script.js.JsResponse;
+import objectos.script.js.JsString;
 
 /*
 

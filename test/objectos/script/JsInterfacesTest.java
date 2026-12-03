@@ -17,6 +17,9 @@ package objectos.script;
 
 import static org.testng.Assert.assertEquals;
 
+import objectos.script.js.JsBoolean;
+import objectos.script.js.JsNumber;
+import objectos.script.js.JsString;
 import org.testng.annotations.Test;
 
 public class JsInterfacesTest {

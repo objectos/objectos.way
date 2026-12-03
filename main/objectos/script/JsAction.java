@@ -21,9 +21,12 @@ import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import objectos.html.ScriptAction;
-import objectox.script.JsArrayImpl;
-import objectox.script.JsOps;
-import objectox.script.JsStringImpl;
+import objectos.script.js.JsArray;
+import objectos.script.js.JsObject;
+import objectos.script.js.JsString;
+import objectox.script.js.JsArrayImpl;
+import objectox.script.js.JsOps;
+import objectox.script.js.JsStringImpl;
 
 /// Represents an action or a sequence of actions to be executed by the
 /// JS runtime.

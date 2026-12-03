@@ -17,10 +17,19 @@ package objectos.script;
 
 import module java.base;
 import objectos.html.Id;
-import objectox.script.JsArrayImpl;
-import objectox.script.JsElementImpl;
-import objectox.script.JsFunction;
-import objectox.script.JsObjectImpl;
+import objectos.script.js.JsArray;
+import objectos.script.js.JsDocument;
+import objectos.script.js.JsElement;
+import objectos.script.js.JsHistory;
+import objectos.script.js.JsNumber;
+import objectos.script.js.JsObject;
+import objectos.script.js.JsPromise;
+import objectos.script.js.JsString;
+import objectos.script.js.JsWindow;
+import objectox.script.js.JsArrayImpl;
+import objectox.script.js.JsElementImpl;
+import objectox.script.js.JsFunction;
+import objectox.script.js.JsObjectImpl;
 
 /// The **Objectos Script** main class, part of Objectos HTML.
 public final class Js {

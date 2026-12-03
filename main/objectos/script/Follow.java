@@ -15,6 +15,8 @@
  */
 package objectos.script;
 
+import objectox.script.js.Navigate;
+
 /// Configures the `follow` action.
 public final class Follow extends Navigate {
 
