@@ -125,8 +125,10 @@ mysql7-clean:
 
 .PHONY: mysql7-stop
 mysql7-stop:
-	kill `cat $(MYSQL7_SERVER_PID)`
-	rm $(MYSQL7_SERVER_PID)
+	@if [ -f $(MYSQL7_SERVER_PID) ]; then \
+		kill `cat $(MYSQL7_SERVER_PID)` 2>/dev/null || true; \
+		rm -f $(MYSQL7_SERVER_PID); \
+	fi
 
 .PHONY: mysql7-zap
 mysql7-zap:

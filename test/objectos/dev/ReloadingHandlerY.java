@@ -31,6 +31,7 @@ import javax.tools.StandardLocation;
 import javax.tools.ToolProvider;
 import objectos.http.Handler;
 import objectos.internal.Util;
+import objectos.way.Y;
 import objectos.y.PathY;
 
 final class ReloadingHandlerY implements AutoCloseable {
@@ -71,7 +72,13 @@ final class ReloadingHandlerY implements AutoCloseable {
     final StandardJavaFileManager fileManager;
     fileManager = javaCompiler.getStandardFileManager(null, null, null);
 
-    fileManager.setLocationForModule(StandardLocation.MODULE_PATH, "objectos.way", List.of(Path.of("work", "main")));
+    final Path htmlPath;
+    htmlPath = Y.htmlLocation();
+
+    fileManager.setLocationFromPaths(
+        StandardLocation.MODULE_PATH,
+        List.of(Path.of("work", "main"), htmlPath)
+    );
 
     final Path src;
     src = root.resolve("src");

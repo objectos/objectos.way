@@ -19,17 +19,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import objectox.script.JsArrayImpl;
+import objectox.script.JsOps;
+import objectox.script.JsStringImpl;
 
 abstract class Fetch {
-
-  static final JsString HI = JsString.raw("HI"); // history (on-off)
-  static final JsString HU = JsString.raw("HU"); // history (url)
-  static final JsString RH = JsString.raw("RH"); // request header
 
   private record ReqHeader(JsString name, JsString value) {
     @Override
     public final String toString() {
-      return "[" + RH + "," + name + "," + value + "]";
+      return "[" + JsOps.RH + "," + name + "," + value + "]";
     }
   }
 
@@ -64,7 +63,7 @@ abstract class Fetch {
 
   private void header0(String name, JsString value) {
     final JsString $name;
-    $name = JsString.raw(name);
+    $name = JsStringImpl.raw(name);
 
     final ReqHeader pojo;
     pojo = new ReqHeader($name, value);
@@ -85,7 +84,7 @@ abstract class Fetch {
     if (value) {
       history = null;
     } else {
-      history = JsArray.raw(HI, "false");
+      history = JsArrayImpl.raw(JsOps.HI, "false");
     }
   }
 
@@ -105,7 +104,7 @@ abstract class Fetch {
   public final void history(JsString url) {
     Objects.requireNonNull(url, "url == null");
 
-    history = JsArray.raw(HU, url);
+    history = JsArrayImpl.raw(JsOps.HU, url);
   }
 
   final String addIf(List<?> list) {

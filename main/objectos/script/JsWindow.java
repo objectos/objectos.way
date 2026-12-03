@@ -15,49 +15,37 @@
  */
 package objectos.script;
 
+import objectox.script.JsWindowImpl;
+
 /// A JS runtime `Window` instance.
-public final class JsWindow extends JsObject {
+public sealed interface JsWindow extends JsObject permits JsWindowImpl {
 
   /// Represents the `Window` JS type.
-  public static final JsType<JsWindow> type = new JsType<>("Window") {
+  JsType<JsWindow> type = new JsType<>("Window") {
     @Override
-    final JsWindow create(Object value) {
-      return new JsWindow(value);
+    public final JsWindow create(Object value) {
+      return new JsWindowImpl(value);
     }
 
     @Override
-    final JsWindow create(JsObject recv, JsArray op) {
-      return new JsWindow(recv, op);
+    public final JsWindow create(JsObject recv, JsArray op) {
+      return new JsWindowImpl(recv, op);
     }
   };
-
-  private JsWindow(Object value) {
-    super(value);
-  }
-
-  private JsWindow(JsObject recv, JsArray op) {
-    super(recv, op);
-  }
 
   /// Returns the `document` property of this window.
   ///
   /// @return the `document` property of this window
-  public final JsDocument document() {
-    return propUnchecked("document").asUnchecked(JsDocument.type);
-  }
+  JsDocument document();
 
   /// Returns the `history` property of this window.
   ///
   /// @return the `history` property of this window
-  public final JsHistory history() {
-    return propUnchecked("history").asUnchecked(JsHistory.type);
-  }
+  JsHistory history();
 
   /// Returns the `location` property of this window.
   ///
   /// @return the `location` property of this window
-  public final JsLocation location() {
-    return propUnchecked("location").asUnchecked(JsLocation.type);
-  }
+  JsLocation location();
 
 }

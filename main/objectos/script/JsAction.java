@@ -21,6 +21,9 @@ import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import objectos.html.ScriptAction;
+import objectox.script.JsArrayImpl;
+import objectox.script.JsOps;
+import objectox.script.JsStringImpl;
 
 /// Represents an action or a sequence of actions to be executed by the
 /// JS runtime.
@@ -68,7 +71,7 @@ public sealed abstract class JsAction implements ScriptAction {
 
     @Override
     public final String toString() {
-      return "[" + JsString.WS + "," + value() + "]";
+      return "[" + JsOps.WS + "," + value() + "]";
     }
 
     @Override
@@ -84,13 +87,13 @@ public sealed abstract class JsAction implements ScriptAction {
 
   }
 
-  static final JsAction FOLLOW = new One(JsArray.raw(JsString.FO));
+  static final JsAction FOLLOW = new One(JsArrayImpl.raw(JsOps.FO));
 
-  static final JsAction NOOP = new One(JsArray.raw(JsString.NO));
+  static final JsAction NOOP = new One(JsArrayImpl.raw(JsOps.NO));
 
-  static final JsAction POPSTATE = new One(JsArray.raw(JsString.PO));
+  static final JsAction POPSTATE = new One(JsArrayImpl.raw(JsOps.PO));
 
-  static final JsAction SUBMIT = new One(JsArray.raw(JsString.SU));
+  static final JsAction SUBMIT = new One(JsArrayImpl.raw(JsOps.SU));
 
   JsAction() {}
 
@@ -103,7 +106,7 @@ public sealed abstract class JsAction implements ScriptAction {
     return new One(pojo);
   }
 
-  static JsAction one(List<?> list) {
+  public static JsAction one(List<?> list) {
     return new One(list);
   }
 
@@ -137,7 +140,7 @@ public sealed abstract class JsAction implements ScriptAction {
     Objects.requireNonNull(msg, "msg == null");
 
     final JsArray op;
-    op = JsArray.raw(JsString.TE, msg);
+    op = JsArrayImpl.raw(JsOps.TE, msg);
 
     return new One(op);
   }
@@ -147,10 +150,10 @@ public sealed abstract class JsAction implements ScriptAction {
     Objects.requireNonNull(value, "value == null");
 
     final JsString $name;
-    $name = JsString.raw(name);
+    $name = JsStringImpl.raw(name);
 
     final JsArray op;
-    op = JsArray.raw(JsString.CW, $name, value);
+    op = JsArrayImpl.raw(JsOps.CW, $name, value);
 
     return new One(op);
   }

@@ -1,0 +1,46 @@
+/*
+ * Copyright (C) 2023-2026 Objectos Software LTDA.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package objectox.script;
+
+import java.util.Objects;
+import objectos.script.JsAction;
+import objectos.script.JsArray;
+import objectos.script.JsBoolean;
+import objectos.script.JsObject;
+
+/// Provides the implementation for the `objectos.script.JsBoolean` API.
+public final class JsBooleanImpl extends JsObjectImpl implements JsBoolean {
+
+  public JsBooleanImpl(Object value) {
+    super(value);
+  }
+
+  public JsBooleanImpl(JsObject recv, JsArray op) {
+    super(recv, op);
+  }
+
+  @Override
+  public final JsAction test(JsAction onTrue, JsAction onFalse) {
+    Objects.requireNonNull(onTrue, "onTrue == null");
+    Objects.requireNonNull(onFalse, "onFalse == null");
+
+    final JsArray op;
+    op = JsArrayImpl.raw(JsOps.IF, onTrue, onFalse);
+
+    return action(op);
+  }
+
+}

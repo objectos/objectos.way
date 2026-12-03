@@ -15,34 +15,25 @@
  */
 package objectos.script;
 
+import objectox.script.JsNodeImpl;
+
 /// A JS runtime `Node` instance.
-public sealed class JsNode extends JsObject
+public sealed interface JsNode extends JsObject
     permits
+    JsNodeImpl,
     JsDocument,
     JsElement {
-
-  JsNode(Object value) {
-    super(value);
-  }
-
-  JsNode(JsObject recv, JsArray op) {
-    super(recv, op);
-  }
 
   /// Returns the text content of this node and its descendants.
   ///
   /// @return the text content
-  public final JsString textContent() {
-    return prop("Node", "textContent").as(JsString.type);
-  }
+  JsString textContent();
 
-  /// Sets the text content of this node to the specfied value.
+  /// Sets the text content of this node to the specified value.
   ///
   /// @param value the new text content
   ///
   /// @return an object representing this action
-  public final JsAction textContent(JsString value) {
-    return prop("Node", "textContent", value);
-  }
+  JsAction textContent(JsString value);
 
 }

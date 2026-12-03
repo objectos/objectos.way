@@ -29,6 +29,7 @@ import javax.tools.JavaFileObject;
 import javax.tools.StandardJavaFileManager;
 import javax.tools.StandardLocation;
 import javax.tools.ToolProvider;
+import objectos.way.Y;
 import objectos.y.PathY;
 
 final class ReloadingModuleY implements AutoCloseable {
@@ -71,7 +72,13 @@ final class ReloadingModuleY implements AutoCloseable {
     final StandardJavaFileManager fileManager;
     fileManager = javaCompiler.getStandardFileManager(null, null, null);
 
-    fileManager.setLocationForModule(StandardLocation.MODULE_PATH, "objectos.way", List.of(Path.of("work", "main")));
+    final Path htmlPath;
+    htmlPath = Y.htmlLocation();
+
+    fileManager.setLocationFromPaths(
+        StandardLocation.MODULE_PATH,
+        List.of(Path.of("work", "main"), htmlPath)
+    );
 
     final Path src;
     src = root.resolve("src");

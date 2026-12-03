@@ -17,69 +17,40 @@ package objectos.script;
 
 import java.util.Objects;
 import java.util.function.Consumer;
+import objectox.script.JsArrayBuilder;
+import objectox.script.JsElementImpl;
+import objectox.script.JsObjectImpl;
+import objectox.script.JsOps;
 
 /// A JS runtime `Element` instance.
-public final class JsElement extends JsNode {
+public sealed interface JsElement extends JsNode permits JsElementImpl {
 
   /// Represents the `Element` JS type.
-  public static final JsType<JsElement> type = new JsType<>("Element") {
+  JsType<JsElement> type = new JsType<>("Element") {
     @Override
-    final JsElement create(Object value) {
-      return new JsElement(value);
+    public final JsElement create(Object value) {
+      return new JsElementImpl(value);
     }
 
     @Override
-    final JsElement create(JsObject recv, JsArray op) {
-      return new JsElement(recv, op);
+    public final JsElement create(JsObject recv, JsArray op) {
+      return new JsElementImpl(recv, op);
     }
   };
 
-  static final JsElement TARGET = new JsElement(JsArray.raw(JsString.ET));
-
-  private JsElement(Object value) {
-    super(value);
-  }
-
-  private JsElement(JsObject recv, JsArray op) {
-    super(recv, op);
-  }
-
-  static JsElement byId(JsString value) {
-    return byId0(value);
-  }
-
-  private static JsElement byId0(JsObject value) {
-    Objects.requireNonNull(value, "value == null");
-
-    final JsArray op;
-    op = JsArray.raw(JsString.EI, value);
-
-    return new JsElement(op);
-  }
+  /// Returns the value of the attribute of the specified name.
+  ///
+  /// @param name the attribute name
+  ///
+  /// @return the attribute value
+  JsString attr(String name);
 
   /// Returns the value of the attribute of the specified name.
   ///
   /// @param name the attribute name
   ///
   /// @return the attribute value
-  public final JsString attr(String name) {
-    final String n;
-    n = Objects.requireNonNull(name, "name == null");
-
-    final JsString $name;
-    $name = JsString.of(n);
-
-    return attr($name);
-  }
-
-  /// Returns the value of the attribute of the specified name.
-  ///
-  /// @param name the attribute name
-  ///
-  /// @return the attribute value
-  public final JsString attr(JsString name) {
-    return invoke(JsString.type, "Element", "getAttribute", name);
-  }
+  JsString attr(JsString name);
 
   /// Sets the attribute of the specified name to the specified value.
   ///
@@ -87,21 +58,7 @@ public final class JsElement extends JsNode {
   /// @param value the attribute value
   ///
   /// @return an object representing this action
-  public final JsAction attr(String name, String value) {
-    final String n;
-    n = Objects.requireNonNull(name, "name == null");
-
-    final String v;
-    v = Objects.requireNonNull(value, "value == null");
-
-    final JsString $name;
-    $name = JsString.of(n);
-
-    final JsString $value;
-    $value = JsString.of(v);
-
-    return attr($name, $value);
-  }
+  JsAction attr(String name, String value);
 
   /// Sets the attribute of the specified name to the specified value.
   ///
@@ -109,9 +66,7 @@ public final class JsElement extends JsNode {
   /// @param value the attribute value
   ///
   /// @return an object representing this action
-  public final JsAction attr(JsString name, JsString value) {
-    return invoke("Element", "setAttribute", name, value);
-  }
+  JsAction attr(JsString name, JsString value);
 
   /// Returns a boolean value indicating whether the element has the attribute
   /// with the specified name.
@@ -119,15 +74,7 @@ public final class JsElement extends JsNode {
   /// @param name the attribute name
   ///
   /// @return a boolean
-  public final JsBoolean hasAttribute(String name) {
-    final String n;
-    n = Objects.requireNonNull(name, "name == null");
-
-    final JsString $name;
-    $name = JsString.of(n);
-
-    return hasAttribute($name);
-  }
+  JsBoolean hasAttribute(String name);
 
   /// Returns a boolean value indicating whether the element has the attribute
   /// with the specified name.
@@ -135,16 +82,12 @@ public final class JsElement extends JsNode {
   /// @param name the attribute name
   ///
   /// @return a boolean
-  public final JsBoolean hasAttribute(JsString name) {
-    return invoke(JsBoolean.type, "Element", "hasAttribute", name);
-  }
+  JsBoolean hasAttribute(JsString name);
 
   /// Returns the HTML of the descendants of this element.
   ///
   /// @return a string representing the HTML
-  public final JsString innerHTML() {
-    return prop("Element", "innerHTML").as(JsString.type);
-  }
+  JsString innerHTML();
 
   /// Returns the first descendant of this element matching the specified
   /// selectors.
@@ -152,16 +95,62 @@ public final class JsElement extends JsNode {
   /// @param selectors the selectors to match
   ///
   /// @return the first descendant matching the selectors
-  public final JsElement querySelector(JsString selectors) {
-    return invoke(JsElement.type, "Element", "querySelector", selectors);
-  }
+  JsElement querySelector(JsString selectors);
 
   /// Removes this element from its parent node.
   ///
   /// @return an object representing this action
-  public final JsAction remove() {
-    return invoke("Element", "remove");
+  JsAction remove();
+
+  /// Replaces this element with the matching element from the response of the
+  /// specified URL.
+  ///
+  /// @param url the resource to be fetched
+  ///
+  /// @return an object representing this action
+  default JsAction render(String url) {
+    return render(url, _ -> {});
   }
+
+  /// Replaces this element with the matching element from the response of the
+  /// specified URL.
+  ///
+  /// @param url the resource to be fetched
+  /// @param opts allows for setting the options
+  ///
+  /// @return an object representing this action
+  default JsAction render(String url, Consumer<? super Render> opts) {
+    Objects.requireNonNull(url, "url == null");
+
+    final JsString $url;
+    $url = JsString.of(url);
+
+    final Render pojo;
+    pojo = new Render($url);
+
+    opts.accept(pojo);
+
+    final JsArray op;
+    op = pojo.build();
+
+    final JsObjectImpl impl;
+    impl = (JsObjectImpl) this;
+
+    return impl.action(op);
+  }
+
+  /// Ensures that this element is visible to the user.
+  ///
+  /// @return an object representing this action
+  JsAction scrollIntoView();
+
+  /// Toggles the specified `class` values on this element.
+  ///
+  /// @param first the first class name
+  /// @param more additional class names
+  ///
+  /// @return an object representing this action
+  JsAction toggleClass(String first, String... more);
 
   /// Configures the `render` action.
   public static final class Render extends Fetch {
@@ -175,10 +164,10 @@ public final class JsElement extends JsNode {
     }
 
     final JsArray build() {
-      final JsArray.Builder builder;
-      builder = JsArray.rawBuilder();
+      final JsArrayBuilder builder;
+      builder = JsArrayBuilder.raw();
 
-      builder.add(JsString.RE);
+      builder.add(JsOps.RE);
 
       builder.add(url);
 
@@ -195,74 +184,6 @@ public final class JsElement extends JsNode {
       return builder.build();
     }
 
-  }
-
-  /// Replaces this element with the matching element from the response of the
-  /// specified URL.
-  ///
-  /// @param url the resource to be fetched
-  ///
-  /// @return an object representing this action
-  public final JsAction render(String url) {
-    Objects.requireNonNull(url, "url == null");
-
-    return render(url, _ -> {});
-  }
-
-  /// Replaces this element with the matching element from the response of the
-  /// specified URL.
-  ///
-  /// @param url the resource to be fetched
-  ///
-  /// @return an object representing this action
-  public final JsAction render(String url, Consumer<? super Render> opts) {
-    Objects.requireNonNull(url, "url == null");
-
-    final JsString $url;
-    $url = JsString.of(url);
-
-    final Render pojo;
-    pojo = new Render($url);
-
-    opts.accept(pojo);
-
-    final JsArray op;
-    op = pojo.build();
-
-    return action(op);
-  }
-
-  /// Ensures that this element is visible to the user.
-  ///
-  /// @return an object representing this action
-  public final JsAction scrollIntoView() {
-    return invoke("Element", "scrollIntoView");
-  }
-
-  /// Toggles the specified `class` values on this element.
-  ///
-  /// @param first the first class name
-  /// @param more additional class names
-  ///
-  /// @return an object representing this action
-  public final JsAction toggleClass(String first, String... more) {
-    final JsArray.Builder arrayBuilder;
-    arrayBuilder = JsArray.jsBuilder();
-
-    arrayBuilder.raw(first, "first");
-
-    arrayBuilder.rawAll(more, "more");
-
-    final JsArray array;
-    array = arrayBuilder.build();
-
-    final JsString arg0;
-    arg0 = Js.args(0).as(JsString.type);
-
-    final JsAction action;
-    action = prop("Element", "classList").invoke("DOMTokenList", "toggle", arg0);
-
-    return array.forEach(action);
   }
 
 }

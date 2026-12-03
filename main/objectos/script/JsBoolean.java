@@ -15,37 +15,31 @@
  */
 package objectos.script;
 
-import java.util.Objects;
+import objectox.script.JsArrayImpl;
+import objectox.script.JsBooleanImpl;
+import objectox.script.JsOps;
 
 /// A JS runtime `Boolean` instance.
-public final class JsBoolean extends JsObject {
+public sealed interface JsBoolean extends JsObject permits JsBooleanImpl {
 
   /// Represents the `boolean` JS type.
-  public static final JsType<JsBoolean> type = new JsType<>("boolean") {
+  JsType<JsBoolean> type = new JsType<>("boolean") {
     @Override
-    final JsBoolean create(Object value) {
-      return new JsBoolean(value);
+    public final JsBoolean create(Object value) {
+      return new JsBooleanImpl(value);
     }
 
     @Override
-    final JsBoolean create(JsObject recv, JsArray op) {
-      return new JsBoolean(recv, op);
+    public final JsBoolean create(JsObject recv, JsArray op) {
+      return new JsBooleanImpl(recv, op);
     }
   };
 
   /// The `false` JS boolean literal
-  public static final JsBoolean FALSE = new JsBoolean(JsArray.raw(JsString.JS, "false"));
+  JsBoolean FALSE = new JsBooleanImpl(JsArrayImpl.raw(JsOps.JS, "false"));
 
   /// The `true` JS boolean literal
-  public static final JsBoolean TRUE = new JsBoolean(JsArray.raw(JsString.JS, "true"));
-
-  private JsBoolean(Object value) {
-    super(value);
-  }
-
-  private JsBoolean(JsObject recv, JsArray op) {
-    super(recv, op);
-  }
+  JsBoolean TRUE = new JsBooleanImpl(JsArrayImpl.raw(JsOps.JS, "true"));
 
   /// Performs an action equivalent to an `if-else` statement on this boolean
   /// value.
@@ -54,14 +48,6 @@ public final class JsBoolean extends JsObject {
   /// @param onFalse the action to execute if this value is `false`
   ///
   /// @return an object representing this action
-  public final JsAction test(JsAction onTrue, JsAction onFalse) {
-    Objects.requireNonNull(onTrue, "onTrue == null");
-    Objects.requireNonNull(onFalse, "onFalse == null");
-
-    final JsArray op;
-    op = JsArray.raw(JsString.IF, onTrue, onFalse);
-
-    return action(op);
-  }
+  JsAction test(JsAction onTrue, JsAction onFalse);
 
 }

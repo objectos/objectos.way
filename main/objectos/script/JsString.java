@@ -15,83 +15,31 @@
  */
 package objectos.script;
 
+import objectox.script.JsStringImpl;
+
 /// A JS runtime `String` instance.
-public final class JsString extends JsObject {
+public sealed interface JsString extends JsObject permits JsStringImpl {
 
   /// Represents the `string` JS type.
-  public static final JsType<JsString> type = new JsType<>("string") {
+  JsType<JsString> type = new JsType<>("string") {
     @Override
-    final JsString create(Object value) {
-      return new JsString(value);
+    public final JsString create(Object value) {
+      return new JsStringImpl(value);
     }
 
     @Override
-    final JsString create(JsObject recv, JsArray op) {
-      return new JsString(recv, op);
+    public final JsString create(JsObject recv, JsArray op) {
+      return new JsStringImpl(recv, op);
     }
   };
 
-  // operations
-  static final JsString AX = raw("AX"); // argsRead
-  static final JsString CR = raw("CR"); // contextRead
-  static final JsString CW = raw("CW"); // contextWrite
-  static final JsString EI = raw("EI"); // elementById
-  static final JsString ET = raw("ET"); // elementTarget
-  static final JsString FE = raw("FE"); // forEach
-  static final JsString FN = raw("FN"); // functionJs
-  static final JsString FO = raw("FO"); // follow
-  static final JsString GR = raw("GR"); // globalRead
-  static final JsString IF = raw("IF"); // if
-  static final JsString IU = raw("IU"); // invokeUnchecked
-  static final JsString IV = raw("IV"); // invokeVirtual
-  static final JsString JS = raw("JS"); // jsValue
-  static final JsString NO = raw("NO"); // no-op
-  static final JsString PO = raw("PO"); // popstate
-  static final JsString PR = raw("PR"); // propertyRead
-  static final JsString pr = raw("pr"); // propertyReadUnchecked
-  static final JsString PW = raw("PW"); // propertyWrite
-  static final JsString RE = raw("RE"); // render
-  static final JsString SU = raw("SU"); // submit
-  static final JsString TE = raw("TE"); // throwError
-  static final JsString TY = raw("TY"); // typeEnsure
-  static final JsString W1 = raw("W1"); // wayOne
-  static final JsString WS = raw("WS"); // waySeq
-
-  // types
-  static final JsString Array = raw("Array");
-
-  private JsString(Object value) {
-    super(value);
-  }
-
-  private JsString(JsObject recv, JsArray op) {
-    super(recv, op);
-  }
-
-  public static JsString of(String s) {
-    final String v;
-    v = quote(s);
-
-    final JsArray op;
-    op = JsArray.raw(JS, v);
-
-    return new JsString(op);
-  }
-
-  static JsString raw(String s) {
-    final String v;
-    v = quote(s);
-
-    return new JsString(v);
-  }
-
-  private static String quote(String s) {
-    if (s == null) {
-      throw new NullPointerException("Cannot quote a null string value");
-    }
-
-    // TODO escape json string literal
-    return '"' + s + '"';
+  /// Returns a new JS string value for the specified Java string.
+  ///
+  /// @param s the Java string
+  ///
+  /// @return a new JS string value
+  static JsString of(String s) {
+    return JsStringImpl.of(s);
   }
 
 }

@@ -15,42 +15,32 @@
  */
 package objectos.script;
 
+import objectox.script.JsDocumentImpl;
+
 /// A JS runtime `Document` instance.
-public final class JsDocument extends JsNode {
+public sealed interface JsDocument extends JsNode permits JsDocumentImpl {
 
   /// Represents the `Document` JS type.
-  public static final JsType<JsDocument> type = new JsType<>("Document") {
+  JsType<JsDocument> type = new JsType<>("Document") {
     @Override
-    final JsDocument create(Object value) {
-      return new JsDocument(value);
+    public final JsDocument create(Object value) {
+      return new JsDocumentImpl(value);
     }
 
     @Override
-    final JsDocument create(JsObject recv, JsArray op) {
-      return new JsDocument(recv, op);
+    public final JsDocument create(JsObject recv, JsArray op) {
+      return new JsDocumentImpl(recv, op);
     }
   };
-
-  private JsDocument(Object value) {
-    super(value);
-  }
-
-  private JsDocument(JsObject recv, JsArray op) {
-    super(recv, op);
-  }
 
   /// Returns the root element of this document.
   ///
   /// @return the root element of this document
-  public final JsElement documentElement() {
-    return prop("Document", "documentElement").as(JsElement.type);
-  }
+  JsElement documentElement();
 
   /// Returns the title of this document.
   ///
   /// @return the title of this document
-  public final JsString title() {
-    return prop("Document", "title").as(JsString.type);
-  }
+  JsString title();
 
 }

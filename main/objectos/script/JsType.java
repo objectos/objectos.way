@@ -15,28 +15,32 @@
  */
 package objectos.script;
 
+import objectox.script.JsArrayImpl;
+import objectox.script.JsOps;
+import objectox.script.JsStringImpl;
+
 /// Represents the type of a JS runtime value.
 public abstract class JsType<T> {
 
   private final JsString typeName;
 
   JsType(String typeName) {
-    this.typeName = JsString.raw(typeName);
+    this.typeName = JsStringImpl.raw(typeName);
   }
 
-  final T as(JsObject value) {
+  public final T as(JsObject value) {
     final JsArray cast;
-    cast = JsArray.raw(JsString.TY, typeName);
+    cast = JsArrayImpl.raw(JsOps.TY, typeName);
 
     return create(value, cast);
   }
 
-  final T invoke(JsObject recv, JsArray op) {
+  public final T invoke(JsObject recv, JsArray op) {
     return create(recv, op);
   }
 
-  abstract T create(Object value);
+  public abstract T create(Object value);
 
-  abstract T create(JsObject recv, JsArray op);
+  public abstract T create(JsObject recv, JsArray op);
 
 }

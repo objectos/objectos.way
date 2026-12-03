@@ -15,42 +15,32 @@
  */
 package objectos.script;
 
+import objectox.script.JsLocationImpl;
+
 /// A JS runtime `Location` instance.
-public final class JsLocation extends JsObject {
+public sealed interface JsLocation extends JsObject permits JsLocationImpl {
 
   /// Represents the `Location` JS type.
-  public static final JsType<JsLocation> type = new JsType<>("Location") {
+  JsType<JsLocation> type = new JsType<>("Location") {
     @Override
-    final JsLocation create(Object value) {
-      return new JsLocation(value);
+    public final JsLocation create(Object value) {
+      return new JsLocationImpl(value);
     }
 
     @Override
-    final JsLocation create(JsObject recv, JsArray op) {
-      return new JsLocation(recv, op);
+    public final JsLocation create(JsObject recv, JsArray op) {
+      return new JsLocationImpl(recv, op);
     }
   };
-
-  private JsLocation(Object value) {
-    super(value);
-  }
-
-  private JsLocation(JsObject recv, JsArray op) {
-    super(recv, op);
-  }
 
   /// Returns the `hash` property of this location.
   ///
   /// @return the `hash` property of this location
-  public final JsString hash() {
-    return prop("Location", "hash").asUnchecked(JsString.type);
-  }
+  JsString hash();
 
   /// Returns the `href` property of this location.
   ///
   /// @return the `href` property of this location
-  public final JsString href() {
-    return prop("Location", "href").asUnchecked(JsString.type);
-  }
+  JsString href();
 
 }

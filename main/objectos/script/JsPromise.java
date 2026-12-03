@@ -15,38 +15,30 @@
  */
 package objectos.script;
 
+import objectox.script.JsPromiseImpl;
+
 /// A JS runtime `Promise` instance.
-public final class JsPromise extends JsObject {
+public sealed interface JsPromise extends JsObject permits JsPromiseImpl {
 
   /// Represents the `Promise` JS type.
-  public static final JsType<JsPromise> type = new JsType<>("Promise") {
+  JsType<JsPromise> type = new JsType<>("Promise") {
     @Override
-    final JsPromise create(Object value) {
-      return new JsPromise(value);
+    public final JsPromise create(Object value) {
+      return new JsPromiseImpl(value);
     }
 
     @Override
-    final JsPromise create(JsObject recv, JsArray op) {
-      return new JsPromise(recv, op);
+    public final JsPromise create(JsObject recv, JsArray op) {
+      return new JsPromiseImpl(recv, op);
     }
   };
-
-  private JsPromise(Object value) {
-    super(value);
-  }
-
-  private JsPromise(JsObject recv, JsArray op) {
-    super(recv, op);
-  }
 
   /// Executes the specified action when this promise becomes fulfilled.
   ///
   /// @param value the action to execute
   ///
   /// @return an object representing this action
-  public final JsAction then(JsAction value) {
-    return invoke("Promise", "then", JsFunction.of(value));
-  }
+  JsAction then(JsAction value);
 
   /// Returns a promise to the specified value to be returned when this promise
   /// becomes fulfilled.
@@ -54,8 +46,6 @@ public final class JsPromise extends JsObject {
   /// @param value the value to be returned
   ///
   /// @return a promise to the specified value
-  public final JsPromise then(JsObject value) {
-    return invoke(JsPromise.type, "Promise", "then", JsFunction.of(value));
-  }
+  JsPromise then(JsObject value);
 
 }

@@ -329,6 +329,22 @@ public final class Y implements ISuiteListener {
 
   }
 
+  public static Path htmlLocation() {
+    final ModuleLayer layer;
+    layer = ModuleLayer.boot();
+
+    final Configuration configuration;
+    configuration = layer.configuration();
+
+    final ResolvedModule htmlModule;
+    htmlModule = configuration.findModule("objectos.html").orElseThrow();
+
+    final URI location;
+    location = htmlModule.reference().location().orElseThrow();
+
+    return Path.of(location);
+  }
+
   public static JavaProject javaProject() {
     try {
       final Path root;
@@ -340,24 +356,13 @@ public final class Y implements ISuiteListener {
       final StandardJavaFileManager fileManager;
       fileManager = javaCompiler.getStandardFileManager(null, null, null);
 
-      final ModuleLayer layer;
-      layer = ModuleLayer.boot();
-
-      final Configuration configuration;
-      configuration = layer.configuration();
-
-      final ResolvedModule htmlModule;
-      htmlModule = configuration.findModule("objectos.html").orElseThrow();
-
-      final URI htmlLocation;
-      htmlLocation = htmlModule.reference().location().orElseThrow();
-
       final Path htmlPath;
-      htmlPath = Path.of(htmlLocation);
+      htmlPath = htmlLocation();
 
-      fileManager.setLocationForModule(StandardLocation.MODULE_PATH, "objectos.way", List.of(Path.of("work", "main")));
-
-      fileManager.setLocationForModule(StandardLocation.MODULE_PATH, "objectos.html", List.of(htmlPath));
+      fileManager.setLocationFromPaths(
+          StandardLocation.MODULE_PATH,
+          List.of(Path.of("work", "main"), htmlPath)
+      );
 
       final Path src;
       src = root.resolve("src");

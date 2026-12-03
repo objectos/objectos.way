@@ -15,43 +15,33 @@
  */
 package objectos.script;
 
+import objectox.script.JsResponseImpl;
+
 /// A JS runtime `Response` instance.
-public final class JsResponse extends JsObject {
+public sealed interface JsResponse extends JsObject permits JsResponseImpl {
 
   /// Represents the `Response` JS type.
-  public static final JsType<JsResponse> type = new JsType<>("Response") {
+  JsType<JsResponse> type = new JsType<>("Response") {
     @Override
-    final JsResponse create(Object value) {
-      return new JsResponse(value);
+    public final JsResponse create(Object value) {
+      return new JsResponseImpl(value);
     }
 
     @Override
-    final JsResponse create(JsObject recv, JsArray op) {
-      return new JsResponse(recv, op);
+    public final JsResponse create(JsObject recv, JsArray op) {
+      return new JsResponseImpl(recv, op);
     }
   };
-
-  private JsResponse(Object value) {
-    super(value);
-  }
-
-  private JsResponse(JsObject recv, JsArray op) {
-    super(recv, op);
-  }
 
   /// Returns the value of the `ok` property stating if the response status was
   /// in the range `200-299` or not.
   ///
   /// @return a boolean value
-  public final JsBoolean ok() {
-    return prop("Response", "ok").as(JsBoolean.type);
-  }
+  JsBoolean ok();
 
   /// Reads the response stream to its completion.
   ///
   /// @return a promise that resolves with a `JsString`
-  public final JsPromise text() {
-    return invoke(JsPromise.type, "Response", "text");
-  }
+  JsPromise text();
 
 }

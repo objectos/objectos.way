@@ -13,24 +13,28 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package objectos.script;
+package objectox.script;
 
-final class JsFunction extends JsObject {
+import objectos.script.JsAction;
+import objectos.script.JsArray;
+import objectos.script.JsObject;
 
-  JsFunction(JsArray value) {
+public final class JsFunction extends JsObjectImpl {
+
+  private JsFunction(JsArray value) {
     super(value);
   }
 
-  static JsFunction of(JsAction value) {
+  public static JsFunction of(JsAction value) {
     final JsArray op;
-    op = JsArray.raw(JsString.FN, value);
+    op = JsArrayImpl.raw(JsOps.FN, value);
 
     return new JsFunction(op);
   }
 
-  static JsFunction of(JsObject value) {
+  public static JsFunction of(JsObject value) {
     final JsArray op;
-    op = JsArray.raw(JsString.FN, value);
+    op = JsArrayImpl.raw(JsOps.FN, value);
 
     return new JsFunction(op);
   }

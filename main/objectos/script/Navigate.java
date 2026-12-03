@@ -17,13 +17,11 @@ package objectos.script;
 
 import module java.base;
 import module objectos.way;
+import objectox.script.JsArrayBuilder;
+import objectox.script.JsArrayImpl;
+import objectox.script.JsOps;
 
 abstract class Navigate extends Fetch {
-
-  // options
-  static final JsString SE = JsString.raw("SE"); // scroll: element (into view)
-  static final JsString SO = JsString.raw("SO"); // scroll: off
-  static final JsString UP = JsString.raw("UP"); // update: elements to update
 
   private final String name;
 
@@ -43,7 +41,7 @@ abstract class Navigate extends Fetch {
     if (value) {
       scroll = null;
     } else {
-      scroll = JsArray.raw(SO);
+      scroll = JsArrayImpl.raw(JsOps.SO);
     }
   }
 
@@ -54,7 +52,7 @@ abstract class Navigate extends Fetch {
     final JsElement el;
     el = Objects.requireNonNull(value, "value == null");
 
-    scroll = JsArray.raw(SE, el);
+    scroll = JsArrayImpl.raw(JsOps.SE, el);
   }
 
   /// The list of elements, given by their `id` attribute values, whose content
@@ -64,10 +62,10 @@ abstract class Navigate extends Fetch {
   /// @param first the `id` of the first element
   /// @param more the `id` of the additional elements
   public final void update(Id first, Id... more) {
-    final JsArray.Builder builder;
-    builder = JsArray.rawBuilder();
+    final JsArrayBuilder builder;
+    builder = JsArrayBuilder.raw();
 
-    builder.add(UP);
+    builder.add(JsOps.UP);
 
     builder.rawString(first, "first");
 

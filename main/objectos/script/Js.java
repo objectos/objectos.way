@@ -17,6 +17,10 @@ package objectos.script;
 
 import module java.base;
 import objectos.html.Id;
+import objectox.script.JsArrayImpl;
+import objectox.script.JsElementImpl;
+import objectox.script.JsFunction;
+import objectox.script.JsObjectImpl;
 
 /// The **Objectos Script** main class, part of Objectos HTML.
 public final class Js {
@@ -25,16 +29,11 @@ public final class Js {
   private Js() {}
 
   public static JsArray array(String... values) {
-    final JsArray.Builder builder;
-    builder = JsArray.jsBuilder();
-
-    builder.rawAll(values, "values");
-
-    return builder.build();
+    return JsArrayImpl.of(values);
   }
 
   public static JsObject args(int index) {
-    return JsObject.args(index);
+    return JsObjectImpl.args(index);
   }
 
   /// Returns a handle for the element with the specified ID attribute.
@@ -49,7 +48,7 @@ public final class Js {
     final JsString id;
     id = JsString.of(v);
 
-    return JsElement.byId(id);
+    return JsElementImpl.byId(id);
   }
 
   /// Returns a handle for the element with the specified ID attribute.
@@ -58,7 +57,7 @@ public final class Js {
   ///
   /// @return the element
   public static JsElement byId(JsString value) {
-    return JsElement.byId(value);
+    return JsElementImpl.byId(value);
   }
 
   /// Returns a handle for the element with the specified ID attribute.
@@ -73,7 +72,7 @@ public final class Js {
     final JsString id;
     id = JsString.of(v);
 
-    return JsElement.byId(id);
+    return JsElementImpl.byId(id);
   }
 
   /// Returns a reference to the document (provided the global scope is a
@@ -85,7 +84,13 @@ public final class Js {
   }
 
   public static JsPromise fetch(JsString resource) {
-    return global().invokeUnchecked(JsPromise.type, "fetch", resource);
+    final JsObject global;
+    global = global();
+
+    final JsObjectImpl impl;
+    impl = (JsObjectImpl) global;
+
+    return impl.invokeUnchecked(JsPromise.type, "fetch", resource);
   }
 
   /// Follows the hyperlink with JavaScript.
@@ -109,7 +114,7 @@ public final class Js {
   ///
   /// @return the global scope object
   public static JsObject global() {
-    return new JsObject(JsArray.raw(JsString.GR));
+    return JsObjectImpl.global();
   }
 
   /// Returns a reference to the global `History` instance (provided the global
@@ -145,7 +150,7 @@ public final class Js {
   ///
   /// @return an object representing the object literal
   public static JsObject object(Object... props) {
-    return JsObject.literal(props);
+    return JsObjectImpl.literal(props);
   }
 
   /// Handles the `popstate` event.
@@ -162,7 +167,19 @@ public final class Js {
   ///
   /// @return an object representing the action
   public static JsAction setTimeout(JsAction func, int delay) {
-    return global().invokeUnchecked("setTimeout", JsFunction.of(func), JsNumber.of(delay));
+    final JsObject global;
+    global = global();
+
+    final JsObjectImpl impl;
+    impl = (JsObjectImpl) global;
+
+    final JsFunction function;
+    function = JsFunction.of(func);
+
+    final JsNumber number;
+    number = JsNumber.of(delay);
+
+    return impl.invokeUnchecked("setTimeout", function, number);
   }
 
   /// Submits the form via JS.
@@ -185,7 +202,7 @@ public final class Js {
   ///
   /// @return the element
   public static JsElement target() {
-    return JsElement.TARGET;
+    return JsElementImpl.TARGET;
   }
 
   /// Throws a new JS `Error` instance with the specified message.
@@ -203,7 +220,7 @@ public final class Js {
   ///
   /// @return an object representing a JS reference
   public static JsObject var(String name) {
-    return JsObject.var(name);
+    return JsObjectImpl.var(name);
   }
 
   /// Stores the specified value to a named property in the event context.

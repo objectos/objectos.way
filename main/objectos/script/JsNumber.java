@@ -15,44 +15,31 @@
  */
 package objectos.script;
 
+import objectox.script.JsNumberImpl;
+
 /// A JS runtime `Number` instance.
-public final class JsNumber extends JsObject {
+public sealed interface JsNumber extends JsObject permits JsNumberImpl {
 
   /// Represents the `number` JS type.
-  public static final JsType<JsNumber> type = new JsType<>("number") {
+  JsType<JsNumber> type = new JsType<>("number") {
     @Override
-    final JsNumber create(Object value) {
-      return new JsNumber(value);
+    public final JsNumber create(Object value) {
+      return new JsNumberImpl(value);
     }
 
     @Override
-    final JsNumber create(JsObject recv, JsArray op) {
-      return new JsNumber(recv, op);
+    public final JsNumber create(JsObject recv, JsArray op) {
+      return new JsNumberImpl(recv, op);
     }
   };
 
-  private JsNumber(Object value) {
-    super(value);
-  }
-
-  private JsNumber(JsObject recv, JsArray op) {
-    super(recv, op);
-  }
-
-  public static JsNumber of(int value) {
-    final String n;
-    n = Integer.toString(value);
-
-    final JsArray op;
-    op = JsArray.raw(JsString.JS, n);
-
-    return new JsNumber(op);
-  }
-
-  static JsNumber raw(int value) {
-    return new JsNumber(
-        Integer.toString(value)
-    );
+  /// Returns a new JS number value for the specified Java int.
+  ///
+  /// @param value the Java int
+  ///
+  /// @return a new JS number value
+  static JsNumber of(int value) {
+    return JsNumberImpl.of(value);
   }
 
 }
