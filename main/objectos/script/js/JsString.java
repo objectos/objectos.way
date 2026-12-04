@@ -15,24 +15,18 @@
  */
 package objectos.script.js;
 
-import objectos.script.JsType;
 import objectox.script.js.JsStringImpl;
+import objectox.script.js.JsTypeImpl;
 
 /// A JS runtime `String` instance.
 public sealed interface JsString extends JsObject permits JsStringImpl {
 
   /// Represents the `string` JS type.
-  JsType<JsString> type = new JsType<>("string") {
-    @Override
-    public final JsString create(Object value) {
-      return new JsStringImpl(value);
-    }
-
-    @Override
-    public final JsString create(JsObject recv, JsArray op) {
-      return new JsStringImpl(recv, op);
-    }
-  };
+  JsType<JsString> type = new JsTypeImpl<>(
+      JsStringImpl::new,
+      JsStringImpl::new,
+      "string"
+  );
 
   /// Returns a new JS string value for the specified Java string.
   ///

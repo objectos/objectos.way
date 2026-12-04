@@ -15,24 +15,18 @@
  */
 package objectos.script.js;
 
-import objectos.script.JsType;
 import objectox.script.js.JsLocationImpl;
+import objectox.script.js.JsTypeImpl;
 
 /// A JS runtime `Location` instance.
 public sealed interface JsLocation extends JsObject permits JsLocationImpl {
 
   /// Represents the `Location` JS type.
-  JsType<JsLocation> type = new JsType<>("Location") {
-    @Override
-    public final JsLocation create(Object value) {
-      return new JsLocationImpl(value);
-    }
-
-    @Override
-    public final JsLocation create(JsObject recv, JsArray op) {
-      return new JsLocationImpl(recv, op);
-    }
-  };
+  JsType<JsLocation> type = new JsTypeImpl<>(
+      JsLocationImpl::new,
+      JsLocationImpl::new,
+      "Location"
+  );
 
   /// Returns the `hash` property of this location.
   ///

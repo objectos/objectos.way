@@ -15,24 +15,18 @@
  */
 package objectos.script.js;
 
-import objectos.script.JsType;
 import objectox.script.js.JsNumberImpl;
+import objectox.script.js.JsTypeImpl;
 
 /// A JS runtime `Number` instance.
 public sealed interface JsNumber extends JsObject permits JsNumberImpl {
 
   /// Represents the `number` JS type.
-  JsType<JsNumber> type = new JsType<>("number") {
-    @Override
-    public final JsNumber create(Object value) {
-      return new JsNumberImpl(value);
-    }
-
-    @Override
-    public final JsNumber create(JsObject recv, JsArray op) {
-      return new JsNumberImpl(recv, op);
-    }
-  };
+  JsType<JsNumber> type = new JsTypeImpl<>(
+      JsNumberImpl::new,
+      JsNumberImpl::new,
+      "number"
+  );
 
   /// Returns a new JS number value for the specified Java int.
   ///

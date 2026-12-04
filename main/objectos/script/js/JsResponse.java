@@ -15,24 +15,18 @@
  */
 package objectos.script.js;
 
-import objectos.script.JsType;
 import objectox.script.js.JsResponseImpl;
+import objectox.script.js.JsTypeImpl;
 
 /// A JS runtime `Response` instance.
 public sealed interface JsResponse extends JsObject permits JsResponseImpl {
 
   /// Represents the `Response` JS type.
-  JsType<JsResponse> type = new JsType<>("Response") {
-    @Override
-    public final JsResponse create(Object value) {
-      return new JsResponseImpl(value);
-    }
-
-    @Override
-    public final JsResponse create(JsObject recv, JsArray op) {
-      return new JsResponseImpl(recv, op);
-    }
-  };
+  JsType<JsResponse> type = new JsTypeImpl<>(
+      JsResponseImpl::new,
+      JsResponseImpl::new,
+      "Response"
+  );
 
   /// Returns the value of the `ok` property stating if the response status was
   /// in the range `200-299` or not.

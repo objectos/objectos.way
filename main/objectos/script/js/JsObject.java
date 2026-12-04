@@ -16,7 +16,6 @@
 package objectos.script.js;
 
 import objectos.script.JsAction;
-import objectos.script.JsType;
 import objectox.script.js.JsObjectImpl;
 
 /// Represents a JS runtime `Object` instance.

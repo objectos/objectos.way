@@ -22,11 +22,11 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import objectos.script.JsAction;
-import objectos.script.JsType;
 import objectos.script.js.JsArray;
 import objectos.script.js.JsNumber;
 import objectos.script.js.JsObject;
 import objectos.script.js.JsString;
+import objectos.script.js.JsType;
 
 /// Provides the implementation for the `objectos.script.JsObject` API.
 public non-sealed class JsObjectImpl implements JsObject {

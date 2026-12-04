@@ -16,26 +16,20 @@
 package objectos.script.js;
 
 import objectos.script.JsAction;
-import objectos.script.JsType;
 import objectox.script.js.JsArrayImpl;
 import objectox.script.js.JsBooleanImpl;
 import objectox.script.js.JsOps;
+import objectox.script.js.JsTypeImpl;
 
 /// A JS runtime `Boolean` instance.
 public sealed interface JsBoolean extends JsObject permits JsBooleanImpl {
 
   /// Represents the `boolean` JS type.
-  JsType<JsBoolean> type = new JsType<>("boolean") {
-    @Override
-    public final JsBoolean create(Object value) {
-      return new JsBooleanImpl(value);
-    }
-
-    @Override
-    public final JsBoolean create(JsObject recv, JsArray op) {
-      return new JsBooleanImpl(recv, op);
-    }
-  };
+  JsType<JsBoolean> type = new JsTypeImpl<>(
+      JsBooleanImpl::new,
+      JsBooleanImpl::new,
+      "boolean"
+  );
 
   /// The `false` JS boolean literal
   JsBoolean FALSE = new JsBooleanImpl(JsArrayImpl.raw(JsOps.JS, "false"));

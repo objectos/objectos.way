@@ -16,24 +16,18 @@
 package objectos.script.js;
 
 import objectos.script.JsAction;
-import objectos.script.JsType;
 import objectox.script.js.JsHistoryImpl;
+import objectox.script.js.JsTypeImpl;
 
 /// A JS runtime `History` instance.
 public sealed interface JsHistory extends JsObject permits JsHistoryImpl {
 
   /// Represents the `History` JS type.
-  JsType<JsHistory> type = new JsType<>("History") {
-    @Override
-    public final JsHistory create(Object value) {
-      return new JsHistoryImpl(value);
-    }
-
-    @Override
-    public final JsHistory create(JsObject recv, JsArray op) {
-      return new JsHistoryImpl(recv, op);
-    }
-  };
+  JsType<JsHistory> type = new JsTypeImpl<>(
+      JsHistoryImpl::new,
+      JsHistoryImpl::new,
+      "History"
+  );
 
   /// Adds an entry to the browser's history stack.
   ///

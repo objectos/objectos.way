@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2023-2026 Objectos Software LTDA.
+ * Copyright (C) 2022-2026 Objectos Software LTDA.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,24 +13,36 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package objectos.script;
+package objectox.script.js;
 
+import java.util.function.BiFunction;
+import java.util.function.Function;
 import objectos.script.js.JsArray;
 import objectos.script.js.JsObject;
 import objectos.script.js.JsString;
-import objectox.script.js.JsArrayImpl;
-import objectox.script.js.JsOps;
-import objectox.script.js.JsStringImpl;
+import objectos.script.js.JsType;
 
-/// Represents the type of a JS runtime value.
-public abstract class JsType<T> {
+/// Provides the implementation for the `objectos.script.js.JsType` API.
+public final class JsTypeImpl<T> implements JsType<T> {
+
+  private final Function<Object, T> factory1;
+
+  private final BiFunction<JsObject, JsArray, T> factory2;
 
   private final JsString typeName;
 
-  protected JsType(String typeName) {
+  public JsTypeImpl(
+      Function<Object, T> factory1,
+      BiFunction<JsObject, JsArray, T> factory2,
+      String typeName) {
+    this.factory1 = factory1;
+
+    this.factory2 = factory2;
+
     this.typeName = JsStringImpl.raw(typeName);
   }
 
+  @Override
   public final T as(JsObject value) {
     final JsArray cast;
     cast = JsArrayImpl.raw(JsOps.TY, typeName);
@@ -38,12 +50,18 @@ public abstract class JsType<T> {
     return create(value, cast);
   }
 
+  @Override
+  public final T create(Object value) {
+    return factory1.apply(value);
+  }
+
+  @Override
   public final T invoke(JsObject recv, JsArray op) {
     return create(recv, op);
   }
 
-  public abstract T create(Object value);
-
-  public abstract T create(JsObject recv, JsArray op);
+  private T create(JsObject recv, JsArray op) {
+    return factory2.apply(recv, op);
+  }
 
 }

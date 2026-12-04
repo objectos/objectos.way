@@ -15,24 +15,18 @@
  */
 package objectos.script.js;
 
-import objectos.script.JsType;
 import objectox.script.js.JsDocumentImpl;
+import objectox.script.js.JsTypeImpl;
 
 /// A JS runtime `Document` instance.
 public sealed interface JsDocument extends JsNode permits JsDocumentImpl {
 
   /// Represents the `Document` JS type.
-  JsType<JsDocument> type = new JsType<>("Document") {
-    @Override
-    public final JsDocument create(Object value) {
-      return new JsDocumentImpl(value);
-    }
-
-    @Override
-    public final JsDocument create(JsObject recv, JsArray op) {
-      return new JsDocumentImpl(recv, op);
-    }
-  };
+  JsType<JsDocument> type = new JsTypeImpl<>(
+      JsDocumentImpl::new,
+      JsDocumentImpl::new,
+      "Document"
+  );
 
   /// Returns the root element of this document.
   ///

@@ -16,24 +16,18 @@
 package objectos.script.js;
 
 import objectos.script.JsAction;
-import objectos.script.JsType;
 import objectox.script.js.JsPromiseImpl;
+import objectox.script.js.JsTypeImpl;
 
 /// A JS runtime `Promise` instance.
 public sealed interface JsPromise extends JsObject permits JsPromiseImpl {
 
   /// Represents the `Promise` JS type.
-  JsType<JsPromise> type = new JsType<>("Promise") {
-    @Override
-    public final JsPromise create(Object value) {
-      return new JsPromiseImpl(value);
-    }
-
-    @Override
-    public final JsPromise create(JsObject recv, JsArray op) {
-      return new JsPromiseImpl(recv, op);
-    }
-  };
+  JsType<JsPromise> type = new JsTypeImpl<>(
+      JsPromiseImpl::new,
+      JsPromiseImpl::new,
+      "Promise"
+  );
 
   /// Executes the specified action when this promise becomes fulfilled.
   ///

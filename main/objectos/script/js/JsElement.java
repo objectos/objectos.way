@@ -18,28 +18,22 @@ package objectos.script.js;
 import java.util.Objects;
 import java.util.function.Consumer;
 import objectos.script.JsAction;
-import objectos.script.JsType;
 import objectox.script.js.Fetch;
 import objectox.script.js.JsArrayBuilder;
 import objectox.script.js.JsElementImpl;
 import objectox.script.js.JsObjectImpl;
 import objectox.script.js.JsOps;
+import objectox.script.js.JsTypeImpl;
 
 /// A JS runtime `Element` instance.
 public sealed interface JsElement extends JsNode permits JsElementImpl {
 
   /// Represents the `Element` JS type.
-  JsType<JsElement> type = new JsType<>("Element") {
-    @Override
-    public final JsElement create(Object value) {
-      return new JsElementImpl(value);
-    }
-
-    @Override
-    public final JsElement create(JsObject recv, JsArray op) {
-      return new JsElementImpl(recv, op);
-    }
-  };
+  JsType<JsElement> type = new JsTypeImpl<>(
+      JsElementImpl::new,
+      JsElementImpl::new,
+      "Element"
+  );
 
   /// Returns the value of the attribute of the specified name.
   ///

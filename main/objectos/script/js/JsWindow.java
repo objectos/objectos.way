@@ -15,24 +15,18 @@
  */
 package objectos.script.js;
 
-import objectos.script.JsType;
+import objectox.script.js.JsTypeImpl;
 import objectox.script.js.JsWindowImpl;
 
 /// A JS runtime `Window` instance.
 public sealed interface JsWindow extends JsObject permits JsWindowImpl {
 
   /// Represents the `Window` JS type.
-  JsType<JsWindow> type = new JsType<>("Window") {
-    @Override
-    public final JsWindow create(Object value) {
-      return new JsWindowImpl(value);
-    }
-
-    @Override
-    public final JsWindow create(JsObject recv, JsArray op) {
-      return new JsWindowImpl(recv, op);
-    }
-  };
+  JsType<JsWindow> type = new JsTypeImpl<>(
+      JsWindowImpl::new,
+      JsWindowImpl::new,
+      "Window"
+  );
 
   /// Returns the `document` property of this window.
   ///
