@@ -44,6 +44,11 @@ OPENTEST4J := org.opentest4j/opentest4j/1.3.0
 # Delete the default suffixes
 .SUFFIXES:
 
+## main source directory
+ifndef MAIN
+MAIN := main
+endif
+
 #
 # way
 #
@@ -80,7 +85,7 @@ $(css_props_json): | $(WORK)
 #
 
 ## script-gen
-SCRIPT_GEN := $(MAIN)/objectos/script/JsLibraryGenerated.java
+SCRIPT_GEN := $(MAIN)/objectox/script/JsLibraryGenerated.java
 
 ## script-gen java command
 SCRIPT_GEN_JAVAX := $(JAVA)

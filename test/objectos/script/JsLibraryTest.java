@@ -15,7 +15,7 @@
  */
 package objectos.script;
 
-import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.assertEquals;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -44,8 +44,28 @@ public class JsLibraryTest {
     final String result;
     result = new String(bytes, StandardCharsets.UTF_8);
 
-    assertTrue(result.contains("Objectos Software LTDA"));
-    assertTrue(result.contains("END: private private"));
+    assertEquals(result.contains("Objectos Software LTDA"), true);
+    assertEquals(result.contains("END: private private"), true);
+  }
+
+  @Test
+  public void ofSingleton() {
+    final JsLibrary first;
+    first = JsLibrary.of();
+
+    final JsLibrary second;
+    second = JsLibrary.of();
+
+    assertEquals(first, second);
+  }
+
+  @Test
+  public void toStringValue() {
+    final String result;
+    result = JsLibrary.of().toString();
+
+    assertEquals(result.contains("Objectos Software LTDA"), true);
+    assertEquals(result.contains("END: private private"), true);
   }
 
 }

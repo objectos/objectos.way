@@ -17,26 +17,16 @@ package objectos.script;
 
 import objectos.http.media.Content;
 import objectos.http.media.ContentProvider;
-import objectos.http.media.ContentType;
+import objectox.script.JsLibraryImpl;
 
 /// Represents the source code of the Objectos Script JS library.
-public final class JsLibrary implements ContentProvider {
+public sealed interface JsLibrary extends ContentProvider permits JsLibraryImpl {
 
-  private static final JsLibrary INSTANCE = new JsLibrary(
-      JsLibraryGenerated.SOURCE
-  );
-
-  private final String value;
-
-  private JsLibrary(String value) {
-    this.value = value;
-  }
-
-  /// Returns the sole instance of this class.
+  /// Returns the sole instance of this interface.
   ///
-  /// @return the sole instance of this class
-  public static JsLibrary of() {
-    return INSTANCE;
+  /// @return the sole instance of this interface
+  static JsLibrary of() {
+    return JsLibraryImpl.of();
   }
 
   /// Returns the JS library contents as a new `Content` object having the
@@ -44,16 +34,12 @@ public final class JsLibrary implements ContentProvider {
   ///
   /// @return a newly created `Content` object
   @Override
-  public final Content toContent() {
-    return Content.of(ContentType.TEXT_JAVASCRIPT, value);
-  }
+  Content toContent();
 
   /// Returns the JS library source code.
   ///
   /// @return the JS library source code
   @Override
-  public final String toString() {
-    return value;
-  }
+  String toString();
 
 }
