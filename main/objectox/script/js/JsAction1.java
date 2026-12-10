@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 import objectos.script.js.JsAction;
 
 /// Provides the implementation for a single `objectos.script.js.JsAction`.
-public final class JsAction1 extends JsAction {
+public final class JsAction1 implements JsAction {
 
   private final Object value;
 
@@ -43,11 +43,6 @@ public final class JsAction1 extends JsAction {
     } else {
       return value.toString();
     }
-  }
-
-  @Override
-  protected final void addTo(List<JsAction1> list) {
-    list.add(this);
   }
 
 }

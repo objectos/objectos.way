@@ -15,44 +15,21 @@
  */
 package objectos.script.js;
 
-import java.util.ArrayList;
-import java.util.List;
 import objectos.html.ScriptAction;
 import objectox.script.js.JsAction1;
 import objectox.script.js.JsActionN;
 
 /// Represents an action or a sequence of actions to be executed by the
 /// JS runtime.
-public sealed abstract class JsAction implements ScriptAction
+public sealed interface JsAction extends ScriptAction
     permits
     JsAction1,
     JsActionN {
-
-  protected JsAction() {}
-
-  public static JsAction seq(JsAction first, JsAction second, JsAction[] more) {
-    final List<JsAction1> list;
-    list = new ArrayList<>();
-
-    first.addTo(list);
-
-    second.addTo(list);
-
-    for (int idx = 0; idx < more.length; idx++) {
-      more[idx].addTo(list);
-    }
-
-    return new JsActionN(
-        List.copyOf(list)
-    );
-  }
 
   /// Returns the JSON encoded representation of this JS action.
   ///
   /// @return the JSON representation
   @Override
-  public abstract String toString();
-
-  protected abstract void addTo(List<JsAction1> list);
+  String toString();
 
 }

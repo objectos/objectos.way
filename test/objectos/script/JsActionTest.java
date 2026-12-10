@@ -40,4 +40,14 @@ public class JsActionTest {
     );
   }
 
+  @Test
+  public void testCase03() {
+    assertEquals(
+        Js.of(Js.of(Js.noop(), Js.noop()), Js.noop()).toString(),
+
+        """
+        ["WS",["NO"],["NO"],["NO"]]"""
+    );
+  }
+
 }

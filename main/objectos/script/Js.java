@@ -28,6 +28,7 @@ import objectos.script.js.JsPromise;
 import objectos.script.js.JsString;
 import objectos.script.js.JsWindow;
 import objectox.script.js.JsAction1;
+import objectox.script.js.JsActionN;
 import objectox.script.js.JsArrayImpl;
 import objectox.script.js.JsElementImpl;
 import objectox.script.js.JsFunction;
@@ -160,7 +161,20 @@ public final class Js {
   ///
   /// @return an object representing the concatenated action
   public static JsAction of(JsAction first, JsAction second, JsAction... more) {
-    return JsAction.seq(first, second, more);
+    final List<JsAction1> list;
+    list = new ArrayList<>();
+
+    addTo(first, list);
+
+    addTo(second, list);
+
+    for (int idx = 0; idx < more.length; idx++) {
+      addTo(more[idx], list);
+    }
+
+    return new JsActionN(
+        List.copyOf(list)
+    );
   }
 
   /// The no-op JS action.
@@ -283,6 +297,13 @@ public final class Js {
   /// @return the global `window` object
   public static JsWindow window() {
     return global().as(JsWindow.type);
+  }
+
+  private static void addTo(JsAction item, List<JsAction1> list) {
+    switch (item) {
+      case JsAction1 one -> list.add(one);
+      case JsActionN seq -> list.addAll(seq.values());
+    }
   }
 
 }

@@ -21,7 +21,7 @@ import objectos.script.js.JsAction;
 
 /// Provides the implementation for a sequence of `objectos.script.js.JsAction`
 /// instances.
-public final class JsActionN extends JsAction {
+public final class JsActionN implements JsAction {
 
   private final List<JsAction1> values;
 
@@ -34,9 +34,8 @@ public final class JsActionN extends JsAction {
     return "[" + JsOps.WS + "," + value() + "]";
   }
 
-  @Override
-  protected final void addTo(List<JsAction1> list) {
-    list.addAll(values);
+  public final List<JsAction1> values() {
+    return values;
   }
 
   private String value() {
