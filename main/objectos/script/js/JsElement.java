@@ -17,7 +17,6 @@ package objectos.script.js;
 
 import java.util.Objects;
 import java.util.function.Consumer;
-import objectos.script.JsAction;
 import objectox.script.js.Fetch;
 import objectox.script.js.JsArrayBuilder;
 import objectox.script.js.JsElementImpl;

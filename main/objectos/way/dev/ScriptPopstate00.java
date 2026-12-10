@@ -20,7 +20,7 @@ import objectos.http.HeaderName;
 import objectos.http.Request;
 import objectos.http.Result;
 import objectos.script.Js;
-import objectos.script.JsAction;
+import objectos.script.js.JsAction;
 
 /*
 

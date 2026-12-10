@@ -22,7 +22,7 @@ import objectos.http.Request;
 import objectos.http.Result;
 import objectos.http.Status;
 import objectos.script.Js;
-import objectos.script.JsAction;
+import objectos.script.js.JsAction;
 
 /*
 

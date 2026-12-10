@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
-import objectos.script.JsAction;
+import objectos.script.js.JsAction;
 import objectos.script.js.JsArray;
 import objectos.script.js.JsNumber;
 import objectos.script.js.JsObject;
@@ -154,7 +154,7 @@ public non-sealed class JsObjectImpl implements JsObject {
     final List<?> combined;
     combined = with(op);
 
-    return JsAction.one(
+    return new JsAction1(
         combined
     );
   }

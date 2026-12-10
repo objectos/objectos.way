@@ -15,7 +15,6 @@
  */
 package objectos.script.js;
 
-import objectos.script.JsAction;
 import objectox.script.js.JsArrayImpl;
 import objectox.script.js.JsBooleanImpl;
 import objectox.script.js.JsOps;

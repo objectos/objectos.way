@@ -16,7 +16,7 @@
 package objectox.script.js;
 
 import java.util.Objects;
-import objectos.script.JsAction;
+import objectos.script.js.JsAction;
 import objectos.script.js.JsArray;
 import objectos.script.js.JsHistory;
 import objectos.script.js.JsObject;

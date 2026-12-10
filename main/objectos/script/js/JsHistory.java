@@ -15,7 +15,6 @@
  */
 package objectos.script.js;
 
-import objectos.script.JsAction;
 import objectox.script.js.JsHistoryImpl;
 import objectox.script.js.JsTypeImpl;
 

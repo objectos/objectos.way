@@ -19,7 +19,7 @@ import objectos.css.CssSource;
 import objectos.http.Request;
 import objectos.http.Result;
 import objectos.script.Js;
-import objectos.script.JsAction;
+import objectos.script.js.JsAction;
 
 /*
 

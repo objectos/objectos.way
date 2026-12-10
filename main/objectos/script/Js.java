@@ -17,6 +17,7 @@ package objectos.script;
 
 import module java.base;
 import objectos.html.Id;
+import objectos.script.js.JsAction;
 import objectos.script.js.JsArray;
 import objectos.script.js.JsDocument;
 import objectos.script.js.JsElement;
@@ -26,13 +27,24 @@ import objectos.script.js.JsObject;
 import objectos.script.js.JsPromise;
 import objectos.script.js.JsString;
 import objectos.script.js.JsWindow;
+import objectox.script.js.JsAction1;
 import objectox.script.js.JsArrayImpl;
 import objectox.script.js.JsElementImpl;
 import objectox.script.js.JsFunction;
 import objectox.script.js.JsObjectImpl;
+import objectox.script.js.JsOps;
+import objectox.script.js.JsStringImpl;
 
 /// The **Objectos Script** main class, part of Objectos HTML.
 public final class Js {
+
+  public static final JsAction FOLLOW = new JsAction1(JsArrayImpl.raw(JsOps.FO));
+
+  public static final JsAction NOOP = new JsAction1(JsArrayImpl.raw(JsOps.NO));
+
+  public static final JsAction POPSTATE = new JsAction1(JsArrayImpl.raw(JsOps.PO));
+
+  public static final JsAction SUBMIT = new JsAction1(JsArrayImpl.raw(JsOps.SU));
 
   /// Sole constructor.
   private Js() {}
@@ -106,7 +118,7 @@ public final class Js {
   ///
   /// @return an object representing the action
   public static JsAction follow() {
-    return JsAction.FOLLOW;
+    return FOLLOW;
   }
 
   /// Follows the hyperlink with JavaScript.
@@ -115,7 +127,12 @@ public final class Js {
   ///
   /// @return an object representing the action
   public static JsAction follow(Consumer<? super Follow> options) {
-    return JsAction.follow(options);
+    final Follow pojo;
+    pojo = new Follow();
+
+    options.accept(pojo);
+
+    return new JsAction1(pojo);
   }
 
   /// Returns the global scope object. More specifically, it returns the value
@@ -150,7 +167,7 @@ public final class Js {
   ///
   /// @return the no-op action
   public static JsAction noop() {
-    return JsAction.NOOP;
+    return NOOP;
   }
 
   /// Creates a JS object literal with the specified name-value pairs.
@@ -166,7 +183,7 @@ public final class Js {
   ///
   /// @return an object representing the action
   public static JsAction popstate() {
-    return JsAction.POPSTATE;
+    return POPSTATE;
   }
 
   /// Invokes the `setTimeout` method with the specified values.
@@ -195,7 +212,7 @@ public final class Js {
   ///
   /// @return an object representing the action
   public static JsAction submit() {
-    return JsAction.SUBMIT;
+    return SUBMIT;
   }
 
   /// Follows the hyperlink with JavaScript.
@@ -204,7 +221,12 @@ public final class Js {
   ///
   /// @return an object representing the action
   public static JsAction submit(Consumer<? super Submit> options) {
-    return JsAction.submit(options);
+    final Submit pojo;
+    pojo = new Submit();
+
+    options.accept(pojo);
+
+    return new JsAction1(pojo);
   }
 
   /// The element which triggered the action.
@@ -220,7 +242,12 @@ public final class Js {
   ///
   /// @return an object representing this action
   public static JsAction throwError(JsString msg) {
-    return JsAction.throwError(msg);
+    Objects.requireNonNull(msg, "msg == null");
+
+    final JsArray op;
+    op = JsArrayImpl.raw(JsOps.TE, msg);
+
+    return new JsAction1(op);
   }
 
   /// Retrieves the named property from the event context.
@@ -239,7 +266,16 @@ public final class Js {
   ///
   /// @return an object representing this action
   public static JsAction var(String name, JsObject value) {
-    return JsAction.var(name, value);
+    Objects.requireNonNull(name, "name == null");
+    Objects.requireNonNull(value, "value == null");
+
+    final JsString $name;
+    $name = JsStringImpl.raw(name);
+
+    final JsArray op;
+    op = JsArrayImpl.raw(JsOps.CW, $name, value);
+
+    return new JsAction1(op);
   }
 
   /// Returns the global `window` object.
