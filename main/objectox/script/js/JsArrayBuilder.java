@@ -15,7 +15,6 @@
  */
 package objectox.script.js;
 
-import objectos.html.Id;
 import objectos.script.js.JsArray;
 import objectos.script.js.JsString;
 
@@ -114,28 +113,6 @@ public final class JsArrayBuilder {
 
       add(raw);
     }
-  }
-
-  public void rawString(Id id, String name) {
-    if (id == null) {
-      throw new NullPointerException(name + " == null");
-    }
-
-    final String s;
-    s = id.value();
-
-    raw(s, name);
-  }
-
-  public void rawString(Id id, String name, int index) {
-    if (id == null) {
-      throw new NullPointerException(name + "[" + index + "] == null");
-    }
-
-    final String s;
-    s = id.value();
-
-    raw(s, name);
   }
 
 }

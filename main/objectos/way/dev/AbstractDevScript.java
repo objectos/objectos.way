@@ -17,7 +17,6 @@ package objectos.way.dev;
 
 import java.io.Reader;
 import objectos.html.Html;
-import objectos.html.Id;
 import objectos.html.Template;
 import objectos.html.format.Formatter;
 import objectos.http.Handler;
@@ -33,7 +32,7 @@ abstract class AbstractDevScript extends Template implements Handler {
 
   static final HeaderName WAY_TEST = HeaderName.of("Way-Test");
 
-  static final Id SUBJECT = Id.of("subject");
+  static final String SUBJECT = "subject";
 
   @Override
   public Result handle(Request req) {

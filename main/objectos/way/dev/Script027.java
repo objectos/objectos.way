@@ -43,7 +43,7 @@ public final class Script027 extends AbstractDevScript {
         """),
 
         div(
-            SUBJECT,
+            id(SUBJECT),
 
             text("Before")
         ),

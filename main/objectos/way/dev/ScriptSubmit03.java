@@ -61,7 +61,7 @@ public final class ScriptSubmit03 extends AbstractDevScript {
         onsubmit(ACTION),
 
         div(
-            SUBJECT,
+            id(SUBJECT),
 
             text("Way-Test: " + test)
         ),

@@ -16,7 +16,6 @@
 package objectox.script.js;
 
 import module java.base;
-import objectos.html.Id;
 import objectos.script.js.JsArray;
 import objectos.script.js.JsElement;
 
@@ -60,19 +59,22 @@ public abstract class Navigate extends Fetch {
   ///
   /// @param first the `id` of the first element
   /// @param more the `id` of the additional elements
-  public final void update(Id first, Id... more) {
+  public final void update(String first, String... more) {
     final JsArrayBuilder builder;
     builder = JsArrayBuilder.raw();
 
     builder.add(JsOps.UP);
 
-    builder.rawString(first, "first");
+    builder.raw(first, "first");
 
     for (int i = 0; i < more.length; i++) {
-      final Id id;
+      final String id;
       id = more[i];
 
-      builder.rawString(id, "more", i);
+      final String name;
+      name = "more[" + i + "]";
+
+      builder.raw(id, name);
     }
 
     update = builder.build();

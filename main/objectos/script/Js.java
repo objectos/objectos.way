@@ -16,7 +16,6 @@
 package objectos.script;
 
 import module java.base;
-import objectos.html.Id;
 import objectos.script.js.JsAction;
 import objectos.script.js.JsArray;
 import objectos.script.js.JsDocument;
@@ -56,21 +55,6 @@ public final class Js {
 
   public static JsObject args(int index) {
     return JsObjectImpl.args(index);
-  }
-
-  /// Returns a handle for the element with the specified ID attribute.
-  ///
-  /// @param value the ID value
-  ///
-  /// @return the element
-  public static JsElement byId(Id value) {
-    final String v;
-    v = value.value();
-
-    final JsString id;
-    id = JsString.of(v);
-
-    return JsElementImpl.byId(id);
   }
 
   /// Returns a handle for the element with the specified ID attribute.

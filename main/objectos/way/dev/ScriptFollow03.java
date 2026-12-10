@@ -16,7 +16,6 @@
 package objectos.way.dev;
 
 import objectos.css.CssSource;
-import objectos.html.Id;
 import objectos.http.Request;
 import objectos.http.Result;
 import objectos.script.Js;
@@ -32,7 +31,7 @@ import objectos.script.js.JsAction;
 @CssSource
 public final class ScriptFollow03 extends AbstractDevScript {
 
-  private static final Id TARGET0 = Id.of("tgt0");
+  private static final String TARGET0 = "tgt0";
 
   public static final JsAction ACTION = Js.follow(opts -> opts.update(TARGET0));
 
@@ -64,7 +63,7 @@ public final class ScriptFollow03 extends AbstractDevScript {
         initial ? div(id("keep-me"), text("keep me")) : noop(),
 
         div(
-            TARGET0,
+            id(TARGET0),
 
             text(initial ? "Before" : "After")
         )

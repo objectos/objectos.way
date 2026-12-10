@@ -22,7 +22,6 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page.WaitForURLOptions;
 import com.microsoft.playwright.Page;
 import java.util.concurrent.TimeUnit;
-import objectos.html.Id;
 
 final class YTab implements Y.Tab {
 
@@ -62,9 +61,9 @@ final class YTab implements Y.Tab {
   }
 
   @Override
-  public final Y.TabElem byId(Id id) {
+  public final Y.TabElem byId(String id) {
     final String selector;
-    selector = "#" + id.value();
+    selector = "#" + id;
 
     return bySelector(selector);
   }

@@ -61,7 +61,7 @@ public final class ScriptJsElementRender03 extends AbstractDevScript {
         ),
 
         div(
-            SUBJECT,
+            id(SUBJECT),
 
             text("Way-Test: " + test)
         )
