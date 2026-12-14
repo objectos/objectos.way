@@ -15,8 +15,6 @@
  */
 package objectox.script;
 
-import objectos.http.media.Content;
-import objectos.http.media.ContentType;
 import objectos.script.JsLibrary;
 
 /// Provides the implementation for the `objectos.script.JsLibrary` API.
@@ -34,11 +32,6 @@ public final class JsLibraryImpl implements JsLibrary {
 
   public static JsLibrary of() {
     return INSTANCE;
-  }
-
-  @Override
-  public final Content toContent() {
-    return Content.of(ContentType.TEXT_JAVASCRIPT, value);
   }
 
   @Override

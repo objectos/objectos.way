@@ -23,6 +23,8 @@ import objectos.http.RequestMethod;
 import objectos.http.Result;
 import objectos.http.Routing;
 import objectos.http.StaticFile;
+import objectos.http.media.Content;
+import objectos.http.media.ContentType;
 import objectos.script.JsLibrary;
 import objectos.way.App;
 import objectos.way.Note;
@@ -43,7 +45,19 @@ public final class DevModule {
 
     scripts.configure(r);
 
-    r.at("/script.js", RequestMethod.GET, StaticFile.of(JsLibrary.of()));
+    final JsLibrary library;
+    library = JsLibrary.of();
+
+    final String script;
+    script = library.toString();
+
+    final Content scriptContent;
+    scriptContent = Content.of(ContentType.TEXT_JAVASCRIPT, script);
+
+    final StaticFile scriptFile;
+    scriptFile = StaticFile.of(scriptContent);
+
+    r.at("/script.js", RequestMethod.GET, scriptFile);
 
     r.at("/styles.css", RequestMethod.GET, Handler.of(this::styles));
   }

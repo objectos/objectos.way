@@ -15,12 +15,10 @@
  */
 package objectos.script;
 
-import objectos.http.media.Content;
-import objectos.http.media.ContentProvider;
 import objectox.script.JsLibraryImpl;
 
 /// Represents the source code of the Objectos Script JS library.
-public sealed interface JsLibrary extends ContentProvider permits JsLibraryImpl {
+public sealed interface JsLibrary permits JsLibraryImpl {
 
   /// Returns the sole instance of this interface.
   ///
@@ -28,13 +26,6 @@ public sealed interface JsLibrary extends ContentProvider permits JsLibraryImpl 
   static JsLibrary of() {
     return JsLibraryImpl.of();
   }
-
-  /// Returns the JS library contents as a new `Content` object having the
-  /// `text/javascript; charset=utf-8` type.
-  ///
-  /// @return a newly created `Content` object
-  @Override
-  Content toContent();
 
   /// Returns the JS library source code.
   ///

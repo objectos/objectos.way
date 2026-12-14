@@ -63,7 +63,19 @@ final class ServerTestHostMain implements Consumer<HostOptions> {
 
     r.at("/index.html", GET, Handler.ofSupplier(ServerTestHostMain::home));
 
-    r.at("/script.js", StaticFile.of(JsLibrary.of()));
+    final JsLibrary library;
+    library = JsLibrary.of();
+
+    final String script;
+    script = library.toString();
+
+    final Content scriptContent;
+    scriptContent = Content.of(ContentType.TEXT_JAVASCRIPT, script);
+
+    final StaticFile scriptFile;
+    scriptFile = StaticFile.of(scriptContent);
+
+    r.at("/script.js", scriptFile);
   }
 
   private static class Home extends Template {

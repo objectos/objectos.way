@@ -17,36 +17,9 @@ package objectos.script;
 
 import static org.testng.Assert.assertEquals;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import objectos.http.media.Content;
 import org.testng.annotations.Test;
 
 public class JsLibraryTest {
-
-  @Test
-  public void of() throws IOException {
-    final JsLibrary library;
-    library = JsLibrary.of();
-
-    final Content content;
-    content = library.toContent();
-
-    final ByteArrayOutputStream out;
-    out = new ByteArrayOutputStream();
-
-    content.binaryTo(out);
-
-    final byte[] bytes;
-    bytes = out.toByteArray();
-
-    final String result;
-    result = new String(bytes, StandardCharsets.UTF_8);
-
-    assertEquals(result.contains("Objectos Software LTDA"), true);
-    assertEquals(result.contains("END: private private"), true);
-  }
 
   @Test
   public void ofSingleton() {
@@ -61,8 +34,11 @@ public class JsLibraryTest {
 
   @Test
   public void toStringValue() {
+    final JsLibrary library;
+    library = JsLibrary.of();
+
     final String result;
-    result = JsLibrary.of().toString();
+    result = library.toString();
 
     assertEquals(result.contains("Objectos Software LTDA"), true);
     assertEquals(result.contains("END: private private"), true);
