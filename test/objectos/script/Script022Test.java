@@ -31,7 +31,7 @@ public class Script022Test {
         Script022.ACTION.toString(),
 
         """
-        ["W1",["GR"],["TY","Window"],["pr","document"],["PR","Document","documentElement"],["TY","Element"],["IV","Element","querySelector",[["JS","div.subject"]]],["PW","Node","textContent",["JS","After"]]]"""
+        way.on(event,["W1",["GR"],["TY","Window"],["pr","document"],["PR","Document","documentElement"],["TY","Element"],["IV","Element","querySelector",[["JS","div.subject"]]],["PW","Node","textContent",["JS","After"]]])"""
     );
   }
 

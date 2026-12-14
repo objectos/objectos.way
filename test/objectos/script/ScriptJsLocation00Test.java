@@ -32,7 +32,7 @@ public class ScriptJsLocation00Test {
         ScriptJsLocation00.ACTION.toString(),
 
         """
-        ["W1",["EI",["JS","subject"]],["PW","Node","textContent",["W1",["GR"],["TY","Window"],["pr","location"],["PR","Location","href"]]]]"""
+        way.on(event,["W1",["EI",["JS","subject"]],["PW","Node","textContent",["W1",["GR"],["TY","Window"],["pr","location"],["PR","Location","href"]]]])"""
     );
   }
 

@@ -60,7 +60,7 @@ public final class ScriptSubmit02 extends AbstractDevScript {
 
         method("post"),
 
-        onsubmit(ACTION),
+        onsubmit(ACTION.toString()),
 
         div(
             id("top"),

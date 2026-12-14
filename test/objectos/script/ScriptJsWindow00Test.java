@@ -32,7 +32,7 @@ public class ScriptJsWindow00Test {
         ScriptJsWindow00.ACTION.toString(),
 
         """
-        ["W1",["EI",["JS","subject"]],["PW","Node","textContent",["W1",["GR"],["TY","Window"],["pr","document"],["PR","Document","title"],["TY","string"]]]]"""
+        way.on(event,["W1",["EI",["JS","subject"]],["PW","Node","textContent",["W1",["GR"],["TY","Window"],["pr","document"],["PR","Document","title"],["TY","string"]]]])"""
     );
   }
 

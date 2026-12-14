@@ -37,8 +37,14 @@ public final class JsBooleanImpl extends JsObjectImpl implements JsBoolean {
     Objects.requireNonNull(onTrue, "onTrue == null");
     Objects.requireNonNull(onFalse, "onFalse == null");
 
+    final String onTrueJson;
+    onTrueJson = JsActionImpl.toJson(onTrue);
+
+    final String onFalseJson;
+    onFalseJson = JsActionImpl.toJson(onFalse);
+
     final JsArray op;
-    op = JsArrayImpl.raw(JsOps.IF, onTrue, onFalse);
+    op = JsArrayImpl.raw(JsOps.IF, onTrueJson, onFalseJson);
 
     return action(op);
   }

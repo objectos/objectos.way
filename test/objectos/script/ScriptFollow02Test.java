@@ -31,7 +31,7 @@ public class ScriptFollow02Test {
         ScriptFollow02.ACTION.toString(),
 
         """
-        ["FO",["SE",["EI",["JS","click-me"]]]]"""
+        way.on(event,["FO",["SE",["EI",["JS","click-me"]]]])"""
     );
   }
 

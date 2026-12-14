@@ -68,7 +68,7 @@ public final class Script018 extends AbstractDevScript {
 
         button(
             id("click-me"),
-            onclick(ACTION),
+            onclick(ACTION.toString()),
             href(path + "?next=After"),
             text("Click me"),
             type("button")

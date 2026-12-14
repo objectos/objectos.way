@@ -31,7 +31,7 @@ public class ScriptJsElement02Test {
         ScriptJsElement02.ACTION.toString(),
 
         """
-        ["W1",["EI",["JS","subject"]],["IV","Element","scrollIntoView",[]]]"""
+        way.on(event,["W1",["EI",["JS","subject"]],["IV","Element","scrollIntoView",[]]])"""
     );
   }
 

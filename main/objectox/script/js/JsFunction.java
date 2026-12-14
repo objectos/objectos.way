@@ -15,6 +15,7 @@
  */
 package objectox.script.js;
 
+import java.util.Objects;
 import objectos.script.js.JsAction;
 import objectos.script.js.JsArray;
 import objectos.script.js.JsObject;
@@ -26,8 +27,13 @@ public final class JsFunction extends JsObjectImpl {
   }
 
   public static JsFunction of(JsAction value) {
+    Objects.requireNonNull(value, "value == null");
+
+    final String json;
+    json = JsActionImpl.toJson(value);
+
     final JsArray op;
-    op = JsArrayImpl.raw(JsOps.FN, value);
+    op = JsArrayImpl.raw(JsOps.FN, json);
 
     return new JsFunction(op);
   }

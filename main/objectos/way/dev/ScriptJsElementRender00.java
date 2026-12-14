@@ -64,7 +64,7 @@ public final class ScriptJsElementRender00 extends AbstractDevScript {
 
         button(
             id("click-me"),
-            onclick(ACTION),
+            onclick(ACTION.toString()),
             text("Click me"),
             type("button")
         ),

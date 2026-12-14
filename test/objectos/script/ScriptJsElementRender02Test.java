@@ -32,7 +32,7 @@ public class ScriptJsElementRender02Test {
         ScriptJsElementRender02.ACTION.toString(),
 
         """
-        ["W1",["EI",["JS","subject"]],["RE",["JS","/script/element/render/02?test=true"],["HU",["JS","/script/element/render/02#test=success;"]]]]"""
+        way.on(event,["W1",["EI",["JS","subject"]],["RE",["JS","/script/element/render/02?test=true"],["HU",["JS","/script/element/render/02#test=success;"]]]])"""
     );
   }
 

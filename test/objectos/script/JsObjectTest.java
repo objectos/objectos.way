@@ -64,7 +64,7 @@ public class JsObjectTest {
         Js.global().invoke("Window", "foo").toString(),
 
         """
-        ["W1",["GR"],["IV","Window","foo",[]]]"""
+        way.on(event,["W1",["GR"],["IV","Window","foo",[]]])"""
     );
   }
 
@@ -74,7 +74,7 @@ public class JsObjectTest {
         Js.global().invoke("Window", "foo", Js.var("x")).toString(),
 
         """
-        ["W1",["GR"],["IV","Window","foo",[["CR","x"]]]]"""
+        way.on(event,["W1",["GR"],["IV","Window","foo",[["CR","x"]]]])"""
     );
   }
 
@@ -171,7 +171,7 @@ public class JsObjectTest {
         Js.global().prop("Window", "name", Js.var("x")).toString(),
 
         """
-        ["W1",["GR"],["PW","Window","name",["CR","x"]]]"""
+        way.on(event,["W1",["GR"],["PW","Window","name",["CR","x"]]])"""
     );
   }
 

@@ -31,7 +31,7 @@ public class ScriptJsElement03Test {
         ScriptJsElement03.ACTION.toString(),
 
         """
-        ["W1",["EI",["JS","subject"]],["IV","Element","setAttribute",[["JS","class"],["JS","background-color:yellow"]]]]"""
+        way.on(event,["W1",["EI",["JS","subject"]],["IV","Element","setAttribute",[["JS","class"],["JS","background-color:yellow"]]]])"""
     );
   }
 

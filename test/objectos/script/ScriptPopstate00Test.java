@@ -31,7 +31,7 @@ public class ScriptPopstate00Test {
         ScriptPopstate00.ACTION.toString(),
 
         """
-        ["PO"]"""
+        way.on(event,["PO"])"""
     );
   }
 

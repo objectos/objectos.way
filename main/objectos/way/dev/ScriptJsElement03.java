@@ -41,7 +41,7 @@ public final class ScriptJsElement03 extends AbstractDevScript {
 
         button(
             id("click-me"),
-            onclick(ACTION),
+            onclick(ACTION.toString()),
             text("Click me"),
             type("button")
         ),

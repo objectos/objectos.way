@@ -31,7 +31,7 @@ public class ScriptFollow04Test {
         ScriptFollow04.ACTION.toString(),
 
         """
-        ["FO",["HI",false]]"""
+        way.on(event,["FO",["HI",false]])"""
     );
   }
 
@@ -41,7 +41,7 @@ public class ScriptFollow04Test {
         Js.follow(opts -> opts.history(true)).toString(),
 
         """
-        ["FO"]"""
+        way.on(event,["FO"])"""
     );
   }
 

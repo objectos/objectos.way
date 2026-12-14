@@ -31,7 +31,7 @@ public class ScriptFollow05Test {
         ScriptFollow05.ACTION.toString(),
 
         """
-        ["FO",["SO"]]"""
+        way.on(event,["FO",["SO"]])"""
     );
   }
 

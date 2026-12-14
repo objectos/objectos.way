@@ -15,20 +15,16 @@
  */
 package objectos.script.js;
 
-import objectos.html.ScriptAction;
-import objectox.script.js.JsAction1;
-import objectox.script.js.JsActionN;
+import objectox.script.js.JsActionImpl;
 
 /// Represents an action or a sequence of actions to be executed by the
 /// JS runtime.
-public sealed interface JsAction extends ScriptAction
-    permits
-    JsAction1,
-    JsActionN {
+public sealed interface JsAction permits JsActionImpl {
 
-  /// Returns the JSON encoded representation of this JS action.
+  /// Returns the JavaScript invocation for executing this action in an HTML
+  /// event attribute.
   ///
-  /// @return the JSON representation
+  /// @return the JavaScript invocation
   @Override
   String toString();
 

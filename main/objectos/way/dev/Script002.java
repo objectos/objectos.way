@@ -41,7 +41,7 @@ public final class Script002 extends AbstractDevScript {
         padding:32rx
         """),
 
-        onclick(ACTION),
+        onclick(ACTION.toString()),
 
         text("My ID is...")
     );

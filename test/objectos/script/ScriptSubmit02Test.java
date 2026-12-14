@@ -32,7 +32,7 @@ public class ScriptSubmit02Test {
         ScriptSubmit02.ACTION.toString(),
 
         """
-        ["SU",["SE",["EI",["JS","bottom"]]]]"""
+        way.on(event,["SU",["SE",["EI",["JS","bottom"]]]])"""
     );
   }
 

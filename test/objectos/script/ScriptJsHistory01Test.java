@@ -30,7 +30,7 @@ public class ScriptJsHistory01Test {
         ScriptJsHistory01.ACTION.toString(),
 
         """
-        ["W1",["GR"],["TY","Window"],["pr","history"],["IV","History","replaceState",[["JS",{}],["JS",""],["JS","#history-test"]]]]"""
+        way.on(event,["W1",["GR"],["TY","Window"],["pr","history"],["IV","History","replaceState",[["JS",{}],["JS",""],["JS","#history-test"]]]])"""
     );
   }
 

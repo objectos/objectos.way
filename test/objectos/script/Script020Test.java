@@ -33,7 +33,7 @@ public class Script020Test {
         Script020.ACTION.toString(),
 
         """
-        ["TE",["JS","The TE action"]]"""
+        way.on(event,["TE",["JS","The TE action"]])"""
     );
   }
 

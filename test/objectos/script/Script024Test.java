@@ -31,7 +31,7 @@ public class Script024Test {
         Script024.ACTION.toString(),
 
         """
-        ["WS",["CW","literal",["JS",{"p1":123,"p2":true,"p3":"third property"}]],["W1",["EI",["JS","div-1"]],["PW","Node","textContent",["W1",["CR","literal"],["pr","p1"],["IU","toString",[]]]]],["W1",["EI",["JS","div-2"]],["PW","Node","textContent",["W1",["CR","literal"],["pr","p2"],["IU","toString",[]]]]],["W1",["EI",["JS","div-3"]],["PW","Node","textContent",["W1",["CR","literal"],["pr","p3"],["IU","toString",[]]]]]]"""
+        way.on(event,["WS",["CW","literal",["JS",{"p1":123,"p2":true,"p3":"third property"}]],["W1",["EI",["JS","div-1"]],["PW","Node","textContent",["W1",["CR","literal"],["pr","p1"],["IU","toString",[]]]]],["W1",["EI",["JS","div-2"]],["PW","Node","textContent",["W1",["CR","literal"],["pr","p2"],["IU","toString",[]]]]],["W1",["EI",["JS","div-3"]],["PW","Node","textContent",["W1",["CR","literal"],["pr","p3"],["IU","toString",[]]]]]])"""
     );
   }
 

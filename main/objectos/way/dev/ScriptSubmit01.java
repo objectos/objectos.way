@@ -61,7 +61,7 @@ public final class ScriptSubmit01 extends AbstractDevScript {
 
         method("get"),
 
-        onsubmit(ACTION),
+        onsubmit(ACTION.toString()),
 
         label(forId("search"), text("search")),
 

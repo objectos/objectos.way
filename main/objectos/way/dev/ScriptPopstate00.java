@@ -47,7 +47,7 @@ public final class ScriptPopstate00 extends AbstractDevScript {
 
   @Override
   final void renderBody() {
-    onpopstate(ACTION);
+    onpopstate(ACTION.toString());
 
     div(
         css("""
@@ -70,7 +70,7 @@ public final class ScriptPopstate00 extends AbstractDevScript {
 
         a(
             id("click-me"),
-            onclick(Js.follow()),
+            onclick(Js.FOLLOW.toString()),
             href("/script/popstate/00?step=" + Integer.toString(step + 1)),
             text("Click me")
         )

@@ -31,7 +31,7 @@ public class Script027Test {
         Script027.ACTION.toString(),
 
         """
-        ["W1",["GR"],["IU","setTimeout",[["FN",["W1",["EI",["JS","subject"]],["PW","Node","textContent",["JS","After"]]]],["JS",400]]]]"""
+        way.on(event,["W1",["GR"],["IU","setTimeout",[["FN",["W1",["EI",["JS","subject"]],["PW","Node","textContent",["JS","After"]]]],["JS",400]]]])"""
     );
   }
 

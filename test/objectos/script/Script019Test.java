@@ -32,7 +32,7 @@ public class Script019Test {
         Script019.ACTION.toString(),
 
         """
-        ["W1",["ET"],["IV","Element","hasAttribute",[["JS","data-test"]]],["IF",["W1",["ET"],["IV","Element","remove",[]]],["NO"]]]"""
+        way.on(event,["W1",["ET"],["IV","Element","hasAttribute",[["JS","data-test"]]],["IF",["W1",["ET"],["IV","Element","remove",[]]],["NO"]]])"""
     );
   }
 

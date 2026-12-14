@@ -39,21 +39,21 @@ public final class Script001 extends AbstractDevScript {
 
         div(
             id("div-1"),
-            onclick(ACTION),
+            onclick(ACTION.toString()),
             style("width:64px;height:64px;background-color:red"),
             text("Div 1")
         ),
 
         div(
             id("div-2"),
-            onclick(ACTION),
+            onclick(ACTION.toString()),
             style("width:64px;height:64px;background-color:red"),
             text("Div 2")
         ),
 
         div(
             id("div-3"),
-            onclick(ACTION),
+            onclick(ACTION.toString()),
             style("width:64px;height:64px;background-color:red"),
             text("Div 3")
         )

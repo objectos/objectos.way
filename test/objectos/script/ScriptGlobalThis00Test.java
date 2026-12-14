@@ -32,7 +32,7 @@ public class ScriptGlobalThis00Test {
         ScriptGlobalThis00.ACTION.toString(),
 
         """
-        ["W1",["EI",["JS","subject"]],["PW","Node","textContent",["W1",["GR"],["PR","Window","document"],["PR","Document","title"],["TY","string"]]]]"""
+        way.on(event,["W1",["EI",["JS","subject"]],["PW","Node","textContent",["W1",["GR"],["PR","Window","document"],["PR","Document","title"],["TY","string"]]]])"""
     );
   }
 

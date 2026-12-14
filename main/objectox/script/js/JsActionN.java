@@ -17,11 +17,10 @@ package objectox.script.js;
 
 import java.util.List;
 import java.util.stream.Collectors;
-import objectos.script.js.JsAction;
 
 /// Provides the implementation for a sequence of `objectos.script.js.JsAction`
 /// instances.
-public final class JsActionN implements JsAction {
+public final class JsActionN extends JsActionImpl {
 
   private final List<JsAction1> values;
 
@@ -29,18 +28,21 @@ public final class JsActionN implements JsAction {
     this.values = values;
   }
 
-  @Override
-  public final String toString() {
-    return "[" + JsOps.WS + "," + value() + "]";
-  }
-
   public final List<JsAction1> values() {
     return values;
   }
 
+  @Override
+  final String toJson() {
+    final String value;
+    value = value();
+
+    return "[" + JsOps.WS + "," + value + "]";
+  }
+
   private String value() {
     return values.stream()
-        .map(v -> v.seq())
+        .map(v -> v.toJson())
         .collect(Collectors.joining(","));
   }
 

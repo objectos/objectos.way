@@ -17,10 +17,9 @@ package objectox.script.js;
 
 import java.util.List;
 import java.util.stream.Collectors;
-import objectos.script.js.JsAction;
 
 /// Provides the implementation for a single `objectos.script.js.JsAction`.
-public final class JsAction1 implements JsAction {
+public final class JsAction1 extends JsActionImpl {
 
   private final Object value;
 
@@ -29,17 +28,9 @@ public final class JsAction1 implements JsAction {
   }
 
   @Override
-  public final String toString() {
+  final String toJson() {
     if (value instanceof List<?> list) {
       return list.stream().map(Object::toString).collect(Collectors.joining(",", "[\"W1\",", "]"));
-    } else {
-      return value.toString();
-    }
-  }
-
-  final String seq() {
-    if (value instanceof List<?>) {
-      return toString();
     } else {
       return value.toString();
     }

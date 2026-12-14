@@ -38,21 +38,21 @@ public final class Script000 extends AbstractDevScript {
 
         button(
             id("btn-1"),
-            onclick(ACTION),
+            onclick(ACTION.toString()),
             type("button"),
             text("Button 1")
         ),
 
         button(
             id("btn-2"),
-            onclick(ACTION),
+            onclick(ACTION.toString()),
             type("button"),
             text("Button 2")
         ),
 
         button(
             id("btn-3"),
-            onclick(ACTION),
+            onclick(ACTION.toString()),
             type("button"),
             text("Button 3")
         )

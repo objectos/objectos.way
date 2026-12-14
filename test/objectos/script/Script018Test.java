@@ -32,7 +32,7 @@ public class Script018Test {
         Script018.ACTION.toString(),
 
         """
-        ["W1",["GR"],["IU","fetch",[["W1",["ET"],["IV","Element","getAttribute",[["JS","href"]]]]]],["IV","Promise","then",[["FN",["W1",["AX",0],["TY","Response"],["IV","Response","text",[]]]]]],["IV","Promise","then",[["FN",["W1",["EI",["JS","subject"]],["PW","Node","textContent",["W1",["AX",0],["TY","string"]]]]]]]]"""
+        way.on(event,["W1",["GR"],["IU","fetch",[["W1",["ET"],["IV","Element","getAttribute",[["JS","href"]]]]]],["IV","Promise","then",[["FN",["W1",["AX",0],["TY","Response"],["IV","Response","text",[]]]]]],["IV","Promise","then",[["FN",["W1",["EI",["JS","subject"]],["PW","Node","textContent",["W1",["AX",0],["TY","string"]]]]]]]])"""
     );
   }
 

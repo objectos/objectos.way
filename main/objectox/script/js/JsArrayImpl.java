@@ -102,8 +102,11 @@ public final class JsArrayImpl extends JsObjectImpl implements JsArray {
   public final JsAction forEach(JsAction value) {
     Objects.requireNonNull(value, "value == null");
 
+    final String json;
+    json = JsActionImpl.toJson(value);
+
     final JsArray op;
-    op = JsArrayImpl.raw(JsOps.FE, JsOps.Array, value);
+    op = JsArrayImpl.raw(JsOps.FE, JsOps.Array, json);
 
     return action(op);
   }

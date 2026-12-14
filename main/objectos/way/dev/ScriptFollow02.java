@@ -61,7 +61,7 @@ public final class ScriptFollow02 extends AbstractDevScript {
 
         a(
             id("click-me"),
-            onclick(ACTION),
+            onclick(ACTION.toString()),
             href("/script/follow/02?next=true"),
             text("Click me")
         )

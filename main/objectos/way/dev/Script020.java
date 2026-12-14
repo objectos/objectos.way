@@ -43,7 +43,7 @@ public final class Script020 extends AbstractDevScript {
 
         button(
             id("click-me"),
-            onclick(ACTION),
+            onclick(ACTION.toString()),
             type("button"),
             text("Click me")
         )
