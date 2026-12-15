@@ -20,10 +20,9 @@ module objectos.way {
   exports objectos.http;
   exports objectos.http.media;
   exports objectos.lang;
-  exports objectos.script;
-  exports objectos.script.js;
   exports objectos.way;
 
   requires transitive java.sql;
   requires transitive objectos.html;
+  requires transitive objectos.script;
 }

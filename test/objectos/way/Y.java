@@ -28,6 +28,7 @@ import java.io.PrintWriter;
 import java.io.UncheckedIOException;
 import java.io.Writer;
 import java.lang.module.Configuration;
+import java.lang.module.ModuleReference;
 import java.lang.module.ResolvedModule;
 import java.net.URI;
 import java.net.http.HttpClient.Version;
@@ -49,6 +50,7 @@ import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import javax.sql.DataSource;
@@ -329,19 +331,7 @@ public final class Y implements ISuiteListener {
   }
 
   public static Path htmlLocation() {
-    final ModuleLayer layer;
-    layer = ModuleLayer.boot();
-
-    final Configuration configuration;
-    configuration = layer.configuration();
-
-    final ResolvedModule htmlModule;
-    htmlModule = configuration.findModule("objectos.html").orElseThrow();
-
-    final URI location;
-    location = htmlModule.reference().location().orElseThrow();
-
-    return Path.of(location);
+    return moduleLocation("objectos.html");
   }
 
   public static JavaProject javaProject() {
@@ -358,9 +348,12 @@ public final class Y implements ISuiteListener {
       final Path htmlPath;
       htmlPath = htmlLocation();
 
+      final Path scriptPath;
+      scriptPath = scriptLocation();
+
       fileManager.setLocationFromPaths(
           StandardLocation.MODULE_PATH,
-          List.of(Path.of("work", "main"), htmlPath)
+          List.of(Path.of("work", "main"), htmlPath, scriptPath)
       );
 
       final Path src;
@@ -383,6 +376,35 @@ public final class Y implements ISuiteListener {
     } catch (IOException e) {
       throw new UncheckedIOException(e);
     }
+  }
+
+  public static Path scriptLocation() {
+    return moduleLocation("objectos.script");
+  }
+
+  private static Path moduleLocation(String name) {
+    final ModuleLayer layer;
+    layer = ModuleLayer.boot();
+
+    final Configuration configuration;
+    configuration = layer.configuration();
+
+    final Optional<ResolvedModule> maybeModule;
+    maybeModule = configuration.findModule(name);
+
+    final ResolvedModule module;
+    module = maybeModule.orElseThrow();
+
+    final ModuleReference reference;
+    reference = module.reference();
+
+    final Optional<URI> maybeLocation;
+    maybeLocation = reference.location();
+
+    final URI location;
+    location = maybeLocation.orElseThrow();
+
+    return Path.of(location);
   }
 
   // ##################################################################

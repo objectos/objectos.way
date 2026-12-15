@@ -33,6 +33,8 @@ REMOTE_REPOS := https://repo.maven.apache.org/maven2
 ## Dependencies
 HTML_VERSION := 0.11.0-SNAPSHOT
 HTML := br.com.objectos/objectos.html/$(HTML_VERSION)
+SCRIPT_VERSION := 0.1.0-SNAPSHOT
+SCRIPT := br.com.objectos/objectos.script/$(SCRIPT_VERSION)
 H2 := com.h2database/h2/2.3.232
 MARIADB := org.mariadb.jdbc/mariadb-java-client/3.5.3
 SLF4J_NOP := org.slf4j/slf4j-nop/2.0.17
@@ -43,11 +45,6 @@ OPENTEST4J := org.opentest4j/opentest4j/1.3.0
 
 # Delete the default suffixes
 .SUFFIXES:
-
-## main source directory
-ifndef MAIN
-MAIN := main
-endif
 
 #
 # way
@@ -81,39 +78,12 @@ $(css_props_json): | $(WORK)
 	curl -o $(@) https://raw.githubusercontent.com/mdn/data/refs/heads/main/css/properties.json
 
 #
-# way@script-gen
-#
-
-## script-gen
-SCRIPT_GEN := $(MAIN)/objectox/script/JsLibraryGenerated.java
-
-## script-gen java command
-SCRIPT_GEN_JAVAX := $(JAVA)
-SCRIPT_GEN_JAVAX += ScriptLibraryGen.java
-
-## when to update
-SCRIPT_GEN_REQS := ScriptLibraryGen.java
-SCRIPT_GEN_REQS += main-js/way.js
-
-.PHONY: script-gen
-script-gen: $(SCRIPT_GEN)
-
-.PHONY: script-gen-clean
-script-gen-clean:
-	rm -f $(SCRIPT_GEN)
-
-$(SCRIPT_GEN): $(SCRIPT_GEN_REQS)
-	$(SCRIPT_GEN_JAVAX)
-
-#
 # way@compile
 #
 
-## compilation requirements 
-COMPILE_REQS := $(SCRIPT_GEN)
-
 ## compile deps
 COMPILE_DEPS := $(HTML)
+COMPILE_DEPS += $(SCRIPT)
 
 include make/java-compile.mk
 
@@ -174,6 +144,7 @@ TEST_ADD_MODULES += org.opentest4j
 TEST_ADD_EXPORTS := objectos.way/objectos.internal=org.testng
 TEST_ADD_EXPORTS += objectos.way/objectos.util=org.testng
 TEST_ADD_EXPORTS += objectos.way/objectos.way.dev=org.testng
+TEST_ADD_EXPORTS += objectos.way/objectos.way.script=org.testng
 TEST_ADD_EXPORTS += objectos.way/objectos.y=org.testng
 TEST_ADD_EXPORTS += objectos.way/objectox.dev=org.testng
 TEST_ADD_EXPORTS += objectos.way/objectox.http=org.testng

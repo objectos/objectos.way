@@ -75,9 +75,12 @@ final class ReloadingHandlerY implements AutoCloseable {
     final Path htmlPath;
     htmlPath = Y.htmlLocation();
 
+    final Path scriptPath;
+    scriptPath = Y.scriptLocation();
+
     fileManager.setLocationFromPaths(
         StandardLocation.MODULE_PATH,
-        List.of(Path.of("work", "main"), htmlPath)
+        List.of(Path.of("work", "main"), htmlPath, scriptPath)
     );
 
     final Path src;
