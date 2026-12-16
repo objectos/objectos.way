@@ -20,6 +20,7 @@ import java.sql.SQLException;
 import java.time.Clock;
 import java.util.function.Consumer;
 import javax.sql.DataSource;
+import objectos.notes.Note;
 
 final class SqlDatabase implements Sql.Database {
 

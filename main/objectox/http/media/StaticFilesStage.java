@@ -21,7 +21,7 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Set;
 import java.util.function.Function;
 import objectos.lang.Stage;
-import objectos.way.Note;
+import objectos.notes.Note;
 
 public record StaticFilesStage(
     Set<Path> directories,

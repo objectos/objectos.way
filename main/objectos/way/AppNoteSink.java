@@ -26,6 +26,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Predicate;
+import objectos.notes.Note;
 
 final class AppNoteSink implements App.NoteSink {
 

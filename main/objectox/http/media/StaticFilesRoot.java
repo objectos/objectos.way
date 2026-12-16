@@ -18,8 +18,8 @@ package objectox.http.media;
 import java.io.Closeable;
 import java.io.IOException;
 import java.nio.file.Path;
+import objectos.notes.Note;
 import objectos.way.Io;
-import objectos.way.Note;
 
 final class StaticFilesRoot implements Closeable {
 

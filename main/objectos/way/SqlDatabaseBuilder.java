@@ -21,6 +21,8 @@ import java.sql.SQLException;
 import java.time.Clock;
 import java.util.Objects;
 import javax.sql.DataSource;
+import objectos.internal.NoOpSinkSingleton;
+import objectos.notes.Note;
 
 final class SqlDatabaseBuilder implements Sql.Database.Options {
 
@@ -28,7 +30,7 @@ final class SqlDatabaseBuilder implements Sql.Database.Options {
 
   DataSource dataSource;
 
-  Note.Sink noteSink = Note.NoOpSink.INSTANCE;
+  Note.Sink noteSink = NoOpSinkSingleton.INSTANCE;
 
   @Override
   public final void clock(Clock value) {

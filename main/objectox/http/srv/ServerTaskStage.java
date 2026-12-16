@@ -20,7 +20,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectox.http.host.HostMap;
 import objectox.http.req.RequestBodySupport;
 import objectox.http.req.RequestInputStream;

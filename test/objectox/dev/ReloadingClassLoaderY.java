@@ -28,7 +28,7 @@ import javax.tools.JavaFileObject;
 import javax.tools.StandardJavaFileManager;
 import javax.tools.StandardLocation;
 import javax.tools.ToolProvider;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectos.way.Y;
 import objectos.y.PathY;
 

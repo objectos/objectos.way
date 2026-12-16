@@ -21,7 +21,7 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.function.Predicate;
-import objectos.way.Note;
+import objectos.notes.Note;
 
 final class ReloadingClassLoader extends ClassLoader {
 

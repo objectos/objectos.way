@@ -33,7 +33,7 @@ import java.util.function.Predicate;
 import objectos.dev.ReloadingFunction;
 import objectos.dev.ReloadingHandlerOptions;
 import objectos.internal.NoOpSinkSingleton;
-import objectos.way.Note;
+import objectos.notes.Note;
 
 public final class ReloadingHandlerBuilder implements ReloadingHandlerOptions {
 

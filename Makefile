@@ -33,6 +33,8 @@ REMOTE_REPOS := https://repo.maven.apache.org/maven2
 ## Dependencies
 HTML_VERSION := 0.11.0-SNAPSHOT
 HTML := br.com.objectos/objectos.html/$(HTML_VERSION)
+NOTES_VERSION := 0.1.0-SNAPSHOT
+NOTES := br.com.objectos/objectos.notes/$(NOTES_VERSION)
 SCRIPT_VERSION := 0.1.0-SNAPSHOT
 SCRIPT := br.com.objectos/objectos.script/$(SCRIPT_VERSION)
 H2 := com.h2database/h2/2.3.232
@@ -83,6 +85,7 @@ $(css_props_json): | $(WORK)
 
 ## compile deps
 COMPILE_DEPS := $(HTML)
+COMPILE_DEPS += $(NOTES)
 COMPILE_DEPS += $(SCRIPT)
 
 include make/java-compile.mk

@@ -30,6 +30,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.function.Predicate;
+import objectos.notes.Note;
 
 final class AppNoteSinkBuilder implements App.NoteSink.Options {
 

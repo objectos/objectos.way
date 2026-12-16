@@ -15,8 +15,8 @@
  */
 package objectos.way.www;
 
+import objectos.notes.Note;
 import objectos.way.App;
-import objectos.way.Note;
 import objectos.way.Web;
 
 @App.DoNotReload

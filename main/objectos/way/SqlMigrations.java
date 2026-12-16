@@ -23,6 +23,7 @@ import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
+import objectos.notes.Note;
 
 final class SqlMigrations implements Sql.Migrations {
 

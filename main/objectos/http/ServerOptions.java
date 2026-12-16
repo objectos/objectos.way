@@ -18,7 +18,7 @@ package objectos.http;
 import java.time.Clock;
 import java.util.function.Consumer;
 import objectos.lang.Stage;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectox.http.srv.ServerLoopBuilder;
 
 /// Configures the creation of an HTTP server.

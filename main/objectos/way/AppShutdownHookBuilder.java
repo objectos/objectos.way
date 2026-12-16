@@ -16,10 +16,12 @@
 package objectos.way;
 
 import java.util.Objects;
+import objectos.internal.NoOpSinkSingleton;
+import objectos.notes.Note;
 
 final class AppShutdownHookBuilder implements App.ShutdownHook.Options {
 
-  Note.Sink noteSink = Note.NoOpSink.INSTANCE;
+  Note.Sink noteSink = NoOpSinkSingleton.INSTANCE;
 
   @Override
   public final void noteSink(Note.Sink value) {

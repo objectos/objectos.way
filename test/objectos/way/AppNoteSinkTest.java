@@ -24,6 +24,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalDate;
+import objectos.notes.Note;
 import org.testng.annotations.Test;
 
 public class AppNoteSinkTest {

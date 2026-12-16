@@ -21,8 +21,8 @@ import objectos.dev.ReloadingFunction;
 import objectos.dev.ReloadingHandler;
 import objectos.http.Handler;
 import objectos.http.Server;
+import objectos.notes.Note;
 import objectos.way.App;
-import objectos.way.Note;
 
 /// This class is not part of the Objectos Way JAR file. It is placed in the
 /// main source tree to ease the development.

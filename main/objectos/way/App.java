@@ -26,6 +26,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import objectos.lang.Key;
+import objectos.notes.Note;
 
 /// The <strong>Objectos App</strong> main class.
 public final class App {

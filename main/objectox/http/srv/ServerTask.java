@@ -18,7 +18,7 @@ package objectox.http.srv;
 import java.io.IOException;
 import java.net.Socket;
 import objectos.internal.VisibleForTesting;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectox.http.host.HostMap;
 import objectox.http.req.RequestBodyConfig;
 import objectox.http.req.RequestBodySupport;

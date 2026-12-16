@@ -22,7 +22,7 @@ import objectos.dev.ReloadingHandler;
 import objectos.http.Handler;
 import objectos.http.Request;
 import objectos.http.Result;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectox.http.handler.HandlerNoop;
 
 public final class ReloadingHandlerPojo implements ReloadingHandler {

@@ -61,6 +61,7 @@ import javax.tools.StandardJavaFileManager;
 import javax.tools.StandardLocation;
 import javax.tools.ToolProvider;
 import objectos.internal.Util;
+import objectos.notes.Note;
 import objectos.way.dev.DevStart;
 import objectos.y.PathY;
 import org.testng.ISuite;
@@ -348,12 +349,15 @@ public final class Y implements ISuiteListener {
       final Path htmlPath;
       htmlPath = htmlLocation();
 
+      final Path notesPath;
+      notesPath = notesLocation();
+
       final Path scriptPath;
       scriptPath = scriptLocation();
 
       fileManager.setLocationFromPaths(
           StandardLocation.MODULE_PATH,
-          List.of(Path.of("work", "main"), htmlPath, scriptPath)
+          List.of(Path.of("work", "main"), htmlPath, notesPath, scriptPath)
       );
 
       final Path src;
@@ -376,6 +380,10 @@ public final class Y implements ISuiteListener {
     } catch (IOException e) {
       throw new UncheckedIOException(e);
     }
+  }
+
+  public static Path notesLocation() {
+    return moduleLocation("objectos.notes");
   }
 
   public static Path scriptLocation() {

@@ -22,7 +22,7 @@ import java.net.Socket;
 import java.time.Clock;
 import java.util.concurrent.ThreadFactory;
 import objectos.http.Server;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectox.http.host.HostMap;
 import objectox.http.req.RequestBodyConfig;
 import objectox.http.resp.ResponseDate;

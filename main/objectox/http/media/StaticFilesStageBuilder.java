@@ -27,7 +27,7 @@ import java.util.function.Function;
 import objectos.http.StaticFilesOptions;
 import objectos.internal.IOFunction;
 import objectos.internal.NoOpSinkSingleton;
-import objectos.way.Note;
+import objectos.notes.Note;
 
 public final class StaticFilesStageBuilder implements StaticFilesOptions {
 

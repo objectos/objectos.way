@@ -25,7 +25,7 @@ import objectos.http.RequestBodyOptions;
 import objectos.http.ServerOptions;
 import objectos.internal.NoOpSinkSingleton;
 import objectos.lang.Stage;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectox.http.host.HostGlobals;
 import objectox.http.host.HostMapBuilder;
 import objectox.http.req.RequestBodyConfig;

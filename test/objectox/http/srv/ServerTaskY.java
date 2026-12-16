@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import objectos.http.Handler;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectos.way.Y;
 import objectos.y.PathY;
 import objectos.y.SocketY;

@@ -20,7 +20,7 @@ import static org.testng.Assert.assertTrue;
 
 import java.nio.file.Path;
 import java.util.Set;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectos.way.Y;
 import org.testng.annotations.Test;
 

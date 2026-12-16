@@ -15,7 +15,7 @@
  */
 package objectos.internal;
 
-import objectos.way.Note;
+import objectos.notes.Note;
 
 public final class NoOpSinkSingleton {
 

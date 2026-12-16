@@ -25,9 +25,9 @@ import objectos.http.Routing;
 import objectos.http.StaticFile;
 import objectos.http.media.Content;
 import objectos.http.media.ContentType;
+import objectos.notes.Note;
 import objectos.script.JsLibrary;
 import objectos.way.App;
-import objectos.way.Note;
 
 /// This class is not part of the Objectos Way JAR file. It is placed in the
 /// main source tree to ease the development.

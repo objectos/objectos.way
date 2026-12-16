@@ -19,7 +19,7 @@ import java.lang.module.Configuration;
 import java.nio.file.Path;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import objectos.way.Note;
+import objectos.notes.Note;
 
 final class ReloadingModule {
 

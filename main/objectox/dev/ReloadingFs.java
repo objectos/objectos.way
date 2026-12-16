@@ -31,7 +31,7 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
-import objectos.way.Note;
+import objectos.notes.Note;
 
 final class ReloadingFs implements ReloadingWatcherAdapter {
 

@@ -24,5 +24,7 @@ module objectos.way {
 
   requires transitive java.sql;
   requires transitive objectos.html;
+  requires transitive objectos.notes;
   requires transitive objectos.script;
+  requires java.desktop;
 }

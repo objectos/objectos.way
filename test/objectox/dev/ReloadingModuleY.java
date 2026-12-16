@@ -75,12 +75,15 @@ final class ReloadingModuleY implements AutoCloseable {
     final Path htmlPath;
     htmlPath = Y.htmlLocation();
 
+    final Path notesPath;
+    notesPath = Y.notesLocation();
+
     final Path scriptPath;
     scriptPath = Y.scriptLocation();
 
     fileManager.setLocationFromPaths(
         StandardLocation.MODULE_PATH,
-        List.of(Path.of("work", "main"), htmlPath, scriptPath)
+        List.of(Path.of("work", "main"), htmlPath, notesPath, scriptPath)
     );
 
     final Path src;

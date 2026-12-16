@@ -18,6 +18,7 @@ package objectos.way;
 import java.util.List;
 import java.util.Objects;
 import objectos.internal.Util;
+import objectos.notes.Note;
 
 final class AppShutdownHook implements App.ShutdownHook {
 

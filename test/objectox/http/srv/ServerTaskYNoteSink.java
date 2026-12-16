@@ -18,7 +18,7 @@ package objectox.http.srv;
 import static org.testng.Assert.assertEquals;
 
 import java.io.IOException;
-import objectos.way.Note;
+import objectos.notes.Note;
 
 final class ServerTaskYNoteSink extends Note.NoOpSink {
 

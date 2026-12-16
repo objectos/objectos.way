@@ -30,6 +30,7 @@ import java.util.OptionalLong;
 import java.util.function.Consumer;
 import javax.sql.DataSource;
 import objectos.internal.Util;
+import objectos.notes.Note;
 
 /**
  * The <strong>Objectos SQL</strong> main class.

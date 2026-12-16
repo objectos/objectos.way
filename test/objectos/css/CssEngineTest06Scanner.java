@@ -24,7 +24,7 @@ import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Function;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectos.way.Y;
 import org.testng.Assert;
 import org.testng.annotations.Test;

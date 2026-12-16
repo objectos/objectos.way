@@ -22,7 +22,7 @@ import objectos.http.media.Content;
 import objectos.http.media.ContentProvider;
 import objectos.http.media.ContentType;
 import objectos.lang.BinaryObject;
-import objectos.way.Note;
+import objectos.notes.Note;
 
 /// A style sheet whose content is generated on demand by scanning Java class
 /// files for CSS utilities.

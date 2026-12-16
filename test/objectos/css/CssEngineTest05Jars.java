@@ -18,7 +18,7 @@ package objectos.css;
 import static org.testng.Assert.assertEquals;
 
 import java.util.Set;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectos.way.Y;
 import org.slf4j.Logger;
 import org.testng.annotations.Test;

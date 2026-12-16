@@ -25,6 +25,7 @@ import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.concurrent.TimeUnit;
+import objectos.notes.Note;
 
 public class TestingInputStreamTest2 {
   private static final Note.Ref1<String> MSG = Note.Ref1.create(TestingInputStreamTest2.class, "Message", Note.INFO);

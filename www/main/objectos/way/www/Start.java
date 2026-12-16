@@ -16,10 +16,10 @@
 package objectos.way.www;
 
 import java.io.IOException;
+import objectos.notes.Note;
 import objectos.way.App;
 import objectos.way.Http;
 import objectos.way.Http.HandlerFactory;
-import objectos.way.Note;
 import objectos.way.Script;
 import objectos.way.Web;
 

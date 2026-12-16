@@ -19,7 +19,7 @@ import static org.testng.Assert.assertEquals;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectos.way.Y;
 import objectos.y.PathY;
 import org.testng.annotations.Test;

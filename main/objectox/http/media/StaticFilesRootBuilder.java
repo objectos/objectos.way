@@ -24,8 +24,8 @@ import java.nio.file.SimpleFileVisitor;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Set;
+import objectos.notes.Note;
 import objectos.way.Io;
-import objectos.way.Note;
 
 final class StaticFilesRootBuilder {
 

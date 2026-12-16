@@ -8,7 +8,7 @@ The root project is built by a hand-written `Makefile` — no Gradle/Maven.
 
 ## Build / test commands (reference)
 
-- Before compiling, install the `objectos.html` and `objectos.script` dependencies with `make -C ../objectos.html install` and `make -C ../objectos.script install` (or publish them). Way resolves them from the local repository, not from source.
+- Before compiling, install the `objectos.html`, `objectos.notes`, and `objectos.script` dependencies with `make -C ../objectos.html install`, `make -C ../objectos.notes install`, and `make -C ../objectos.script install` (or publish them). Way resolves them from the local repository, not from source.
 - `make compile` → classes in `work/main`; `make test`; `make re-test` (force rerun).
 - `make dev` runs `objectos.way.dev.DevStart` on port 8003.
 - `make all` = `mysql7-start test mysql7-stop`: the test suite expects a local MySQL/MariaDB (see `make/mysql7.mk`). It also uses TestNG, H2, MariaDB, and Playwright (headless) for script/browser tests.
@@ -24,7 +24,7 @@ The root project is built by a hand-written `Makefile` — no Gradle/Maven.
 
 - `main/` — production sources (module `objectos.way`). `test/` — TestNG tests.
 - Exported API (`main/module-info.java`): `objectos.css`, `objectos.dev`, `objectos.http`, `objectos.http.media`, `objectos.lang`, `objectos.way`.
-- `objectos.way` requires the separate `objectos.html` and `objectos.script` modules transitively.
+- `objectos.way` requires the separate `objectos.html`, `objectos.notes`, and `objectos.script` modules transitively.
 - `objectos.internal`, `objectos.way.dev`, and the whole `objectox.*` tree are **not exported** but still shipped in the jar. The jar excludes only `objectos/way/dev` and `objectos/way/DevBoot.class` (`JAR_EXCLUDES`).
 
 ## Generated code — never hand-edit
@@ -35,6 +35,11 @@ The root project is built by a hand-written `Makefile` — no Gradle/Maven.
 
 Objectos HTML is a separate project (module `objectos.html`) and is consumed as the library dependency `br.com.objectos/objectos.html`.
 Its sources live in the `objectos.html` repository, not in this project.
+
+## Objectos Notes
+
+Objectos Notes is a separate project (module `objectos.notes`) and is consumed as the library dependency `br.com.objectos/objectos.notes`.
+Its sources live in the `objectos.notes` repository, not in this project.
 
 ## Objectos Script
 

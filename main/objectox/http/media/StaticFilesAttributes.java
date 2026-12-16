@@ -27,7 +27,7 @@ import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import objectos.internal.IOFunction;
 import objectos.lang.BinaryObject;
-import objectos.way.Note;
+import objectos.notes.Note;
 
 final class StaticFilesAttributes {
 

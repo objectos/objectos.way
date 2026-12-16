@@ -23,7 +23,7 @@ import objectos.http.RequestMethod;
 import objectos.http.Status;
 import objectos.http.media.Content;
 import objectos.http.media.ContentType;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectox.http.HttpClientException;
 import objectox.http.HttpServerException;
 import objectox.http.RequestMethodEnum;

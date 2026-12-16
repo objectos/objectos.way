@@ -27,7 +27,7 @@ import objectos.http.media.Content;
 import objectos.http.media.ContentType;
 import objectos.internal.IOFunction;
 import objectos.lang.Throwables;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectos.way.Y;
 import objectos.y.BasicFileAttributesY;
 import objectos.y.PathY;

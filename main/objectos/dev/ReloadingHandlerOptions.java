@@ -17,7 +17,7 @@ package objectos.dev;
 
 import java.nio.file.Path;
 import java.util.function.Predicate;
-import objectos.way.Note;
+import objectos.notes.Note;
 import objectox.dev.ReloadingHandlerBuilder;
 
 /// Configures the creation of a `ReloadingHandler`.
