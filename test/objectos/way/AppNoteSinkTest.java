@@ -29,7 +29,6 @@ import objectos.notes.Note1;
 import objectos.notes.Note2;
 import objectos.notes.Note3;
 import objectos.notes.NoteLong1;
-import objectos.notes.NoteLong2;
 import objectos.notes.NoteMarker;
 import objectos.notes.NoteSink;
 import org.testng.annotations.Test;
@@ -38,7 +37,6 @@ public class AppNoteSinkTest {
 
   record Notes(
       NoteLong1 long1,
-      NoteLong2 long2,
 
       Note0 ref0,
       Note1<String> ref1,
@@ -57,7 +55,6 @@ public class AppNoteSinkTest {
 
       return new Notes(
           NoteLong1.create(s, "long1", NoteMarker.WARN),
-          NoteLong2.create(s, "long2", NoteMarker.ERROR),
 
           Note0.create(s, "ref0", NoteMarker.TRACE),
           Note1.create(s, "ref1", NoteMarker.DEBUG),
@@ -99,11 +96,10 @@ public class AppNoteSinkTest {
 
         """
         2023-10-31 10:00:00.000 WARN  [main           ] objectos.way.AppNoteSinkTest             : long1 1000
-        2023-10-31 10:01:00.000 ERROR [main           ] objectos.way.AppNoteSinkTest             : long2 2123 3456
-        2023-10-31 10:02:00.000 TRACE [main           ] objectos.way.AppNoteSinkTest             : ref0
-        2023-10-31 10:03:00.000 DEBUG [main           ] objectos.way.AppNoteSinkTest             : ref1 A
-        2023-10-31 10:04:00.000 INFO  [main           ] objectos.way.AppNoteSinkTest             : ref2 id 2024-10-11
-        2023-10-31 10:05:00.000 WARN  [main           ] objectos.way.AppNoteSinkTest             : ref3 FOO 2010-05-23 BAR
+        2023-10-31 10:01:00.000 TRACE [main           ] objectos.way.AppNoteSinkTest             : ref0
+        2023-10-31 10:02:00.000 DEBUG [main           ] objectos.way.AppNoteSinkTest             : ref1 A
+        2023-10-31 10:03:00.000 INFO  [main           ] objectos.way.AppNoteSinkTest             : ref2 id 2024-10-11
+        2023-10-31 10:04:00.000 WARN  [main           ] objectos.way.AppNoteSinkTest             : ref3 FOO 2010-05-23 BAR
         """
     );
   }
@@ -132,9 +128,8 @@ public class AppNoteSinkTest {
 
         """
         2023-10-31 10:00:00.000 WARN  [main           ] objectos.way.AppNoteSinkTest             : long1 1000
-        2023-10-31 10:01:00.000 ERROR [main           ] objectos.way.AppNoteSinkTest             : long2 2123 3456
-        2023-10-31 10:02:00.000 INFO  [main           ] objectos.way.AppNoteSinkTest             : ref2 id 2024-10-11
-        2023-10-31 10:03:00.000 WARN  [main           ] objectos.way.AppNoteSinkTest             : ref3 FOO 2010-05-23 BAR
+        2023-10-31 10:01:00.000 INFO  [main           ] objectos.way.AppNoteSinkTest             : ref2 id 2024-10-11
+        2023-10-31 10:02:00.000 WARN  [main           ] objectos.way.AppNoteSinkTest             : ref3 FOO 2010-05-23 BAR
         """
     );
   }
@@ -171,15 +166,15 @@ public class AppNoteSinkTest {
         2023-10-31 10:00:00.000 ERROR [main           ] objectos.way.AppNoteSinkTest             : throw1
         java.lang.Throwable
         \tat objectos.way/objectos.way.TestingStackTraces.throwable1(TestingStackTraces.java:29)
-        \tat objectos.way/objectos.way.AppNoteSinkTest.console03(AppNoteSinkTest.java:158)
+        \tat objectos.way/objectos.way.AppNoteSinkTest.console03(AppNoteSinkTest.java:153)
         2023-10-31 10:01:00.000 ERROR [main           ] objectos.way.AppNoteSinkTest             : throw2 java.lang.Throwable
         java.lang.Throwable
         \tat objectos.way/objectos.way.TestingStackTraces.throwable2(TestingStackTraces.java:33)
-        \tat objectos.way/objectos.way.AppNoteSinkTest.console03(AppNoteSinkTest.java:159)
+        \tat objectos.way/objectos.way.AppNoteSinkTest.console03(AppNoteSinkTest.java:154)
         2023-10-31 10:02:00.000 ERROR [main           ] objectos.way.AppNoteSinkTest             : throw3 java.lang.Throwable java.lang.Throwable
         java.lang.Throwable
         \tat objectos.way/objectos.way.TestingStackTraces.throwable3(TestingStackTraces.java:37)
-        \tat objectos.way/objectos.way.AppNoteSinkTest.console03(AppNoteSinkTest.java:160)
+        \tat objectos.way/objectos.way.AppNoteSinkTest.console03(AppNoteSinkTest.java:155)
         """
     );
   }
@@ -233,11 +228,10 @@ public class AppNoteSinkTest {
 
         """
         2023-10-31 10:00:00.000 WARN  [main           ] objectos.way.AppNoteSinkTest             : long1 1000
-        2023-10-31 10:01:00.000 ERROR [main           ] objectos.way.AppNoteSinkTest             : long2 2123 3456
-        2023-10-31 10:02:00.000 TRACE [main           ] objectos.way.AppNoteSinkTest             : ref0
-        2023-10-31 10:03:00.000 DEBUG [main           ] objectos.way.AppNoteSinkTest             : ref1 A
-        2023-10-31 10:04:00.000 INFO  [main           ] objectos.way.AppNoteSinkTest             : ref2 id 2024-10-11
-        2023-10-31 10:05:00.000 WARN  [main           ] objectos.way.AppNoteSinkTest             : ref3 FOO 2010-05-23 BAR
+        2023-10-31 10:01:00.000 TRACE [main           ] objectos.way.AppNoteSinkTest             : ref0
+        2023-10-31 10:02:00.000 DEBUG [main           ] objectos.way.AppNoteSinkTest             : ref1 A
+        2023-10-31 10:03:00.000 INFO  [main           ] objectos.way.AppNoteSinkTest             : ref2 id 2024-10-11
+        2023-10-31 10:04:00.000 WARN  [main           ] objectos.way.AppNoteSinkTest             : ref3 FOO 2010-05-23 BAR
         """
     );
   }
@@ -283,18 +277,16 @@ public class AppNoteSinkTest {
 
         """
         2023-10-31 10:00:00.000 WARN  [main           ] objectos.way.AppNoteSinkTest             : long1 1000
-        2023-10-31 10:01:00.000 ERROR [main           ] objectos.way.AppNoteSinkTest             : long2 2123 3456
-        2023-10-31 10:02:00.000 TRACE [main           ] objectos.way.AppNoteSinkTest             : ref0
-        2023-10-31 10:03:00.000 DEBUG [main           ] objectos.way.AppNoteSinkTest             : ref1 A
-        2023-10-31 10:04:00.000 INFO  [main           ] objectos.way.AppNoteSinkTest             : ref2 id 2024-10-11
-        2023-10-31 10:05:00.000 WARN  [main           ] objectos.way.AppNoteSinkTest             : ref3 FOO 2010-05-23 BAR
+        2023-10-31 10:01:00.000 TRACE [main           ] objectos.way.AppNoteSinkTest             : ref0
+        2023-10-31 10:02:00.000 DEBUG [main           ] objectos.way.AppNoteSinkTest             : ref1 A
+        2023-10-31 10:03:00.000 INFO  [main           ] objectos.way.AppNoteSinkTest             : ref2 id 2024-10-11
+        2023-10-31 10:04:00.000 WARN  [main           ] objectos.way.AppNoteSinkTest             : ref3 FOO 2010-05-23 BAR
         """
     );
   }
 
   private void sendAll(NoteSink sink) {
     sink.send(notes.long1, 1000L);
-    sink.send(notes.long2, 2123L, 3456L);
 
     sink.send(notes.ref0);
     sink.send(notes.ref1, "A");

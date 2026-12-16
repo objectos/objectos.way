@@ -32,9 +32,6 @@ import objectos.notes.Note1;
 import objectos.notes.Note2;
 import objectos.notes.Note3;
 import objectos.notes.NoteLong1;
-import objectos.notes.NoteLong1Ref1;
-import objectos.notes.NoteLong1Ref2;
-import objectos.notes.NoteLong2;
 import objectos.notes.NoteMarker;
 
 final class AppNoteSink implements App.NoteSink {
@@ -151,89 +148,6 @@ final class AppNoteSink implements App.NoteSink {
       length = format(note);
 
       formatLastValue(length, value);
-
-      flush();
-    } catch (IOException e) {
-      error(e);
-    } finally {
-      lock.unlock();
-    }
-  }
-
-  @Override
-  public final <T1> void send(NoteLong1Ref1<T1> note, long value1, T1 value2) {
-    if (note == null) {
-      return;
-    }
-
-    lock.lock();
-    try {
-      if (!test(note)) {
-        return;
-      }
-
-      int length;
-      length = format(note);
-
-      length = formatValue(length, value1);
-
-      formatLastValue(length, value2);
-
-      flush();
-    } catch (IOException e) {
-      error(e);
-    } finally {
-      lock.unlock();
-    }
-  }
-
-  @Override
-  public final <T1, T2> void send(NoteLong1Ref2<T1, T2> note, long value1, T1 value2, T2 value3) {
-    if (note == null) {
-      return;
-    }
-
-    lock.lock();
-    try {
-      if (!test(note)) {
-        return;
-      }
-
-      int length;
-      length = format(note);
-
-      length = formatValue(length, value1);
-
-      length = formatValue(length, value2);
-
-      formatLastValue(length, value3);
-
-      flush();
-    } catch (IOException e) {
-      error(e);
-    } finally {
-      lock.unlock();
-    }
-  }
-
-  @Override
-  public final void send(NoteLong2 note, long value1, long value2) {
-    if (note == null) {
-      return;
-    }
-
-    lock.lock();
-    try {
-      if (!test(note)) {
-        return;
-      }
-
-      int length;
-      length = format(note);
-
-      length = formatValue(length, value1);
-
-      formatLastValue(length, value2);
 
       flush();
     } catch (IOException e) {
