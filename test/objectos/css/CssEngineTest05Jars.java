@@ -18,7 +18,7 @@ package objectos.css;
 import static org.testng.Assert.assertEquals;
 
 import java.util.Set;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.way.Y;
 import org.slf4j.Logger;
 import org.testng.annotations.Test;
@@ -33,7 +33,7 @@ public class CssEngineTest05Jars {
     final Set<Class<?>> jars;
     jars = Set.of(Logger.class);
 
-    final Note.Sink noteSink;
+    final NoteSink noteSink;
     noteSink = Y.noteSink();
 
     final CssEngine.Jars scanner;

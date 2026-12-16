@@ -27,7 +27,7 @@ import objectos.http.media.Content;
 import objectos.http.media.ContentType;
 import objectos.internal.IOFunction;
 import objectos.lang.Throwables;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.way.Y;
 import objectos.y.BasicFileAttributesY;
 import objectos.y.PathY;
@@ -61,7 +61,7 @@ public class StaticFilesAttributesTest {
 
   }
 
-  private final Note.Sink noteSink = Y.noteSink();
+  private final NoteSink noteSink = Y.noteSink();
 
   private final Path path = PathY.nextFile();
 

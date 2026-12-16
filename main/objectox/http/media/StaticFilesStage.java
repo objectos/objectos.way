@@ -21,12 +21,12 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Set;
 import java.util.function.Function;
 import objectos.lang.Stage;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 
 public record StaticFilesStage(
     Set<Path> directories,
 
-    Note.Sink noteSink,
+    NoteSink noteSink,
 
     StaticFilesAttributes staticFilesAttributes,
 

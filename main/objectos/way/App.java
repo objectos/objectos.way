@@ -26,7 +26,10 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import objectos.lang.Key;
+import objectos.notes.Note1;
+import objectos.notes.Note2;
 import objectos.notes.Note;
+import objectos.notes.NoteMarker;
 
 /// The <strong>Objectos App</strong> main class.
 public final class App {
@@ -101,8 +104,8 @@ public final class App {
         App.NoteSink noteSink;
         noteSink = App.NoteSink.syserr();
 
-        Note.Ref1<String> note;
-        note = Note.Ref1.create(getClass(), "Invalid argument", Note.ERROR);
+        Note1<String> note;
+        note = Note1.create(getClass(), "Invalid argument", NoteMarker.ERROR);
 
         for (int idx = 0; idx < messagesSize; idx++) {
           String msg;
@@ -120,8 +123,8 @@ public final class App {
         App.NoteSink noteSink;
         noteSink = App.NoteSink.syserr();
 
-        Note.Ref2<String, Throwable> note;
-        note = Note.Ref2.create(getClass(), "Bootstrap failed [service]", Note.ERROR);
+        Note2<String, Throwable> note;
+        note = Note2.create(getClass(), "Bootstrap failed [service]", NoteMarker.ERROR);
 
         String service;
         service = e.getMessage();
@@ -136,8 +139,8 @@ public final class App {
         App.NoteSink noteSink;
         noteSink = App.NoteSink.syserr();
 
-        Note.Ref1<Throwable> note;
-        note = Note.Ref1.create(getClass(), "Bootstrap failed", Note.ERROR);
+        Note1<Throwable> note;
+        note = Note1.create(getClass(), "Bootstrap failed", NoteMarker.ERROR);
 
         noteSink.send(note, e);
 
@@ -312,7 +315,7 @@ public final class App {
   }
 
   /// Provides a note sink implementation for an Objectos Way application.
-  public sealed interface NoteSink extends Closeable, Note.Sink permits AppNoteSink {
+  public sealed interface NoteSink extends Closeable, objectos.notes.NoteSink permits AppNoteSink {
 
     /// Configures the creation of a note sink.
     sealed interface Options permits AppNoteSinkBuilder {
@@ -406,7 +409,7 @@ public final class App {
        * @param value
        *        a note sink instance
        */
-      void noteSink(Note.Sink value);
+      void noteSink(objectos.notes.NoteSink value);
 
     }
 
@@ -430,7 +433,7 @@ public final class App {
        * @return a note that informs of a object registration in this shutdown
        *         hook
        */
-      Note.Ref1<Object> registered();
+      Note1<Object> registered();
 
       /**
        * A note that informs that a specified resource was not registered.
@@ -438,7 +441,7 @@ public final class App {
        * @return a note that informs that a specified resource was not
        *         registered
        */
-      Note.Ref1<Object> ignored();
+      Note1<Object> ignored();
 
     }
 

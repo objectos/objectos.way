@@ -58,7 +58,10 @@ import java.util.function.Consumer;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import objectos.internal.Ascii;
-import objectos.notes.Note;
+import objectos.notes.Note1;
+import objectos.notes.Note2;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 
 final class CssEngine implements StyleSheet {
 
@@ -117,7 +120,7 @@ final class CssEngine implements StyleSheet {
     final Set<String> cssProperties;
     cssProperties = config.cssProperties;
 
-    final Note.Sink noteSink;
+    final NoteSink noteSink;
     noteSink = config.noteSink;
 
     final Map<String, Variant> variants;
@@ -2256,13 +2259,13 @@ final class CssEngine implements StyleSheet {
 
   static final class Configuring implements StyleSheet.Options {
 
-    private final Note.Ref2<Decl, Decl> $replaced = Note.Ref2.create(getClass(), "REP", Note.INFO);
+    private final Note2<Decl, Decl> $replaced = Note2.create(getClass(), "REP", NoteMarker.INFO);
 
     private final List<Block> components = new ArrayList<>();
 
     private final CssParser cssParser = new CssParser();
 
-    private Note.Sink noteSink = Note.NoOpSink.create();
+    private NoteSink noteSink = NoteSink.NoOp.create();
 
     private Set<String> scanClasses = Set.of();
 
@@ -2348,7 +2351,7 @@ final class CssEngine implements StyleSheet {
     }
 
     @Override
-    public final void noteSink(Note.Sink value) {
+    public final void noteSink(NoteSink value) {
       noteSink = Objects.requireNonNull(value, "value == null");
     }
 
@@ -2979,7 +2982,7 @@ final class CssEngine implements StyleSheet {
 
       Map<String, Keyframes> keyframes,
 
-      Note.Sink noteSink,
+      NoteSink noteSink,
 
       Properties properties,
 
@@ -3011,16 +3014,16 @@ final class CssEngine implements StyleSheet {
 
   static final class Classes {
 
-    final Note.Ref1<String> $classNotFound = Note.Ref1.create(getClass(), "CNF", Note.WARN);
-    final Note.Ref2<String, IOException> $classIoError = Note.Ref2.create(getClass(), "CIX", Note.WARN);
+    final Note1<String> $classNotFound = Note1.create(getClass(), "CNF", NoteMarker.WARN);
+    final Note2<String, IOException> $classIoError = Note2.create(getClass(), "CIX", NoteMarker.WARN);
 
     final ClassFiles classFiles;
 
     final Set<String> classes;
 
-    final Note.Sink noteSink;
+    final NoteSink noteSink;
 
-    Classes(ClassFiles classFiles, Set<String> classes, Note.Sink noteSink) {
+    Classes(ClassFiles classFiles, Set<String> classes, NoteSink noteSink) {
       this.classFiles = classFiles;
 
       this.classes = classes;
@@ -3085,16 +3088,16 @@ final class CssEngine implements StyleSheet {
 
   static final class Dirs implements FileVisitor<Path> {
 
-    final Note.Ref2<Path, IOException> $directoryDirError = Note.Ref2.create(getClass(), "DDE", Note.WARN);
-    final Note.Ref2<Path, IOException> $directoryFileError = Note.Ref2.create(getClass(), "DFE", Note.WARN);
+    final Note2<Path, IOException> $directoryDirError = Note2.create(getClass(), "DDE", NoteMarker.WARN);
+    final Note2<Path, IOException> $directoryFileError = Note2.create(getClass(), "DFE", NoteMarker.WARN);
 
     final ClassFiles classFiles;
 
     final Set<Path> dirs;
 
-    final Note.Sink noteSink;
+    final NoteSink noteSink;
 
-    Dirs(ClassFiles classFiles, Set<Path> dirs, Note.Sink noteSink) {
+    Dirs(ClassFiles classFiles, Set<Path> dirs, NoteSink noteSink) {
       this.classFiles = classFiles;
 
       this.dirs = dirs;
@@ -3167,16 +3170,16 @@ final class CssEngine implements StyleSheet {
 
   static final class Jars {
 
-    final Note.Ref2<Class<?>, Throwable> $jarFileException = Note.Ref2.create(getClass(), "JER", Note.WARN);
-    final Note.Ref2<Class<?>, String> $jarFileNull = Note.Ref2.create(getClass(), "JNV", Note.WARN);
+    final Note2<Class<?>, Throwable> $jarFileException = Note2.create(getClass(), "JER", NoteMarker.WARN);
+    final Note2<Class<?>, String> $jarFileNull = Note2.create(getClass(), "JNV", NoteMarker.WARN);
 
     final ClassFiles classFiles;
 
     final Set<Class<?>> jars;
 
-    final Note.Sink noteSink;
+    final NoteSink noteSink;
 
-    Jars(ClassFiles classFiles, Set<Class<?>> jars, Note.Sink noteSink) {
+    Jars(ClassFiles classFiles, Set<Class<?>> jars, NoteSink noteSink) {
       this.classFiles = classFiles;
 
       this.jars = jars;
@@ -3294,11 +3297,11 @@ final class CssEngine implements StyleSheet {
 
   static final class Scanner implements ClassFiles {
 
-    final Note.Sink noteSink;
+    final NoteSink noteSink;
 
     final Strings strings;
 
-    Scanner(Note.Sink noteSink, Strings strings) {
+    Scanner(NoteSink noteSink, Strings strings) {
       this.noteSink = noteSink;
 
       this.strings = strings;
@@ -3824,7 +3827,7 @@ final class CssEngine implements StyleSheet {
     private final Set<String> distinct = new HashSet<>();
 
     @SuppressWarnings("unused")
-    private final Note.Sink noteSink;
+    private final NoteSink noteSink;
 
     private final List<Variant> parsedVars = new ArrayList<>();
 
@@ -3836,7 +3839,7 @@ final class CssEngine implements StyleSheet {
 
     private final Map<String, Variant> variants;
 
-    Proc(Set<String> cssProperties, Note.Sink noteSink, Map<String, Variant> variants) {
+    Proc(Set<String> cssProperties, NoteSink noteSink, Map<String, Variant> variants) {
       this.cssProperties = cssProperties;
 
       this.noteSink = noteSink;

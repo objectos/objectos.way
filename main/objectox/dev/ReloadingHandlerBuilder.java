@@ -33,7 +33,7 @@ import java.util.function.Predicate;
 import objectos.dev.ReloadingFunction;
 import objectos.dev.ReloadingHandlerOptions;
 import objectos.internal.NoOpSinkSingleton;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 
 public final class ReloadingHandlerBuilder implements ReloadingHandlerOptions {
 
@@ -43,7 +43,7 @@ public final class ReloadingHandlerBuilder implements ReloadingHandlerOptions {
 
   private Set<Path> directories = Set.of();
 
-  private Note.Sink noteSink = NoOpSinkSingleton.INSTANCE;
+  private NoteSink noteSink = NoOpSinkSingleton.INSTANCE;
 
   private ReloadingFunction reloadingFunction;
 
@@ -138,7 +138,7 @@ public final class ReloadingHandlerBuilder implements ReloadingHandlerOptions {
   }
 
   @Override
-  public final void noteSink(Note.Sink value) {
+  public final void noteSink(NoteSink value) {
     noteSink = Objects.requireNonNull(value, "value == null");
   }
 

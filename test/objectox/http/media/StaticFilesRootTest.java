@@ -19,7 +19,7 @@ import static org.testng.Assert.assertEquals;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.way.Y;
 import objectos.y.PathY;
 import org.testng.annotations.Test;
@@ -29,7 +29,7 @@ public class StaticFilesRootTest {
 
   private final Path directory = PathY.nextDir();
 
-  private final Note.Sink noteSink = Y.noteSink();
+  private final NoteSink noteSink = Y.noteSink();
 
   @Test(description = "root is resolvable")
   public void resolve01() throws IOException {

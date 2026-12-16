@@ -26,7 +26,19 @@ import java.time.format.DateTimeFormatter;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Predicate;
+import objectos.notes.Note0;
+import objectos.notes.Note1;
+import objectos.notes.Note2;
+import objectos.notes.Note3;
 import objectos.notes.Note;
+import objectos.notes.NoteInt1;
+import objectos.notes.NoteInt2;
+import objectos.notes.NoteInt3;
+import objectos.notes.NoteLong1;
+import objectos.notes.NoteLong1Ref1;
+import objectos.notes.NoteLong1Ref2;
+import objectos.notes.NoteLong2;
+import objectos.notes.NoteMarker;
 
 final class AppNoteSink implements App.NoteSink {
 
@@ -127,7 +139,7 @@ final class AppNoteSink implements App.NoteSink {
   }
 
   @Override
-  public final void send(Note.Int1 note, int value) {
+  public final void send(NoteInt1 note, int value) {
     if (note == null) {
       return;
     }
@@ -152,7 +164,7 @@ final class AppNoteSink implements App.NoteSink {
   }
 
   @Override
-  public final void send(Note.Int2 note, int value1, int value2) {
+  public final void send(NoteInt2 note, int value1, int value2) {
     if (note == null) {
       return;
     }
@@ -179,7 +191,7 @@ final class AppNoteSink implements App.NoteSink {
   }
 
   @Override
-  public final void send(Note.Int3 note, int value1, int value2, int value3) {
+  public final void send(NoteInt3 note, int value1, int value2, int value3) {
     if (note == null) {
       return;
     }
@@ -208,7 +220,7 @@ final class AppNoteSink implements App.NoteSink {
   }
 
   @Override
-  public final void send(Note.Long1 note, long value) {
+  public final void send(NoteLong1 note, long value) {
     if (note == null) {
       return;
     }
@@ -233,7 +245,7 @@ final class AppNoteSink implements App.NoteSink {
   }
 
   @Override
-  public final <T1> void send(Note.Long1Ref1<T1> note, long value1, T1 value2) {
+  public final <T1> void send(NoteLong1Ref1<T1> note, long value1, T1 value2) {
     if (note == null) {
       return;
     }
@@ -260,7 +272,7 @@ final class AppNoteSink implements App.NoteSink {
   }
 
   @Override
-  public final <T1, T2> void send(Note.Long1Ref2<T1, T2> note, long value1, T1 value2, T2 value3) {
+  public final <T1, T2> void send(NoteLong1Ref2<T1, T2> note, long value1, T1 value2, T2 value3) {
     if (note == null) {
       return;
     }
@@ -289,7 +301,7 @@ final class AppNoteSink implements App.NoteSink {
   }
 
   @Override
-  public final void send(Note.Long2 note, long value1, long value2) {
+  public final void send(NoteLong2 note, long value1, long value2) {
     if (note == null) {
       return;
     }
@@ -316,7 +328,7 @@ final class AppNoteSink implements App.NoteSink {
   }
 
   @Override
-  public final void send(Note.Ref0 note) {
+  public final void send(Note0 note) {
     if (note == null) {
       return;
     }
@@ -340,7 +352,7 @@ final class AppNoteSink implements App.NoteSink {
   }
 
   @Override
-  public final <T1> void send(Note.Ref1<T1> note, T1 value) {
+  public final <T1> void send(Note1<T1> note, T1 value) {
     if (note == null) {
       return;
     }
@@ -365,7 +377,7 @@ final class AppNoteSink implements App.NoteSink {
   }
 
   @Override
-  public final <T1, T2> void send(Note.Ref2<T1, T2> note, T1 value1, T2 value2) {
+  public final <T1, T2> void send(Note2<T1, T2> note, T1 value1, T2 value2) {
     if (note == null) {
       return;
     }
@@ -392,7 +404,7 @@ final class AppNoteSink implements App.NoteSink {
   }
 
   @Override
-  public final <T1, T2, T3> void send(Note.Ref3<T1, T2, T3> note, T1 value1, T2 value2, T3 value3) {
+  public final <T1, T2, T3> void send(Note3<T1, T2, T3> note, T1 value1, T2 value2, T3 value3) {
     if (note == null) {
       return;
     }
@@ -420,7 +432,7 @@ final class AppNoteSink implements App.NoteSink {
     }
   }
 
-  public final void log(String name, Note.Marker level, String message) {
+  public final void log(String name, NoteMarker level, String message) {
     if (level == null) {
       return;
     }
@@ -445,7 +457,7 @@ final class AppNoteSink implements App.NoteSink {
     }
   }
 
-  public final void log(String name, Note.Marker level, String message, Throwable t) {
+  public final void log(String name, NoteMarker level, String message, Throwable t) {
     if (level == null) {
       return;
     }
@@ -492,7 +504,7 @@ final class AppNoteSink implements App.NoteSink {
     );
   }
 
-  private int format(Note.Marker marker, String source, String key) throws IOException {
+  private int format(NoteMarker marker, String source, String key) throws IOException {
     final LocalDateTime date;
     date = LocalDateTime.now(clock);
 

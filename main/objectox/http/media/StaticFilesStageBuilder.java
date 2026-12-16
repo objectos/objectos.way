@@ -27,7 +27,7 @@ import java.util.function.Function;
 import objectos.http.StaticFilesOptions;
 import objectos.internal.IOFunction;
 import objectos.internal.NoOpSinkSingleton;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 
 public final class StaticFilesStageBuilder implements StaticFilesOptions {
 
@@ -39,7 +39,7 @@ public final class StaticFilesStageBuilder implements StaticFilesOptions {
 
   private long etagMask = ThreadLocalRandom.current().nextLong();
 
-  private final Note.Sink noteSink = NoOpSinkSingleton.INSTANCE;
+  private final NoteSink noteSink = NoOpSinkSingleton.INSTANCE;
 
   private final StaticFilesTypesBuilder typesBuilder = new StaticFilesTypesBuilder("application/octet-stream");
 

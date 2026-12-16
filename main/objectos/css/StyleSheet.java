@@ -22,7 +22,7 @@ import objectos.http.media.Content;
 import objectos.http.media.ContentProvider;
 import objectos.http.media.ContentType;
 import objectos.lang.BinaryObject;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 
 /// A style sheet whose content is generated on demand by scanning Java class
 /// files for CSS utilities.
@@ -40,7 +40,7 @@ public sealed interface StyleSheet extends BinaryObject, ContentProvider permits
     /// Uses the specified note sink during generation.
     ///
     /// @param value the note sink to use
-    void noteSink(Note.Sink value);
+    void noteSink(NoteSink value);
 
     /// Scans the specified directory recursively for
     /// [`Source`][CssSource] annotated Java class files during the CSS

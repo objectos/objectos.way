@@ -17,14 +17,14 @@ package objectos.way;
 
 import java.util.Objects;
 import objectos.internal.NoOpSinkSingleton;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 
 final class AppShutdownHookBuilder implements App.ShutdownHook.Options {
 
-  Note.Sink noteSink = NoOpSinkSingleton.INSTANCE;
+  NoteSink noteSink = NoOpSinkSingleton.INSTANCE;
 
   @Override
-  public final void noteSink(Note.Sink value) {
+  public final void noteSink(NoteSink value) {
     noteSink = Objects.requireNonNull(value, "value == null");
   }
 

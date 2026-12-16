@@ -20,7 +20,7 @@ import java.sql.SQLException;
 import java.time.Clock;
 import java.util.function.Consumer;
 import javax.sql.DataSource;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 
 final class SqlDatabase implements Sql.Database {
 
@@ -30,9 +30,9 @@ final class SqlDatabase implements Sql.Database {
 
   private final SqlDialect dialect;
 
-  private final Note.Sink noteSink;
+  private final NoteSink noteSink;
 
-  SqlDatabase(Clock clock, Note.Sink noteSink, DataSource dataSource, SqlDialect dialect) {
+  SqlDatabase(Clock clock, NoteSink noteSink, DataSource dataSource, SqlDialect dialect) {
     this.clock = clock;
 
     this.noteSink = noteSink;

@@ -15,13 +15,13 @@
  */
 package objectos.way.www;
 
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.way.App;
 import objectos.way.Web;
 
 @App.DoNotReload
 public record Injector(
     Stage stage,
-    Note.Sink noteSink,
+    NoteSink noteSink,
     Web.Resources webResources
 ) {}

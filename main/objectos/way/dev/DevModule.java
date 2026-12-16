@@ -25,7 +25,7 @@ import objectos.http.Routing;
 import objectos.http.StaticFile;
 import objectos.http.media.Content;
 import objectos.http.media.ContentType;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.script.JsLibrary;
 import objectos.way.App;
 
@@ -64,8 +64,8 @@ public final class DevModule {
 
   private Result styles(Request http) {
     return StyleSheet.create(opts -> {
-      final Note.Sink noteSink;
-      noteSink = injector.getInstance(Note.Sink.class);
+      final NoteSink noteSink;
+      noteSink = injector.getInstance(NoteSink.class);
 
       opts.noteSink(noteSink);
 

@@ -24,7 +24,7 @@ import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Function;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.way.Y;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -111,7 +111,7 @@ public class CssEngineTest06Scanner {
       final byte[] bytes;
       bytes = Files.readAllBytes(classFile);
 
-      final Note.Sink noteSink;
+      final NoteSink noteSink;
       noteSink = Y.noteSink();
 
       final Set<String> strings;

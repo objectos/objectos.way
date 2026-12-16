@@ -18,7 +18,7 @@ package objectos.http;
 import java.time.Clock;
 import java.util.function.Consumer;
 import objectos.lang.Stage;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectox.http.srv.ServerLoopBuilder;
 
 /// Configures the creation of an HTTP server.
@@ -55,7 +55,7 @@ public sealed interface ServerOptions permits ServerLoopBuilder {
   /// Sets the note sink to the specified value.
   ///
   /// @param value a note sink instance
-  void noteSink(Note.Sink value);
+  void noteSink(NoteSink value);
 
   /// Sets the server's port to the specified value.
   ///

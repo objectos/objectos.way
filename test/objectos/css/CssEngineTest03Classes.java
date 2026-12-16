@@ -19,7 +19,7 @@ import static org.testng.Assert.assertEquals;
 
 import java.util.Set;
 import java.util.stream.Collectors;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.way.Y;
 import org.testng.annotations.Test;
 
@@ -59,7 +59,7 @@ public class CssEngineTest03Classes {
     final Set<String> names;
     names = classes.stream().map(Class::getName).collect(Collectors.toSet());
 
-    final Note.Sink noteSink;
+    final NoteSink noteSink;
     noteSink = Y.noteSink();
 
     final CssEngine.Classes scanner;

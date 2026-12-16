@@ -23,7 +23,9 @@ import objectos.http.RequestMethod;
 import objectos.http.Status;
 import objectos.http.media.Content;
 import objectos.http.media.ContentType;
-import objectos.notes.Note;
+import objectos.notes.Note1;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 import objectox.http.HttpClientException;
 import objectox.http.HttpServerException;
 import objectox.http.RequestMethodEnum;
@@ -36,11 +38,11 @@ import objectox.http.resp.ResponseSender;
 
 final class ServerTaskLoop {
 
-  private static final Note.Ref1<Throwable> THROW = Note.Ref1.create(ServerTaskLoop.class, "THR", Note.ERROR);
+  private static final Note1<Throwable> THROW = Note1.create(ServerTaskLoop.class, "THR", NoteMarker.ERROR);
 
   private final HostMap hostMap;
 
-  private final Note.Sink noteSink;
+  private final NoteSink noteSink;
 
   private final RequestParser requestParser;
 
@@ -48,7 +50,7 @@ final class ServerTaskLoop {
 
   private boolean stop;
 
-  ServerTaskLoop(HostMap hostMap, Note.Sink noteSink, RequestParser requestParser, ResponseSender responseSender) {
+  ServerTaskLoop(HostMap hostMap, NoteSink noteSink, RequestParser requestParser, ResponseSender responseSender) {
     this.hostMap = hostMap;
 
     this.noteSink = noteSink;

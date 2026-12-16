@@ -24,52 +24,62 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalDate;
-import objectos.notes.Note;
+import objectos.notes.Note0;
+import objectos.notes.Note1;
+import objectos.notes.Note2;
+import objectos.notes.Note3;
+import objectos.notes.NoteInt1;
+import objectos.notes.NoteInt2;
+import objectos.notes.NoteInt3;
+import objectos.notes.NoteLong1;
+import objectos.notes.NoteLong2;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 import org.testng.annotations.Test;
 
 public class AppNoteSinkTest {
 
   record Notes(
-      Note.Int1 int1,
-      Note.Int2 int2,
-      Note.Int3 int3,
+      NoteInt1 int1,
+      NoteInt2 int2,
+      NoteInt3 int3,
 
-      Note.Long1 long1,
-      Note.Long2 long2,
+      NoteLong1 long1,
+      NoteLong2 long2,
 
-      Note.Ref0 ref0,
-      Note.Ref1<String> ref1,
-      Note.Ref2<String, LocalDate> ref2,
-      Note.Ref3<String, LocalDate, String> ref3,
+      Note0 ref0,
+      Note1<String> ref1,
+      Note2<String, LocalDate> ref2,
+      Note3<String, LocalDate, String> ref3,
 
-      Note.Ref3<Object, Object, Object> emptyKey,
+      Note3<Object, Object, Object> emptyKey,
 
-      Note.Ref1<Throwable> throw1,
-      Note.Ref2<Throwable, Throwable> throw2,
-      Note.Ref3<Throwable, Throwable, Throwable> throw3
+      Note1<Throwable> throw1,
+      Note2<Throwable, Throwable> throw2,
+      Note3<Throwable, Throwable, Throwable> throw3
   ) {
     static Notes create() {
       Class<?> s;
       s = AppNoteSinkTest.class;
 
       return new Notes(
-          Note.Int1.create(s, "int1", Note.TRACE),
-          Note.Int2.create(s, "int2", Note.DEBUG),
-          Note.Int3.create(s, "int3", Note.INFO),
+          NoteInt1.create(s, "int1", NoteMarker.TRACE),
+          NoteInt2.create(s, "int2", NoteMarker.DEBUG),
+          NoteInt3.create(s, "int3", NoteMarker.INFO),
 
-          Note.Long1.create(s, "long1", Note.WARN),
-          Note.Long2.create(s, "long2", Note.ERROR),
+          NoteLong1.create(s, "long1", NoteMarker.WARN),
+          NoteLong2.create(s, "long2", NoteMarker.ERROR),
 
-          Note.Ref0.create(s, "ref0", Note.TRACE),
-          Note.Ref1.create(s, "ref1", Note.DEBUG),
-          Note.Ref2.create(s, "ref2", Note.INFO),
-          Note.Ref3.create(s, "ref3", Note.WARN),
+          Note0.create(s, "ref0", NoteMarker.TRACE),
+          Note1.create(s, "ref1", NoteMarker.DEBUG),
+          Note2.create(s, "ref2", NoteMarker.INFO),
+          Note3.create(s, "ref3", NoteMarker.WARN),
 
-          Note.Ref3.create(s, "", Note.INFO),
+          Note3.create(s, "", NoteMarker.INFO),
 
-          Note.Ref1.create(s, "throw1", Note.ERROR),
-          Note.Ref2.create(s, "throw2", Note.ERROR),
-          Note.Ref3.create(s, "throw3", Note.ERROR)
+          Note1.create(s, "throw1", NoteMarker.ERROR),
+          Note2.create(s, "throw2", NoteMarker.ERROR),
+          Note3.create(s, "throw3", NoteMarker.ERROR)
       );
     }
   }
@@ -124,7 +134,7 @@ public class AppNoteSinkTest {
     noteSink = App.NoteSink.ofAppendable(stream, config -> {
       config.clock(new IncrementingClock(2023, 10, 31));
 
-      config.filter(note -> note.hasAny(Note.INFO, Note.WARN, Note.ERROR));
+      config.filter(note -> note.hasAny(NoteMarker.INFO, NoteMarker.WARN, NoteMarker.ERROR));
     });
 
     sendAll(noteSink);
@@ -303,7 +313,7 @@ public class AppNoteSinkTest {
     );
   }
 
-  private void sendAll(Note.Sink sink) {
+  private void sendAll(NoteSink sink) {
     sink.send(notes.int1, 1001);
     sink.send(notes.int2, 2002, 3003);
     sink.send(notes.int3, 4000, 5000, 6000);

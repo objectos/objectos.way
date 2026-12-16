@@ -28,7 +28,7 @@ import javax.tools.JavaFileObject;
 import javax.tools.StandardJavaFileManager;
 import javax.tools.StandardLocation;
 import javax.tools.ToolProvider;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.way.Y;
 import objectos.y.PathY;
 
@@ -40,7 +40,7 @@ public final class ReloadingClassLoaderY {
 
   public String className = "objectox.dev.ReloadingClassLoaderSub";
 
-  public Note.Sink noteSink = Y.noteSink();
+  public NoteSink noteSink = Y.noteSink();
 
   public ClassLoader parentLoader = ClassLoader.getSystemClassLoader();
 

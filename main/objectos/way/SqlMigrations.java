@@ -23,14 +23,14 @@ import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 
 final class SqlMigrations implements Sql.Migrations {
 
   private final Clock clock;
 
   @SuppressWarnings("unused")
-  private final Note.Sink noteSink;
+  private final NoteSink noteSink;
 
   private final SqlDialect dialect;
 
@@ -40,7 +40,7 @@ final class SqlMigrations implements Sql.Migrations {
 
   private int rank = 1;
 
-  SqlMigrations(Clock clock, Note.Sink noteSink, SqlDialect dialect, Connection connection) {
+  SqlMigrations(Clock clock, NoteSink noteSink, SqlDialect dialect, Connection connection) {
     this.clock = clock;
 
     this.noteSink = noteSink;

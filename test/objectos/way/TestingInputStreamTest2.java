@@ -25,15 +25,18 @@ import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.concurrent.TimeUnit;
-import objectos.notes.Note;
+import objectos.notes.Note1;
+import objectos.notes.Note2;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 
 public class TestingInputStreamTest2 {
-  private static final Note.Ref1<String> MSG = Note.Ref1.create(TestingInputStreamTest2.class, "Message", Note.INFO);
+  private static final Note1<String> MSG = Note1.create(TestingInputStreamTest2.class, "Message", NoteMarker.INFO);
 
-  private static final Note.Ref2<String, IOException> IO_ERROR = Note.Ref2.create(TestingInputStreamTest2.class, "I/O error", Note.ERROR);
+  private static final Note2<String, IOException> IO_ERROR = Note2.create(TestingInputStreamTest2.class, "I/O error", NoteMarker.ERROR);
 
   public static void main(String[] args) {
-    Note.Sink noteSink = Y.noteSink();
+    NoteSink noteSink = Y.noteSink();
 
     App.ShutdownHook shutdownHook;
     shutdownHook = App.ShutdownHook.create(config -> config.noteSink(noteSink));
@@ -93,11 +96,11 @@ public class TestingInputStreamTest2 {
 
   private static class Server extends Thread {
 
-    private final Note.Sink noteSink;
+    private final NoteSink noteSink;
 
     private final ServerSocket serverSocket;
 
-    public Server(Note.Sink noteSink, ServerSocket serverSocket) {
+    public Server(NoteSink noteSink, ServerSocket serverSocket) {
       this.noteSink = noteSink;
 
       this.serverSocket = serverSocket;

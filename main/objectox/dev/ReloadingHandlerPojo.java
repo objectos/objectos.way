@@ -22,12 +22,14 @@ import objectos.dev.ReloadingHandler;
 import objectos.http.Handler;
 import objectos.http.Request;
 import objectos.http.Result;
-import objectos.notes.Note;
+import objectos.notes.Note1;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 import objectox.http.handler.HandlerNoop;
 
 public final class ReloadingHandlerPojo implements ReloadingHandler {
 
-  private static final Note.Ref1<Throwable> THROW = Note.Ref1.create(ReloadingHandlerPojo.class, "THR", Note.ERROR);
+  private static final Note1<Throwable> THROW = Note1.create(ReloadingHandlerPojo.class, "THR", NoteMarker.ERROR);
 
   private final Predicate<? super String> binaryNameFilter;
 
@@ -35,7 +37,7 @@ public final class ReloadingHandlerPojo implements ReloadingHandler {
 
   private volatile Handler handler;
 
-  private final Note.Sink noteSink;
+  private final NoteSink noteSink;
 
   private final ReloadingFunction reloadingFunction;
 
@@ -48,7 +50,7 @@ public final class ReloadingHandlerPojo implements ReloadingHandler {
 
       Predicate<? super byte[]> classFileFilter,
 
-      Note.Sink noteSink,
+      NoteSink noteSink,
 
       ReloadingFunction reloadingFunction,
 

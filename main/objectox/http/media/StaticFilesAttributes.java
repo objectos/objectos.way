@@ -27,17 +27,19 @@ import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import objectos.internal.IOFunction;
 import objectos.lang.BinaryObject;
-import objectos.notes.Note;
+import objectos.notes.Note1;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 
 final class StaticFilesAttributes {
 
-  private static final Note.Ref1<Throwable> THROW = Note.Ref1.create(StaticFilesAttributes.class, "THR", Note.ERROR);
+  private static final Note1<Throwable> THROW = Note1.create(StaticFilesAttributes.class, "THR", NoteMarker.ERROR);
 
-  private final Note.Sink noteSink;
+  private final NoteSink noteSink;
 
   private final IOFunction<Path, BasicFileAttributes> reader;
 
-  StaticFilesAttributes(Note.Sink noteSink, IOFunction<Path, BasicFileAttributes> reader) {
+  StaticFilesAttributes(NoteSink noteSink, IOFunction<Path, BasicFileAttributes> reader) {
     this.noteSink = noteSink;
 
     this.reader = reader;

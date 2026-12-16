@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import objectos.css.CssEngine.Variant;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.way.Y;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -161,7 +161,7 @@ public class CssEngineTest09Proc {
     final Set<String> cssProperties;
     cssProperties = CssProps.get();
 
-    final Note.Sink noteSink;
+    final NoteSink noteSink;
     noteSink = Y.noteSink();
 
     final Map<String, Variant> mutable;

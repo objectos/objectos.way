@@ -25,7 +25,7 @@ import objectos.http.RequestBodyOptions;
 import objectos.http.ServerOptions;
 import objectos.internal.NoOpSinkSingleton;
 import objectos.lang.Stage;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectox.http.host.HostGlobals;
 import objectox.http.host.HostMapBuilder;
 import objectox.http.req.RequestBodyConfig;
@@ -41,7 +41,7 @@ public final class ServerLoopBuilder
 
   private final HostMapBuilder hostMapBuilder = new HostMapBuilder();
 
-  private Note.Sink noteSink = NoOpSinkSingleton.INSTANCE;
+  private NoteSink noteSink = NoOpSinkSingleton.INSTANCE;
 
   private RequestBodyConfig requestBodyConfig;
 
@@ -72,7 +72,7 @@ public final class ServerLoopBuilder
   }
 
   @Override
-  public final void noteSink(Note.Sink value) {
+  public final void noteSink(NoteSink value) {
     noteSink = Objects.requireNonNull(value, "value == null");
   }
 

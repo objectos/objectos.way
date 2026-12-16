@@ -25,14 +25,14 @@ import java.nio.file.Path;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.way.Y;
 import objectos.y.PathY;
 import org.testng.annotations.Test;
 
 public class StaticFilesRootBuilderTest {
 
-  private final Note.Sink noteSink = Y.noteSink();
+  private final NoteSink noteSink = Y.noteSink();
 
   @Test
   public void create01() throws IOException {

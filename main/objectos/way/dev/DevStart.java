@@ -21,7 +21,10 @@ import objectos.dev.ReloadingFunction;
 import objectos.dev.ReloadingHandler;
 import objectos.http.Handler;
 import objectos.http.Server;
-import objectos.notes.Note;
+import objectos.notes.Note0;
+import objectos.notes.NoteLong1;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 import objectos.way.App;
 
 /// This class is not part of the Objectos Way JAR file. It is placed in the
@@ -45,8 +48,8 @@ public final class DevStart extends App.Bootstrap {
     final App.Injector injector;
     injector = App.Injector.create(this::injector);
 
-    final Note.Sink noteSink;
-    noteSink = injector.getInstance(Note.Sink.class);
+    final NoteSink noteSink;
+    noteSink = injector.getInstance(NoteSink.class);
 
     final App.ShutdownHook shutdownHook;
     shutdownHook = injector.getInstance(App.ShutdownHook.class);
@@ -82,8 +85,8 @@ public final class DevStart extends App.Bootstrap {
     }
 
     // bootstrap end event
-    final Note.Long1 totalTimeNote;
-    totalTimeNote = Note.Long1.create(getClass(), "BT1", Note.INFO);
+    final NoteLong1 totalTimeNote;
+    totalTimeNote = NoteLong1.create(getClass(), "BT1", NoteMarker.INFO);
 
     final long totalTime;
     totalTime = System.currentTimeMillis() - startTime;
@@ -92,8 +95,8 @@ public final class DevStart extends App.Bootstrap {
   }
 
   private void injector(App.Injector.Options ctx) {
-    // Note.Sink
-    final Note.Sink noteSink;
+    // NoteSink
+    final NoteSink noteSink;
     noteSink = App.NoteSink.ofAppendable(System.out, opts -> {
       opts.filter(note -> {
         final String source;
@@ -103,15 +106,15 @@ public final class DevStart extends App.Bootstrap {
           return true;
         }
 
-        return note.hasAny(Note.ERROR, Note.WARN, Note.INFO);
+        return note.hasAny(NoteMarker.ERROR, NoteMarker.WARN, NoteMarker.INFO);
       });
     });
 
-    ctx.putInstance(Note.Sink.class, noteSink);
+    ctx.putInstance(NoteSink.class, noteSink);
 
     // bootstrap start event
-    final Note.Ref0 startNote;
-    startNote = Note.Ref0.create(getClass(), "BT0", Note.INFO);
+    final Note0 startNote;
+    startNote = Note0.create(getClass(), "BT0", NoteMarker.INFO);
 
     noteSink.send(startNote);
 
@@ -153,8 +156,8 @@ public final class DevStart extends App.Bootstrap {
       return ReloadingHandler.create(opts -> {
         opts.moduleOf(DevStart.class);
 
-        final Note.Sink noteSink;
-        noteSink = injector.getInstance(Note.Sink.class);
+        final NoteSink noteSink;
+        noteSink = injector.getInstance(NoteSink.class);
 
         opts.noteSink(noteSink);
 

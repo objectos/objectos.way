@@ -21,13 +21,15 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.function.Predicate;
-import objectos.notes.Note;
+import objectos.notes.Note1;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 
 final class ReloadingClassLoader extends ClassLoader {
 
-  private static final Note.Ref1<Class<?>> LOADED = Note.Ref1.create(ReloadingClassLoader.class, "REL", Note.TRACE);
+  private static final Note1<Class<?>> LOADED = Note1.create(ReloadingClassLoader.class, "REL", NoteMarker.TRACE);
 
-  private static final Note.Ref1<String> SKIPPED = Note.Ref1.create(ReloadingClassLoader.class, "SKI", Note.DEBUG);
+  private static final Note1<String> SKIPPED = Note1.create(ReloadingClassLoader.class, "SKI", NoteMarker.DEBUG);
 
   private final Predicate<? super String> binaryNameFilter;
 
@@ -35,7 +37,7 @@ final class ReloadingClassLoader extends ClassLoader {
 
   private final Path moduleLocation;
 
-  private final Note.Sink noteSink;
+  private final NoteSink noteSink;
 
   private final ClassLoader parentLoader;
 
@@ -46,7 +48,7 @@ final class ReloadingClassLoader extends ClassLoader {
 
       Path moduleLocation,
 
-      Note.Sink noteSink,
+      NoteSink noteSink,
 
       ClassLoader parentLoader
   ) {

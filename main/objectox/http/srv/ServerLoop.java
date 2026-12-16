@@ -22,28 +22,31 @@ import java.net.Socket;
 import java.time.Clock;
 import java.util.concurrent.ThreadFactory;
 import objectos.http.Server;
-import objectos.notes.Note;
+import objectos.notes.Note0;
+import objectos.notes.Note1;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 import objectox.http.host.HostMap;
 import objectox.http.req.RequestBodyConfig;
 import objectox.http.resp.ResponseDate;
 
 public final class ServerLoop extends Thread implements Server {
 
-  private static final Note.Ref0 STARTED;
-  private static final Note.Ref0 STOPPED;
+  private static final Note0 STARTED;
+  private static final Note0 STOPPED;
 
-  private static final Note.Ref1<Socket> ACCEPTED;
-  private static final Note.Ref1<Throwable> THROW;
+  private static final Note1<Socket> ACCEPTED;
+  private static final Note1<Throwable> THROW;
 
   static {
     final Class<?> s;
     s = Server.class;
 
-    STARTED = Note.Ref0.create(s, "STA", Note.INFO);
-    STOPPED = Note.Ref0.create(s, "STO", Note.INFO);
+    STARTED = Note0.create(s, "STA", NoteMarker.INFO);
+    STOPPED = Note0.create(s, "STO", NoteMarker.INFO);
 
-    ACCEPTED = Note.Ref1.create(s, "ACC", Note.TRACE);
-    THROW = Note.Ref1.create(s, "THR", Note.ERROR);
+    ACCEPTED = Note1.create(s, "ACC", NoteMarker.TRACE);
+    THROW = Note1.create(s, "THR", NoteMarker.ERROR);
   }
 
   final int bufferSize;
@@ -52,7 +55,7 @@ public final class ServerLoop extends Thread implements Server {
 
   private final HostMap hostMap;
 
-  private final Note.Sink noteSink;
+  private final NoteSink noteSink;
 
   final RequestBodyConfig requestBodyConfig;
 
@@ -67,7 +70,7 @@ public final class ServerLoop extends Thread implements Server {
 
       HostMap hostMap,
 
-      Note.Sink noteSink,
+      NoteSink noteSink,
 
       RequestBodyConfig requestBodyConfig,
 

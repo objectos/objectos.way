@@ -30,7 +30,7 @@ import java.util.OptionalLong;
 import java.util.function.Consumer;
 import javax.sql.DataSource;
 import objectos.internal.Util;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 
 /**
  * The <strong>Objectos SQL</strong> main class.
@@ -93,7 +93,7 @@ public final class Sql {
        * @param value
        *        a note sink instance
        */
-      void noteSink(Note.Sink value);
+      void noteSink(NoteSink value);
 
     }
 

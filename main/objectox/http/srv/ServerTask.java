@@ -18,7 +18,9 @@ package objectox.http.srv;
 import java.io.IOException;
 import java.net.Socket;
 import objectos.internal.VisibleForTesting;
-import objectos.notes.Note;
+import objectos.notes.Note1;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 import objectox.http.host.HostMap;
 import objectox.http.req.RequestBodyConfig;
 import objectox.http.req.RequestBodySupport;
@@ -26,14 +28,14 @@ import objectox.http.resp.ResponseDate;
 
 final class ServerTask implements Runnable {
 
-  private static final Note.Ref1<Throwable> THROW = Note.Ref1.create(ServerTask.class, "THR", Note.ERROR);
+  private static final Note1<Throwable> THROW = Note1.create(ServerTask.class, "THR", NoteMarker.ERROR);
 
   private final int bufferSize;
 
   @VisibleForTesting
   final HostMap hostMap;
 
-  private final Note.Sink noteSink;
+  private final NoteSink noteSink;
 
   private final RequestBodyConfig requestBodyConfig;
 
@@ -47,7 +49,7 @@ final class ServerTask implements Runnable {
 
       HostMap hostMap,
 
-      Note.Sink noteSink,
+      NoteSink noteSink,
 
       RequestBodyConfig requestBodyConfig,
 

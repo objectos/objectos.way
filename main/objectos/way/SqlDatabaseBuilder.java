@@ -22,7 +22,9 @@ import java.time.Clock;
 import java.util.Objects;
 import javax.sql.DataSource;
 import objectos.internal.NoOpSinkSingleton;
-import objectos.notes.Note;
+import objectos.notes.Note3;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 
 final class SqlDatabaseBuilder implements Sql.Database.Options {
 
@@ -30,7 +32,7 @@ final class SqlDatabaseBuilder implements Sql.Database.Options {
 
   DataSource dataSource;
 
-  Note.Sink noteSink = NoOpSinkSingleton.INSTANCE;
+  NoteSink noteSink = NoOpSinkSingleton.INSTANCE;
 
   @Override
   public final void clock(Clock value) {
@@ -43,7 +45,7 @@ final class SqlDatabaseBuilder implements Sql.Database.Options {
   }
 
   @Override
-  public final void noteSink(Note.Sink value) {
+  public final void noteSink(NoteSink value) {
     noteSink = Objects.requireNonNull(value, "value == null");
   }
 
@@ -60,8 +62,8 @@ final class SqlDatabaseBuilder implements Sql.Database.Options {
       DatabaseMetaData data;
       data = connection.getMetaData();
 
-      Note.Ref3<DatabaseMetaData, String, String> metadata;
-      metadata = Note.Ref3.create(Sql.class, "MET", Note.DEBUG);
+      Note3<DatabaseMetaData, String, String> metadata;
+      metadata = Note3.create(Sql.class, "MET", NoteMarker.DEBUG);
 
       noteSink.send(metadata, data, data.getDatabaseProductName(), data.getDatabaseProductVersion());
 

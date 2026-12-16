@@ -24,16 +24,16 @@ import java.nio.file.SimpleFileVisitor;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Set;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.way.Io;
 
 final class StaticFilesRootBuilder {
 
   private final Set<Path> directories;
 
-  private final Note.Sink noteSink;
+  private final NoteSink noteSink;
 
-  StaticFilesRootBuilder(Set<Path> directories, Note.Sink noteSink) {
+  StaticFilesRootBuilder(Set<Path> directories, NoteSink noteSink) {
     this.directories = directories;
 
     this.noteSink = noteSink;

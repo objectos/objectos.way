@@ -20,7 +20,7 @@ import static org.testng.Assert.assertTrue;
 
 import java.nio.file.Path;
 import java.util.Set;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.way.Y;
 import org.testng.annotations.Test;
 
@@ -120,7 +120,7 @@ public class CssEngineTest04Dirs {
     final Set<Path> dirs;
     dirs = Set.of(directory);
 
-    final Note.Sink noteSink;
+    final NoteSink noteSink;
     noteSink = Y.noteSink();
 
     final CssEngine.Dirs scanner;

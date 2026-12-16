@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import objectos.http.Handler;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectos.way.Y;
 import objectos.y.PathY;
 import objectos.y.SocketY;
@@ -40,7 +40,7 @@ final class ServerTaskY {
 
   private final List<Host> hosts = new ArrayList<>();
 
-  Note.Sink noteSink = Y.noteSink();
+  NoteSink noteSink = Y.noteSink();
 
   RequestBodyConfig requestBodyConfig;
 

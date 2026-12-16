@@ -31,19 +31,22 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
-import objectos.notes.Note;
+import objectos.notes.Note1;
+import objectos.notes.Note2;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 
 final class ReloadingFs implements ReloadingWatcherAdapter {
 
-  private static final Note.Ref1<WatchKey> IGNORED = Note.Ref1.create(ReloadingFs.class, "IGN", Note.DEBUG);
+  private static final Note1<WatchKey> IGNORED = Note1.create(ReloadingFs.class, "IGN", NoteMarker.DEBUG);
 
-  private static final Note.Ref2<WatchEvent.Kind<?>, Object> EVENT = Note.Ref2.create(ReloadingFs.class, "EVT", Note.TRACE);
+  private static final Note2<WatchEvent.Kind<?>, Object> EVENT = Note2.create(ReloadingFs.class, "EVT", NoteMarker.TRACE);
 
-  private static final Note.Ref1<Throwable> THROW = Note.Ref1.create(ReloadingFs.class, "THR", Note.ERROR);
+  private static final Note1<Throwable> THROW = Note1.create(ReloadingFs.class, "THR", NoteMarker.ERROR);
 
   private final Map<WatchKey, Path> keys = new HashMap<>();
 
-  private final Note.Sink noteSink;
+  private final NoteSink noteSink;
 
   private final WatchService watchService;
 
@@ -64,13 +67,13 @@ final class ReloadingFs implements ReloadingWatcherAdapter {
     }
   };
 
-  ReloadingFs(Note.Sink noteSink, WatchService watchService) {
+  ReloadingFs(NoteSink noteSink, WatchService watchService) {
     this.noteSink = noteSink;
 
     this.watchService = watchService;
   }
 
-  public static ReloadingFs of(Note.Sink noteSink, Set<Path> directories) throws IOException {
+  public static ReloadingFs of(NoteSink noteSink, Set<Path> directories) throws IOException {
     final FileSystem fileSystem;
     fileSystem = FileSystems.getDefault();
 

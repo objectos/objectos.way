@@ -20,7 +20,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectox.http.host.HostMap;
 import objectox.http.req.RequestBodySupport;
 import objectox.http.req.RequestInputStream;
@@ -34,7 +34,7 @@ final class ServerTaskStage implements Closeable {
 
   private final HostMap hostMap;
 
-  private final Note.Sink noteSink;
+  private final NoteSink noteSink;
 
   private final RequestBodySupport requestBodySupport;
 
@@ -47,7 +47,7 @@ final class ServerTaskStage implements Closeable {
 
       HostMap hostMap,
 
-      Note.Sink noteSink,
+      NoteSink noteSink,
 
       RequestBodySupport requestBodySupport,
 

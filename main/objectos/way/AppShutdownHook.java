@@ -18,18 +18,23 @@ package objectos.way;
 import java.util.List;
 import java.util.Objects;
 import objectos.internal.Util;
-import objectos.notes.Note;
+import objectos.notes.Note0;
+import objectos.notes.Note1;
+import objectos.notes.Note2;
+import objectos.notes.NoteLong1;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 
 final class AppShutdownHook implements App.ShutdownHook {
 
   record Notes(
-      Note.Ref1<Object> registered,
-      Note.Ref1<Object> ignored,
-      Note.Ref0 started,
+      Note1<Object> registered,
+      Note1<Object> ignored,
+      Note0 started,
 
-      Note.Ref1<Object> resourceStarted,
-      Note.Ref2<Object, Throwable> resourceError,
-      Note.Long1 totalTime
+      Note1<Object> resourceStarted,
+      Note2<Object, Throwable> resourceError,
+      NoteLong1 totalTime
   ) implements App.ShutdownHook.Notes {
 
     static Notes get() {
@@ -37,13 +42,13 @@ final class AppShutdownHook implements App.ShutdownHook {
       s = App.ShutdownHook.class;
 
       return new Notes(
-          Note.Ref1.create(s, "ADD", Note.INFO),
-          Note.Ref1.create(s, "SKI", Note.INFO),
-          Note.Ref0.create(s, "STA ", Note.INFO),
+          Note1.create(s, "ADD", NoteMarker.INFO),
+          Note1.create(s, "SKI", NoteMarker.INFO),
+          Note0.create(s, "STA ", NoteMarker.INFO),
 
-          Note.Ref1.create(s, "HOK", Note.DEBUG),
-          Note.Ref2.create(s, "ERR", Note.WARN),
-          Note.Long1.create(s, "TIM", Note.INFO)
+          Note1.create(s, "HOK", NoteMarker.DEBUG),
+          Note2.create(s, "ERR", NoteMarker.WARN),
+          NoteLong1.create(s, "TIM", NoteMarker.INFO)
       );
     }
 
@@ -55,9 +60,9 @@ final class AppShutdownHook implements App.ShutdownHook {
 
   private final Job job;
 
-  private final Note.Sink noteSink;
+  private final NoteSink noteSink;
 
-  AppShutdownHook(Note.Sink noteSink) {
+  AppShutdownHook(NoteSink noteSink) {
     this.noteSink = noteSink;
 
     job = new Job();

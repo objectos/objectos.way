@@ -16,7 +16,10 @@
 package objectos.way.www;
 
 import java.io.IOException;
-import objectos.notes.Note;
+import objectos.notes.Note0;
+import objectos.notes.NoteLong1;
+import objectos.notes.NoteMarker;
+import objectos.notes.NoteSink;
 import objectos.way.App;
 import objectos.way.Http;
 import objectos.way.Http.HandlerFactory;
@@ -40,8 +43,8 @@ abstract class Start extends App.Bootstrap {
     App.NoteSink noteSink;
     noteSink = noteSink();
 
-    Note.Ref0 startNote;
-    startNote = Note.Ref0.create(getClass(), "Start", Note.INFO);
+    Note0 startNote;
+    startNote = Note0.create(getClass(), "Start", NoteMarker.INFO);
 
     noteSink.send(startNote);
 
@@ -85,8 +88,8 @@ abstract class Start extends App.Bootstrap {
       throw App.serviceFailed("WebServer", e);
     }
 
-    Note.Long1 totalTimeNote;
-    totalTimeNote = Note.Long1.create(getClass(), "Total time [ms]", Note.INFO);
+    NoteLong1 totalTimeNote;
+    totalTimeNote = NoteLong1.create(getClass(), "Total time [ms]", NoteMarker.INFO);
 
     long totalTime;
     totalTime = System.currentTimeMillis() - startTime;
@@ -98,7 +101,7 @@ abstract class Start extends App.Bootstrap {
 
   abstract App.NoteSink noteSink();
 
-  private Web.Resources webResources(Note.Sink noteSink) {
+  private Web.Resources webResources(NoteSink noteSink) {
     try {
       return Web.Resources.create(config -> {
         config.noteSink(noteSink);

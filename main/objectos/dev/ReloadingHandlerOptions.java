@@ -17,7 +17,7 @@ package objectos.dev;
 
 import java.nio.file.Path;
 import java.util.function.Predicate;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 import objectox.dev.ReloadingHandlerBuilder;
 
 /// Configures the creation of a `ReloadingHandler`.
@@ -38,7 +38,7 @@ public sealed interface ReloadingHandlerOptions permits ReloadingHandlerBuilder 
   /// Sets the note sink to the specified value.
   ///
   /// @param value a note sink instance
-  void noteSink(Note.Sink value);
+  void noteSink(NoteSink value);
 
   /// Uses the specified function to recreate the HTTP handler instance after
   /// filesystem changes are processed.

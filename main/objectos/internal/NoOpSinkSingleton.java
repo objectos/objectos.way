@@ -15,11 +15,11 @@
  */
 package objectos.internal;
 
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 
 public final class NoOpSinkSingleton {
 
-  public static final Note.NoOpSink INSTANCE = Note.NoOpSink.create();
+  public static final NoteSink.NoOp INSTANCE = NoteSink.NoOp.create();
 
   private NoOpSinkSingleton() {}
 

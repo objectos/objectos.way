@@ -19,7 +19,7 @@ import java.lang.module.Configuration;
 import java.nio.file.Path;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import objectos.notes.Note;
+import objectos.notes.NoteSink;
 
 final class ReloadingModule {
 
@@ -48,7 +48,7 @@ final class ReloadingModule {
   public final ClassLoader findLoader(
       Predicate<? super String> binaryNameFilter,
       Predicate<? super byte[]> classFileFilter,
-      Note.Sink noteSink
+      NoteSink noteSink
   ) {
     final ReloadingClassLoader loader;
     loader = new ReloadingClassLoader(binaryNameFilter, classFileFilter, location, noteSink, parentLoader);

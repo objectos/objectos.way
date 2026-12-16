@@ -18,14 +18,15 @@ package objectox.http.srv;
 import static org.testng.Assert.assertEquals;
 
 import java.io.IOException;
-import objectos.notes.Note;
+import objectos.notes.Note1;
+import objectos.notes.NoteSink;
 
-final class ServerTaskYNoteSink extends Note.NoOpSink {
+final class ServerTaskYNoteSink extends NoteSink.NoOp {
 
   IOException thrown;
 
   @Override
-  public final <T1> void send(Note.Ref1<T1> note, T1 value2) {
+  public final <T1> void send(Note1<T1> note, T1 value2) {
     assertEquals(note.source(), ServerTask.class.getName());
 
     assertEquals(note.key(), "THR");
