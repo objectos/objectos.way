@@ -26,14 +26,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Predicate;
+import objectos.notes.Note;
 import objectos.notes.Note0;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
 import objectos.notes.Note3;
-import objectos.notes.Note;
-import objectos.notes.NoteInt1;
-import objectos.notes.NoteInt2;
-import objectos.notes.NoteInt3;
 import objectos.notes.NoteLong1;
 import objectos.notes.NoteLong1Ref1;
 import objectos.notes.NoteLong1Ref2;
@@ -133,87 +130,6 @@ final class AppNoteSink implements App.NoteSink {
     lock.lock();
     try {
       return test(note);
-    } finally {
-      lock.unlock();
-    }
-  }
-
-  @Override
-  public final void send(NoteInt1 note, int value) {
-    if (note == null) {
-      return;
-    }
-
-    lock.lock();
-    try {
-      if (!test(note)) {
-        return;
-      }
-
-      int length;
-      length = format(note);
-
-      formatLastValue(length, value);
-
-      flush();
-    } catch (IOException e) {
-      error(e);
-    } finally {
-      lock.unlock();
-    }
-  }
-
-  @Override
-  public final void send(NoteInt2 note, int value1, int value2) {
-    if (note == null) {
-      return;
-    }
-
-    lock.lock();
-    try {
-      if (!test(note)) {
-        return;
-      }
-
-      int length;
-      length = format(note);
-
-      length = formatValue(length, value1);
-
-      formatLastValue(length, value2);
-
-      flush();
-    } catch (IOException e) {
-      error(e);
-    } finally {
-      lock.unlock();
-    }
-  }
-
-  @Override
-  public final void send(NoteInt3 note, int value1, int value2, int value3) {
-    if (note == null) {
-      return;
-    }
-
-    lock.lock();
-    try {
-      if (!test(note)) {
-        return;
-      }
-
-      int length;
-      length = format(note);
-
-      length = formatValue(length, value1);
-
-      length = formatValue(length, value2);
-
-      formatLastValue(length, value3);
-
-      flush();
-    } catch (IOException e) {
-      error(e);
     } finally {
       lock.unlock();
     }
@@ -547,10 +463,6 @@ final class AppNoteSink implements App.NoteSink {
     return length;
   }
 
-  private int formatValue(int length, int value) throws IOException {
-    return formatValue0(length, Integer.toString(value));
-  }
-
   private int formatValue(int length, long value) throws IOException {
     return formatValue0(length, Long.toString(value));
   }
@@ -570,12 +482,6 @@ final class AppNoteSink implements App.NoteSink {
     out.append(value);
 
     return result;
-  }
-
-  private void formatLastValue(int length, int value) throws IOException {
-    formatValue(length, value);
-
-    out.append('\n');
   }
 
   private void formatLastValue(int length, long value) throws IOException {
