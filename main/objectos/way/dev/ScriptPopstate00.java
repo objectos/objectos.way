@@ -49,6 +49,9 @@ public final class ScriptPopstate00 extends AbstractDevScript {
   final void renderBody() {
     onpopstate(ACTION.toString());
 
+    final JsAction follow;
+    follow = Js.follow();
+
     div(
         css("""
         display:flex
@@ -70,7 +73,7 @@ public final class ScriptPopstate00 extends AbstractDevScript {
 
         a(
             id("click-me"),
-            onclick(Js.FOLLOW.toString()),
+            onclick(follow.toString()),
             href("/script/popstate/00?step=" + Integer.toString(step + 1)),
             text("Click me")
         )
