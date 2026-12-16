@@ -25,15 +25,15 @@ import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.concurrent.TimeUnit;
+import objectos.notes.Marker;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
-import objectos.notes.NoteMarker;
 import objectos.notes.NoteSink;
 
 public class TestingInputStreamTest2 {
-  private static final Note1<String> MSG = Note1.create(TestingInputStreamTest2.class, "Message", NoteMarker.INFO);
+  private static final Note1<String> MSG = Note1.create(TestingInputStreamTest2.class, "Message", Marker.INFO);
 
-  private static final Note2<String, IOException> IO_ERROR = Note2.create(TestingInputStreamTest2.class, "I/O error", NoteMarker.ERROR);
+  private static final Note2<String, IOException> IO_ERROR = Note2.create(TestingInputStreamTest2.class, "I/O error", Marker.ERROR);
 
   public static void main(String[] args) {
     NoteSink noteSink = Y.noteSink();

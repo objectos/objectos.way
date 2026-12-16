@@ -21,9 +21,9 @@ import objectos.dev.ReloadingFunction;
 import objectos.dev.ReloadingHandler;
 import objectos.http.Handler;
 import objectos.http.Server;
+import objectos.notes.Marker;
 import objectos.notes.Note0;
 import objectos.notes.NoteLong1;
-import objectos.notes.NoteMarker;
 import objectos.notes.NoteSink;
 import objectos.way.App;
 
@@ -86,7 +86,7 @@ public final class DevStart extends App.Bootstrap {
 
     // bootstrap end event
     final NoteLong1 totalTimeNote;
-    totalTimeNote = NoteLong1.create(getClass(), "BT1", NoteMarker.INFO);
+    totalTimeNote = NoteLong1.create(getClass(), "BT1", Marker.INFO);
 
     final long totalTime;
     totalTime = System.currentTimeMillis() - startTime;
@@ -106,7 +106,7 @@ public final class DevStart extends App.Bootstrap {
           return true;
         }
 
-        return note.hasAny(NoteMarker.ERROR, NoteMarker.WARN, NoteMarker.INFO);
+        return note.hasAny(Marker.ERROR, Marker.WARN, Marker.INFO);
       });
     });
 
@@ -114,7 +114,7 @@ public final class DevStart extends App.Bootstrap {
 
     // bootstrap start event
     final Note0 startNote;
-    startNote = Note0.create(getClass(), "BT0", NoteMarker.INFO);
+    startNote = Note0.create(getClass(), "BT0", Marker.INFO);
 
     noteSink.send(startNote);
 

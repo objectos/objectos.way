@@ -26,13 +26,13 @@ import java.time.format.DateTimeFormatter;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Predicate;
-import objectos.notes.Note;
+import objectos.notes.Marker;
 import objectos.notes.Note0;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
 import objectos.notes.Note3;
+import objectos.notes.Note;
 import objectos.notes.NoteLong1;
-import objectos.notes.NoteMarker;
 
 final class AppNoteSink implements App.NoteSink {
 
@@ -262,7 +262,7 @@ final class AppNoteSink implements App.NoteSink {
     }
   }
 
-  public final void log(String name, NoteMarker level, String message) {
+  public final void log(String name, Marker level, String message) {
     if (level == null) {
       return;
     }
@@ -287,7 +287,7 @@ final class AppNoteSink implements App.NoteSink {
     }
   }
 
-  public final void log(String name, NoteMarker level, String message, Throwable t) {
+  public final void log(String name, Marker level, String message, Throwable t) {
     if (level == null) {
       return;
     }
@@ -334,7 +334,7 @@ final class AppNoteSink implements App.NoteSink {
     );
   }
 
-  private int format(NoteMarker marker, String source, String key) throws IOException {
+  private int format(Marker marker, String source, String key) throws IOException {
     final LocalDateTime date;
     date = LocalDateTime.now(clock);
 

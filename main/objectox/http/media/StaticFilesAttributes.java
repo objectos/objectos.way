@@ -27,13 +27,13 @@ import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import objectos.internal.IOFunction;
 import objectos.lang.BinaryObject;
+import objectos.notes.Marker;
 import objectos.notes.Note1;
-import objectos.notes.NoteMarker;
 import objectos.notes.NoteSink;
 
 final class StaticFilesAttributes {
 
-  private static final Note1<Throwable> THROW = Note1.create(StaticFilesAttributes.class, "THR", NoteMarker.ERROR);
+  private static final Note1<Throwable> THROW = Note1.create(StaticFilesAttributes.class, "THR", Marker.ERROR);
 
   private final NoteSink noteSink;
 

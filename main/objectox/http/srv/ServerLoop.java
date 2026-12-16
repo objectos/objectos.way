@@ -22,9 +22,9 @@ import java.net.Socket;
 import java.time.Clock;
 import java.util.concurrent.ThreadFactory;
 import objectos.http.Server;
+import objectos.notes.Marker;
 import objectos.notes.Note0;
 import objectos.notes.Note1;
-import objectos.notes.NoteMarker;
 import objectos.notes.NoteSink;
 import objectox.http.host.HostMap;
 import objectox.http.req.RequestBodyConfig;
@@ -42,11 +42,11 @@ public final class ServerLoop extends Thread implements Server {
     final Class<?> s;
     s = Server.class;
 
-    STARTED = Note0.create(s, "STA", NoteMarker.INFO);
-    STOPPED = Note0.create(s, "STO", NoteMarker.INFO);
+    STARTED = Note0.create(s, "STA", Marker.INFO);
+    STOPPED = Note0.create(s, "STO", Marker.INFO);
 
-    ACCEPTED = Note1.create(s, "ACC", NoteMarker.TRACE);
-    THROW = Note1.create(s, "THR", NoteMarker.ERROR);
+    ACCEPTED = Note1.create(s, "ACC", Marker.TRACE);
+    THROW = Note1.create(s, "THR", Marker.ERROR);
   }
 
   final int bufferSize;

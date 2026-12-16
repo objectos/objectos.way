@@ -16,9 +16,9 @@
 package objectos.way.www;
 
 import java.io.IOException;
+import objectos.notes.Marker;
 import objectos.notes.Note0;
 import objectos.notes.NoteLong1;
-import objectos.notes.NoteMarker;
 import objectos.notes.NoteSink;
 import objectos.way.App;
 import objectos.way.Http;
@@ -44,7 +44,7 @@ abstract class Start extends App.Bootstrap {
     noteSink = noteSink();
 
     Note0 startNote;
-    startNote = Note0.create(getClass(), "Start", NoteMarker.INFO);
+    startNote = Note0.create(getClass(), "Start", Marker.INFO);
 
     noteSink.send(startNote);
 
@@ -89,7 +89,7 @@ abstract class Start extends App.Bootstrap {
     }
 
     NoteLong1 totalTimeNote;
-    totalTimeNote = NoteLong1.create(getClass(), "Total time [ms]", NoteMarker.INFO);
+    totalTimeNote = NoteLong1.create(getClass(), "Total time [ms]", Marker.INFO);
 
     long totalTime;
     totalTime = System.currentTimeMillis() - startTime;

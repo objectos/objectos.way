@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
-import objectos.notes.NoteSink;
+import objectos.notes.util.NoOpNoteSink;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -190,7 +190,7 @@ public class AppShutdownHookTest {
     public final void close() throws IOException {}
   }
 
-  private class ThisNoteSink extends NoteSink.NoOp {
+  private class ThisNoteSink extends NoOpNoteSink {
 
     private final App.ShutdownHook.Notes notes = App.ShutdownHook.Notes.create();
 

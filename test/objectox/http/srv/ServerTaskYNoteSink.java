@@ -19,9 +19,9 @@ import static org.testng.Assert.assertEquals;
 
 import java.io.IOException;
 import objectos.notes.Note1;
-import objectos.notes.NoteSink;
+import objectos.notes.util.NoOpNoteSink;
 
-final class ServerTaskYNoteSink extends NoteSink.NoOp {
+final class ServerTaskYNoteSink extends NoOpNoteSink {
 
   IOException thrown;
 

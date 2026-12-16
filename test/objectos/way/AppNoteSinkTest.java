@@ -24,12 +24,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalDate;
+import objectos.notes.Marker;
 import objectos.notes.Note0;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
 import objectos.notes.Note3;
 import objectos.notes.NoteLong1;
-import objectos.notes.NoteMarker;
 import objectos.notes.NoteSink;
 import org.testng.annotations.Test;
 
@@ -54,18 +54,18 @@ public class AppNoteSinkTest {
       s = AppNoteSinkTest.class;
 
       return new Notes(
-          NoteLong1.create(s, "long1", NoteMarker.WARN),
+          NoteLong1.create(s, "long1", Marker.WARN),
 
-          Note0.create(s, "ref0", NoteMarker.TRACE),
-          Note1.create(s, "ref1", NoteMarker.DEBUG),
-          Note2.create(s, "ref2", NoteMarker.INFO),
-          Note3.create(s, "ref3", NoteMarker.WARN),
+          Note0.create(s, "ref0", Marker.TRACE),
+          Note1.create(s, "ref1", Marker.DEBUG),
+          Note2.create(s, "ref2", Marker.INFO),
+          Note3.create(s, "ref3", Marker.WARN),
 
-          Note3.create(s, "", NoteMarker.INFO),
+          Note3.create(s, "", Marker.INFO),
 
-          Note1.create(s, "throw1", NoteMarker.ERROR),
-          Note2.create(s, "throw2", NoteMarker.ERROR),
-          Note3.create(s, "throw3", NoteMarker.ERROR)
+          Note1.create(s, "throw1", Marker.ERROR),
+          Note2.create(s, "throw2", Marker.ERROR),
+          Note3.create(s, "throw3", Marker.ERROR)
       );
     }
   }
@@ -116,7 +116,7 @@ public class AppNoteSinkTest {
     noteSink = App.NoteSink.ofAppendable(stream, config -> {
       config.clock(new IncrementingClock(2023, 10, 31));
 
-      config.filter(note -> note.hasAny(NoteMarker.INFO, NoteMarker.WARN, NoteMarker.ERROR));
+      config.filter(note -> note.hasAny(Marker.INFO, Marker.WARN, Marker.ERROR));
     });
 
     sendAll(noteSink);

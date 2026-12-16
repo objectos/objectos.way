@@ -18,11 +18,11 @@ package objectos.way;
 import java.util.List;
 import java.util.Objects;
 import objectos.internal.Util;
+import objectos.notes.Marker;
 import objectos.notes.Note0;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
 import objectos.notes.NoteLong1;
-import objectos.notes.NoteMarker;
 import objectos.notes.NoteSink;
 
 final class AppShutdownHook implements App.ShutdownHook {
@@ -42,13 +42,13 @@ final class AppShutdownHook implements App.ShutdownHook {
       s = App.ShutdownHook.class;
 
       return new Notes(
-          Note1.create(s, "ADD", NoteMarker.INFO),
-          Note1.create(s, "SKI", NoteMarker.INFO),
-          Note0.create(s, "STA ", NoteMarker.INFO),
+          Note1.create(s, "ADD", Marker.INFO),
+          Note1.create(s, "SKI", Marker.INFO),
+          Note0.create(s, "STA ", Marker.INFO),
 
-          Note1.create(s, "HOK", NoteMarker.DEBUG),
-          Note2.create(s, "ERR", NoteMarker.WARN),
-          NoteLong1.create(s, "TIM", NoteMarker.INFO)
+          Note1.create(s, "HOK", Marker.DEBUG),
+          Note2.create(s, "ERR", Marker.WARN),
+          NoteLong1.create(s, "TIM", Marker.INFO)
       );
     }
 
