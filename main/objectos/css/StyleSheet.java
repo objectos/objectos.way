@@ -16,17 +16,14 @@
 package objectos.css;
 
 import java.io.IOException;
+import java.io.OutputStream;
 import java.nio.file.Path;
 import java.util.function.Consumer;
-import objectos.http.media.Content;
-import objectos.http.media.ContentProvider;
-import objectos.http.media.ContentType;
-import objectos.lang.BinaryObject;
 import objectos.notes.NoteSink;
 
 /// A style sheet whose content is generated on demand by scanning Java class
 /// files for CSS utilities.
-public sealed interface StyleSheet extends BinaryObject, ContentProvider permits CssEngine {
+public sealed interface StyleSheet permits CssEngine {
 
   /// Configures the creation of a `StyleSheet` instance.
   sealed interface Options extends CssLibrary.Options permits CssEngine.Configuring {
@@ -94,11 +91,6 @@ public sealed interface StyleSheet extends BinaryObject, ContentProvider permits
     return CssEngine.create0(options);
   }
 
-  @Override
-  default Content toContent() {
-    return Content.of(ContentType.TEXT_CSS, this);
-  }
-
   /**
    * Scans the configured Java class files for CSS utilities and returns the
    * generated CSS.
@@ -118,5 +110,15 @@ public sealed interface StyleSheet extends BinaryObject, ContentProvider permits
    *         if an I/O error occurs
    */
   void writeTo(Appendable out) throws IOException;
+
+  /// Scans the configured Java class files for CSS utilities and writes the
+  /// resulting CSS encoded as `UTF-8` to the specified `OutputStream`.
+  ///
+  /// The stream is flushed after writing and is not closed by this method.
+  ///
+  /// @param out where to write the generated CSS bytes
+  ///
+  /// @throws IOException if an I/O error occurs
+  void writeTo(OutputStream out) throws IOException;
 
 }

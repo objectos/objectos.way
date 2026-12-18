@@ -33,6 +33,7 @@ import java.lang.classfile.constantpool.Utf8Entry;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.FileVisitResult;
 import java.nio.file.FileVisitor;
 import java.nio.file.Files;
@@ -79,16 +80,6 @@ final class CssEngine implements StyleSheet {
   }
 
   @Override
-  public final void binaryTo(OutputStream out) throws IOException {
-    final OutputStreamWriter writer;
-    writer = new OutputStreamWriter(out);
-
-    writeTo(writer);
-
-    writer.flush();
-  }
-
-  @Override
   public final String generate() {
     try {
       final StringBuilder out;
@@ -105,6 +96,19 @@ final class CssEngine implements StyleSheet {
   @Override
   public final void writeTo(Appendable out) throws IOException {
     generate(out);
+  }
+
+  @Override
+  public final void writeTo(OutputStream out) throws IOException {
+    final OutputStream target;
+    target = Objects.requireNonNull(out, "out == null");
+
+    final OutputStreamWriter writer;
+    writer = new OutputStreamWriter(target, StandardCharsets.UTF_8);
+
+    generate(writer);
+
+    writer.flush();
   }
 
   // ##################################################################

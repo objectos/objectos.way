@@ -63,7 +63,8 @@ public final class DevModule {
   }
 
   private Result styles(Request http) {
-    return StyleSheet.create(opts -> {
+    final StyleSheet styleSheet;
+    styleSheet = StyleSheet.create(opts -> {
       final NoteSink noteSink;
       noteSink = injector.getInstance(NoteSink.class);
 
@@ -74,6 +75,8 @@ public final class DevModule {
 
       opts.scanDirectory(classOutput);
     });
+
+    return Content.of(ContentType.TEXT_CSS, styleSheet::writeTo);
   }
 
 }
