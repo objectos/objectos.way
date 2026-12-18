@@ -18,14 +18,14 @@ package objectox.http.media;
 import java.io.Closeable;
 import java.io.IOException;
 import java.nio.file.Path;
-import objectos.notes.Marker;
+import objectos.notes.Level;
 import objectos.notes.Note1;
 import objectos.notes.NoteSink;
 import objectos.way.Io;
 
 final class StaticFilesRoot implements Closeable {
 
-  private static final Note1<String> TRAVERSAL = Note1.create(StaticFiles.class, "TRV", Marker.ERROR);
+  private static final Note1<String> TRAVERSAL = Note1.create(StaticFiles.class, "TRV", Level.ERROR);
 
   private final Path directory;
 

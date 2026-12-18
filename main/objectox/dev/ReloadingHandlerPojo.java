@@ -22,14 +22,14 @@ import objectos.dev.ReloadingHandler;
 import objectos.http.Handler;
 import objectos.http.Request;
 import objectos.http.Result;
-import objectos.notes.Marker;
+import objectos.notes.Level;
 import objectos.notes.Note1;
 import objectos.notes.NoteSink;
 import objectox.http.handler.HandlerNoop;
 
 public final class ReloadingHandlerPojo implements ReloadingHandler {
 
-  private static final Note1<Throwable> THROW = Note1.create(ReloadingHandlerPojo.class, "THR", Marker.ERROR);
+  private static final Note1<Throwable> THROW = Note1.create(ReloadingHandlerPojo.class, "THR", Level.ERROR);
 
   private final Predicate<? super String> binaryNameFilter;
 

@@ -31,18 +31,18 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
-import objectos.notes.Marker;
+import objectos.notes.Level;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
 import objectos.notes.NoteSink;
 
 final class ReloadingFs implements ReloadingWatcherAdapter {
 
-  private static final Note1<WatchKey> IGNORED = Note1.create(ReloadingFs.class, "IGN", Marker.DEBUG);
+  private static final Note1<WatchKey> IGNORED = Note1.create(ReloadingFs.class, "IGN", Level.DEBUG);
 
-  private static final Note2<WatchEvent.Kind<?>, Object> EVENT = Note2.create(ReloadingFs.class, "EVT", Marker.TRACE);
+  private static final Note2<WatchEvent.Kind<?>, Object> EVENT = Note2.create(ReloadingFs.class, "EVT", Level.TRACE);
 
-  private static final Note1<Throwable> THROW = Note1.create(ReloadingFs.class, "THR", Marker.ERROR);
+  private static final Note1<Throwable> THROW = Note1.create(ReloadingFs.class, "THR", Level.ERROR);
 
   private final Map<WatchKey, Path> keys = new HashMap<>();
 

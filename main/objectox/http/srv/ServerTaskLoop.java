@@ -23,7 +23,7 @@ import objectos.http.RequestMethod;
 import objectos.http.Status;
 import objectos.http.media.Content;
 import objectos.http.media.ContentType;
-import objectos.notes.Marker;
+import objectos.notes.Level;
 import objectos.notes.Note1;
 import objectos.notes.NoteSink;
 import objectox.http.HttpClientException;
@@ -38,7 +38,7 @@ import objectox.http.resp.ResponseSender;
 
 final class ServerTaskLoop {
 
-  private static final Note1<Throwable> THROW = Note1.create(ServerTaskLoop.class, "THR", Marker.ERROR);
+  private static final Note1<Throwable> THROW = Note1.create(ServerTaskLoop.class, "THR", Level.ERROR);
 
   private final HostMap hostMap;
 

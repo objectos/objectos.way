@@ -61,7 +61,7 @@ import javax.tools.StandardJavaFileManager;
 import javax.tools.StandardLocation;
 import javax.tools.ToolProvider;
 import objectos.internal.Util;
-import objectos.notes.Marker;
+import objectos.notes.Level;
 import objectos.notes.NoteSink;
 import objectos.way.dev.DevStart;
 import objectos.y.PathY;
@@ -425,7 +425,7 @@ public final class Y implements ISuiteListener {
   // ##################################################################
 
   private static final App.NoteSink INSTANCE = App.NoteSink.ofAppendable(System.out, opts -> {
-    opts.filter(note -> note.hasAny(Marker.ERROR, Marker.WARN, Marker.INFO));
+    opts.filter(note -> note.hasAny(Level.ERROR, Level.WARN, Level.INFO));
   });
 
   public static NoteSink noteSink() {

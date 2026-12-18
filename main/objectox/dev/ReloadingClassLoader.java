@@ -21,15 +21,15 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.function.Predicate;
-import objectos.notes.Marker;
+import objectos.notes.Level;
 import objectos.notes.Note1;
 import objectos.notes.NoteSink;
 
 final class ReloadingClassLoader extends ClassLoader {
 
-  private static final Note1<Class<?>> LOADED = Note1.create(ReloadingClassLoader.class, "REL", Marker.TRACE);
+  private static final Note1<Class<?>> LOADED = Note1.create(ReloadingClassLoader.class, "REL", Level.TRACE);
 
-  private static final Note1<String> SKIPPED = Note1.create(ReloadingClassLoader.class, "SKI", Marker.DEBUG);
+  private static final Note1<String> SKIPPED = Note1.create(ReloadingClassLoader.class, "SKI", Level.DEBUG);
 
   private final Predicate<? super String> binaryNameFilter;
 

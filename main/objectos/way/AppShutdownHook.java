@@ -18,7 +18,7 @@ package objectos.way;
 import java.util.List;
 import java.util.Objects;
 import objectos.internal.Util;
-import objectos.notes.Marker;
+import objectos.notes.Level;
 import objectos.notes.Note0;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
@@ -42,13 +42,13 @@ final class AppShutdownHook implements App.ShutdownHook {
       s = App.ShutdownHook.class;
 
       return new Notes(
-          Note1.create(s, "ADD", Marker.INFO),
-          Note1.create(s, "SKI", Marker.INFO),
-          Note0.create(s, "STA ", Marker.INFO),
+          Note1.create(s, "ADD", Level.INFO),
+          Note1.create(s, "SKI", Level.INFO),
+          Note0.create(s, "STA ", Level.INFO),
 
-          Note1.create(s, "HOK", Marker.DEBUG),
-          Note2.create(s, "ERR", Marker.WARN),
-          NoteLong1.create(s, "TIM", Marker.INFO)
+          Note1.create(s, "HOK", Level.DEBUG),
+          Note2.create(s, "ERR", Level.WARN),
+          NoteLong1.create(s, "TIM", Level.INFO)
       );
     }
 

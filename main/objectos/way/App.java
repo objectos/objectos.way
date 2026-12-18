@@ -26,7 +26,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import objectos.lang.Key;
-import objectos.notes.Marker;
+import objectos.notes.Level;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
 import objectos.notes.Note;
@@ -105,7 +105,7 @@ public final class App {
         noteSink = App.NoteSink.syserr();
 
         Note1<String> note;
-        note = Note1.create(getClass(), "Invalid argument", Marker.ERROR);
+        note = Note1.create(getClass(), "Invalid argument", Level.ERROR);
 
         for (int idx = 0; idx < messagesSize; idx++) {
           String msg;
@@ -124,7 +124,7 @@ public final class App {
         noteSink = App.NoteSink.syserr();
 
         Note2<String, Throwable> note;
-        note = Note2.create(getClass(), "Bootstrap failed [service]", Marker.ERROR);
+        note = Note2.create(getClass(), "Bootstrap failed [service]", Level.ERROR);
 
         String service;
         service = e.getMessage();
@@ -140,7 +140,7 @@ public final class App {
         noteSink = App.NoteSink.syserr();
 
         Note1<Throwable> note;
-        note = Note1.create(getClass(), "Bootstrap failed", Marker.ERROR);
+        note = Note1.create(getClass(), "Bootstrap failed", Level.ERROR);
 
         noteSink.send(note, e);
 

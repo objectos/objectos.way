@@ -58,7 +58,7 @@ import java.util.function.Consumer;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import objectos.internal.Ascii;
-import objectos.notes.Marker;
+import objectos.notes.Level;
 import objectos.notes.Note1;
 import objectos.notes.Note2;
 import objectos.notes.NoteSink;
@@ -2260,7 +2260,7 @@ final class CssEngine implements StyleSheet {
 
   static final class Configuring implements StyleSheet.Options {
 
-    private final Note2<Decl, Decl> $replaced = Note2.create(getClass(), "REP", Marker.INFO);
+    private final Note2<Decl, Decl> $replaced = Note2.create(getClass(), "REP", Level.INFO);
 
     private final List<Block> components = new ArrayList<>();
 
@@ -3015,8 +3015,8 @@ final class CssEngine implements StyleSheet {
 
   static final class Classes {
 
-    final Note1<String> $classNotFound = Note1.create(getClass(), "CNF", Marker.WARN);
-    final Note2<String, IOException> $classIoError = Note2.create(getClass(), "CIX", Marker.WARN);
+    final Note1<String> $classNotFound = Note1.create(getClass(), "CNF", Level.WARN);
+    final Note2<String, IOException> $classIoError = Note2.create(getClass(), "CIX", Level.WARN);
 
     final ClassFiles classFiles;
 
@@ -3089,8 +3089,8 @@ final class CssEngine implements StyleSheet {
 
   static final class Dirs implements FileVisitor<Path> {
 
-    final Note2<Path, IOException> $directoryDirError = Note2.create(getClass(), "DDE", Marker.WARN);
-    final Note2<Path, IOException> $directoryFileError = Note2.create(getClass(), "DFE", Marker.WARN);
+    final Note2<Path, IOException> $directoryDirError = Note2.create(getClass(), "DDE", Level.WARN);
+    final Note2<Path, IOException> $directoryFileError = Note2.create(getClass(), "DFE", Level.WARN);
 
     final ClassFiles classFiles;
 
@@ -3171,8 +3171,8 @@ final class CssEngine implements StyleSheet {
 
   static final class Jars {
 
-    final Note2<Class<?>, Throwable> $jarFileException = Note2.create(getClass(), "JER", Marker.WARN);
-    final Note2<Class<?>, String> $jarFileNull = Note2.create(getClass(), "JNV", Marker.WARN);
+    final Note2<Class<?>, Throwable> $jarFileException = Note2.create(getClass(), "JER", Level.WARN);
+    final Note2<Class<?>, String> $jarFileNull = Note2.create(getClass(), "JNV", Level.WARN);
 
     final ClassFiles classFiles;
 

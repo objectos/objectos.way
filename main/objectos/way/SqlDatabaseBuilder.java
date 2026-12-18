@@ -22,7 +22,7 @@ import java.time.Clock;
 import java.util.Objects;
 import javax.sql.DataSource;
 import objectos.internal.NoOpSinkSingleton;
-import objectos.notes.Marker;
+import objectos.notes.Level;
 import objectos.notes.Note3;
 import objectos.notes.NoteSink;
 
@@ -63,7 +63,7 @@ final class SqlDatabaseBuilder implements Sql.Database.Options {
       data = connection.getMetaData();
 
       Note3<DatabaseMetaData, String, String> metadata;
-      metadata = Note3.create(Sql.class, "MET", Marker.DEBUG);
+      metadata = Note3.create(Sql.class, "MET", Level.DEBUG);
 
       noteSink.send(metadata, data, data.getDatabaseProductName(), data.getDatabaseProductVersion());
 
